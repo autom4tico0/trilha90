@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "x4",
+    "prompt": "Qual princípio expresso no art. 37 da Constituição orienta a atuação sem favorecimento pessoal?",
+    "options": [
+      "Especialidade",
+      "Impessoalidade",
+      "Subsidiariedade",
+      "Eventualidade",
+      "Anterioridade tributária"
+    ],
+    "answer": 1,
+    "explain": "A impessoalidade orienta o tratamento sem favoritismos e a atuação conforme a finalidade pública. Consulte o caput do art. 37.",
+    "topic": "x4"
+  },
+  {
+    "id": "j4",
+    "prompt": "Qual destes impostos é de competência municipal conforme o art. 156 da Constituição?",
+    "options": [
+      "IPTU",
+      "IPVA",
+      "IR",
+      "IPI",
+      "IOF"
+    ],
+    "answer": 0,
+    "explain": "O art. 156, I, atribui aos municípios o imposto sobre a propriedade predial e territorial urbana.",
+    "topic": "j4"
+  },
+  {
+    "id": "z3",
+    "prompt": "Para estudar a instituição do ITBI em Sorocaba, qual lei o programa do concurso indica?",
+    "options": [
+      "Lei municipal 3.436/1990",
+      "Lei municipal 3.444/1990",
+      "Lei municipal 4.994/1995",
+      "Lei municipal 3.185/1989",
+      "Lei municipal 11.482/2016"
+    ],
+    "answer": 3,
+    "explain": "O Anexo II indica a Lei 3.185/1989 para o ITBI e inclui o Decreto 19.175/2011 entre as normas municipais.",
+    "topic": "z3"
+  },
+  {
+    "id": "k2",
+    "prompt": "Um balanço apresenta ativo total de R$ 450 mil e passivo exigível de R$ 280 mil. Qual é o patrimônio líquido?",
+    "options": [
+      "R$ 730 mil",
+      "R$ 170 mil",
+      "R$ 280 mil",
+      "R$ 450 mil",
+      "R$ 140 mil"
+    ],
+    "answer": 1,
+    "explain": "O patrimônio líquido é o ativo menos as obrigações, portanto 450 − 280 = 170 mil.",
+    "topic": "k2"
+  },
+  {
+    "id": "k3",
+    "prompt": "Uma entidade compra à vista uma máquina para uso próprio, sem despesas adicionais. Qual o efeito imediato na contabilização inicial?",
+    "options": [
+      "Aumento do passivo e do ativo.",
+      "Redução imediata do patrimônio líquido pelo valor integral.",
+      "Aumento do patrimônio líquido.",
+      "Troca entre contas do ativo, sem alterar o total.",
+      "Reconhecimento de receita."
+    ],
+    "answer": 3,
+    "explain": "Há redução de disponibilidades e aumento do imobilizado de igual valor.",
+    "topic": "k3"
+  },
+  {
+    "id": "h3",
+    "prompt": "Qual elemento distingue conceitualmente fraude de erro na produção de uma distorção contábil?",
+    "options": [
+      "O valor absoluto da distorção",
+      "A existência de auditor externo",
+      "A intenção na conduta",
+      "O período de apuração",
+      "A quantidade de lançamentos"
+    ],
+    "answer": 2,
+    "explain": "A fraude envolve ação intencional. O erro é uma distorção não intencional.",
+    "topic": "h3"
+  },
+  {
+    "id": "h2",
+    "prompt": "Em auditoria, a suficiência e a adequação da evidência referem-se, respectivamente, a",
+    "options": [
+      "origem e data.",
+      "relevância e quantidade.",
+      "formato e custo.",
+      "prazo e assinatura.",
+      "quantidade e qualidade."
+    ],
+    "answer": 4,
+    "explain": "Suficiência se relaciona ao volume de evidência. Adequação se relaciona à relevância e à confiabilidade.",
+    "topic": "h2"
+  },
+  {
+    "id": "aud-001",
+    "topic": "x1",
+    "prompt": "Segundo o art. 5º, § 1º, da Constituição, qual a regra de aplicação das normas definidoras de direitos e garantias fundamentais?",
+    "options": [
+      "Vigoram apenas após decreto do Executivo.",
+      "Dependem sempre de lei complementar.",
+      "Têm aplicação imediata.",
+      "Dependem de decisão prévia do Senado.",
+      "Aplicam-se exclusivamente à União."
+    ],
+    "answer": 2,
+    "explain": "A Constituição estabelece aplicação imediata, embora a concretização de certos direitos possa exigir medidas adicionais."
+  },
+  {
+    "id": "aud-002",
+    "topic": "x2",
+    "prompt": "O cidadão quer formalizar pedido contra abuso de poder perante uma repartição. Segundo o art. 5º, XXXIV, da Constituição, o exercício do direito de petição depende de taxa?",
+    "options": [
+      "Sim, se o pedido tiver mais de uma página.",
+      "Sim, salvo autorização judicial.",
+      "Não, é assegurado independentemente do pagamento de taxas.",
+      "Sim, exceto para servidor efetivo.",
+      "Sim, por se tratar de assunto administrativo."
+    ],
+    "answer": 2,
+    "explain": "O direito de petição para defesa de direitos ou reação a ilegalidade ou abuso de poder é assegurado sem cobrança de taxa."
+  },
+  {
+    "id": "aud-003",
+    "topic": "x3",
+    "prompt": "A quem o art. 30, I, da Constituição atribui a competência para legislar sobre assuntos de interesse local?",
+    "options": [
+      "Exclusivamente aos estados",
+      "Aos tribunais de contas",
+      "Apenas ao Senado Federal",
+      "Aos municípios",
+      "Apenas à União"
+    ],
+    "answer": 3,
+    "explain": "O interesse local constitui critério constitucional de competência legislativa municipal."
+  },
+  {
+    "id": "aud-004",
+    "topic": "x5",
+    "prompt": "Conforme o art. 31 da Constituição, quem exerce o controle externo da administração municipal, com auxílio do tribunal de contas competente?",
+    "options": [
+      "A controladoria do Executivo municipal",
+      "O Banco Central",
+      "A Procuradoria-Geral do Estado",
+      "O Poder Legislativo municipal",
+      "A secretaria de finanças"
+    ],
+    "answer": 3,
+    "explain": "O controle externo cabe à Câmara Municipal. O controle interno do Executivo complementa a fiscalização."
+  },
+  {
+    "id": "aud-005",
+    "topic": "x6",
+    "prompt": "Uma lei estadual é questionada em ação direta de inconstitucionalidade perante a Constituição Federal. Qual tribunal tem competência originária para essa ação?",
+    "options": [
+      "Tribunal Regional Federal",
+      "Supremo Tribunal Federal",
+      "Tribunal de Contas da União",
+      "Superior Tribunal de Justiça",
+      "Tribunal Superior Eleitoral"
+    ],
+    "answer": 1,
+    "explain": "O art. 102, I, a, atribui ao STF o julgamento da ação direta relativa a lei ou ato normativo federal ou estadual em face da Constituição Federal."
+  },
+  {
+    "id": "aud-006",
+    "topic": "x7",
+    "prompt": "Qual alternativa apresenta princípio expresso da ordem econômica no art. 170 da Constituição?",
+    "options": [
+      "Proibição geral de pequenas empresas",
+      "Livre concorrência",
+      "Eliminação da propriedade privada",
+      "Supressão da defesa do consumidor",
+      "Obrigatoriedade de monopólio privado"
+    ],
+    "answer": 1,
+    "explain": "A livre concorrência é um dos princípios enumerados no art. 170, IV."
+  },
+  {
+    "id": "aud-007",
+    "topic": "y1",
+    "prompt": "Um agente pratica ato dentro de sua competência formal, mas usa a medida para perseguir um desafeto. Que vício caracteriza a conduta?",
+    "options": [
+      "Excesso de competência por invasão de atribuição",
+      "Delegação regular",
+      "Desvio de finalidade",
+      "Desconcentração administrativa",
+      "Convalidação de forma"
+    ],
+    "answer": 2,
+    "explain": "Há desvio quando a competência é usada para alcançar finalidade diversa daquela fixada pelo ordenamento."
+  },
+  {
+    "id": "aud-008",
+    "topic": "y2",
+    "prompt": "Qual entidade integra a administração indireta e possui personalidade jurídica de direito público, sendo criada diretamente por lei específica?",
+    "options": [
+      "Empresa pública",
+      "Autarquia",
+      "Sociedade de economia mista",
+      "Departamento de uma secretaria",
+      "Secretaria municipal"
+    ],
+    "answer": 1,
+    "explain": "A autarquia tem personalidade de direito público e é criada por lei específica, conforme o art. 37, XIX, da Constituição."
+  },
+  {
+    "id": "aud-009",
+    "topic": "y3",
+    "prompt": "Um servidor ocupa função de confiança. Pelo art. 37, V, da Constituição, quem pode exercer tal função?",
+    "options": [
+      "Qualquer cidadão sem vínculo público",
+      "Servidor ocupante de cargo efetivo",
+      "Somente empregado de prestadora de serviços",
+      "Apenas agente político eleito",
+      "Qualquer estagiário aprovado em seleção"
+    ],
+    "answer": 1,
+    "explain": "A Constituição reserva funções de confiança a ocupantes de cargo efetivo. Elas se distinguem de cargos em comissão."
+  },
+  {
+    "id": "aud-010",
+    "topic": "y4",
+    "prompt": "A própria Administração decide retirar um ato válido e discricionário, ainda revogável, porque deixou de ser conveniente. Qual é a providência adequada?",
+    "options": [
+      "Anulação por ilegalidade",
+      "Convalidação",
+      "Ratificação",
+      "Aplicação de penalidade",
+      "Revogação"
+    ],
+    "answer": 4,
+    "explain": "A revogação se funda em conveniência ou oportunidade, respeitados os direitos adquiridos. A anulação decorre de ilegalidade."
+  },
+  {
+    "id": "aud-011",
+    "topic": "y5",
+    "prompt": "Ao fiscalizar o cumprimento de requisitos para o funcionamento de estabelecimentos, o município exerce predominantemente o poder",
+    "options": [
+      "constituinte originário.",
+      "de polícia administrativa.",
+      "hierárquico sobre particulares.",
+      "jurisdicional penal.",
+      "disciplinar sobre servidores."
+    ],
+    "answer": 1,
+    "explain": "O poder de polícia limita ou disciplina atividades privadas em função do interesse público. Veja o art. 78 do CTN."
+  },
+  {
+    "id": "aud-012",
+    "topic": "y6",
+    "prompt": "O art. 37, § 6º, da Constituição assegura direito de regresso contra o agente que causou dano a terceiro, nessa qualidade, em que hipótese?",
+    "options": [
+      "Apenas se o agente for eleito",
+      "Qualquer situação, mesmo sem dolo ou culpa",
+      "Somente dolo específico",
+      "Exclusivamente culpa gravíssima",
+      "Dolo ou culpa do agente"
+    ],
+    "answer": 4,
+    "explain": "A responsabilidade regressiva do agente exige elemento subjetivo, que pode ser dolo ou culpa."
+  },
+  {
+    "id": "aud-013",
+    "topic": "y7",
+    "prompt": "Considerando a redação atual do art. 1º, § 1º, da Lei 8.429/1992, qual elemento subjetivo é exigido nas condutas tipificadas nos arts. 9º, 10 e 11?",
+    "options": [
+      "Dolo",
+      "Mera negligência",
+      "Responsabilidade objetiva",
+      "Imperícia isolada",
+      "Culpa presumida"
+    ],
+    "answer": 0,
+    "explain": "A Lei 14.230/2021 passou a exigir conduta dolosa nos tipos mencionados. A mera voluntariedade é insuficiente."
+  },
+  {
+    "id": "aud-014",
+    "topic": "j1",
+    "prompt": "Segundo o art. 3º do CTN, qual elemento exclui a multa por infração do conceito de tributo?",
+    "options": [
+      "A cobrança por atividade vinculada",
+      "O caráter de sanção por ato ilícito",
+      "A compulsoriedade",
+      "A instituição por lei",
+      "A cobrança em dinheiro"
+    ],
+    "answer": 1,
+    "explain": "A prestação tributária não constitui sanção por ilícito. A multa pode integrar obrigação principal sem se tornar tributo."
+  },
+  {
+    "id": "aud-015",
+    "topic": "j2",
+    "prompt": "Pela regra constitucional da irretroatividade, é vedado exigir tributo em relação a qual fato gerador?",
+    "options": [
+      "Ao ocorrido antes do início da vigência da lei que o instituiu ou aumentou",
+      "Ao posterior ao cumprimento das anterioridades aplicáveis",
+      "Ao ocorrido depois de uma redução de alíquota, em todos os casos",
+      "Ao ocorrido no terceiro exercício de vigência da lei",
+      "A qualquer fato futuro previsto em lei"
+    ],
+    "answer": 0,
+    "explain": "O art. 150, III, a, veda atingir fato gerador anterior à vigência da lei de instituição ou aumento."
+  },
+  {
+    "id": "aud-016",
+    "topic": "j3",
+    "prompt": "Segundo a repartição constitucional de competências, a qual ente compete instituir o imposto sobre a renda e proventos de qualquer natureza?",
+    "options": [
+      "Municípios, exclusivamente",
+      "União",
+      "Estados, exclusivamente",
+      "Distrito Federal, exclusivamente",
+      "Comitê Gestor do IBS"
+    ],
+    "answer": 1,
+    "explain": "O IR é imposto de competência da União conforme o art. 153, III. Repartição de receitas é tema distinto."
+  },
+  {
+    "id": "aud-017",
+    "topic": "j5",
+    "prompt": "Na Constituição após a EC 132/2023, quais entes compartilham a competência relativa ao IBS, nos termos do art. 156-A?",
+    "options": [
+      "União e municípios, apenas",
+      "Estados e União, apenas",
+      "União, exclusivamente",
+      "Estados, Distrito Federal e municípios",
+      "Municípios, exclusivamente"
+    ],
+    "answer": 3,
+    "explain": "O art. 156-A prevê competência compartilhada dos entes subnacionais indicados e instituição por lei complementar."
+  },
+  {
+    "id": "aud-018",
+    "topic": "j6",
+    "prompt": "Quando um município recebe parte do produto de imposto de competência estadual, essa repartição, por si só, transfere a competência legislativa para instituir o imposto?",
+    "options": [
+      "O imposto converte-se automaticamente em taxa.",
+      "Sim, apenas no exercício seguinte.",
+      "Sim, desde que o município receba ao menos 10%.",
+      "Sim. O recebedor da receita torna-se o único competente.",
+      "Não. A titularidade da receita pode ser partilhada sem transferência de competência."
+    ],
+    "answer": 4,
+    "explain": "O art. 6º, parágrafo único, do CTN conserva a competência legislativa atribuída pela Constituição, ainda que a receita seja repartida."
+  },
+  {
+    "id": "aud-019",
+    "topic": "j7",
+    "prompt": "Por determinação da legislação tributária, uma empresa deve entregar uma declaração mesmo sem ter imposto a pagar. A obrigação de declarar é",
+    "options": [
+      "um caso de remissão.",
+      "uma causa de extinção do crédito.",
+      "uma modalidade de moratória.",
+      "acessória.",
+      "principal de pagar tributo."
+    ],
+    "answer": 3,
+    "explain": "Pelo art. 113, § 2º, do CTN, deveres instrumentais de interesse da arrecadação ou fiscalização constituem obrigações acessórias."
+  },
+  {
+    "id": "aud-020",
+    "topic": "j8",
+    "prompt": "Segundo o art. 142 do CTN, que procedimento administrativo constitui o crédito tributário e determina a matéria tributável e o montante devido?",
+    "options": [
+      "Isenção",
+      "Lançamento",
+      "Transação",
+      "Parcelamento",
+      "Remissão"
+    ],
+    "answer": 1,
+    "explain": "O lançamento é a atividade administrativa vinculada que, entre outras funções, verifica o fato gerador e constitui o crédito."
+  },
+  {
+    "id": "aud-021",
+    "topic": "j9",
+    "prompt": "Qual prestação de transporte oneroso está, em regra, no campo de incidência do ICMS disciplinado pela LC 87/1996?",
+    "options": [
+      "Reparo de calçado sem fornecimento de peças",
+      "Transporte exclusivamente dentro de um único município",
+      "Guarda de veículos em estacionamento local",
+      "Transporte intermunicipal de passageiros",
+      "Emissão de parecer contábil"
+    ],
+    "answer": 3,
+    "explain": "A Lei Kandir contempla transportes intermunicipais e interestaduais. Transporte de natureza municipal segue disciplina própria."
+  },
+  {
+    "id": "aud-022",
+    "topic": "j10",
+    "prompt": "Nos termos do art. 2º, § 3º, da Lei de Responsabilidade Fiscal, qual período é considerado na apuração da receita corrente líquida?",
+    "options": [
+      "Mês de referência e os onze anteriores",
+      "Trimestre seguinte à apuração",
+      "Ano civil anterior, necessariamente",
+      "Últimos dois meses de cada semestre",
+      "Apenas o mês de referência"
+    ],
+    "answer": 0,
+    "explain": "A LC 101/2000 adota uma janela móvel de doze meses e exclui duplicidades."
+  },
+  {
+    "id": "aud-023",
+    "topic": "j11",
+    "prompt": "Qual condição consta do art. 6º da LC 105/2001 para o exame de registros de instituições financeiras por autoridade fiscal competente?",
+    "options": [
+      "Publicação prévia dos extratos em diário oficial",
+      "Autorização de entidade privada de classe",
+      "Processo administrativo instaurado ou procedimento fiscal em curso e indispensabilidade reconhecida pela autoridade competente",
+      "Simples curiosidade funcional sem processo",
+      "Pedido informal de qualquer particular"
+    ],
+    "answer": 2,
+    "explain": "A lei exige a existência do procedimento ou processo e a avaliação de indispensabilidade. Permanece o dever de sigilo."
+  },
+  {
+    "id": "aud-024",
+    "topic": "j12",
+    "prompt": "Segundo o art. 5º da LC 116/2003, quem é o contribuinte do ISS?",
+    "options": [
+      "Todo consumidor final de mercadoria",
+      "O município vizinho ao do prestador",
+      "A instituição bancária que processou o pagamento, sempre",
+      "O prestador do serviço",
+      "O tomador, obrigatoriamente em qualquer operação"
+    ],
+    "answer": 3,
+    "explain": "Contribuinte e responsável podem ser pessoas diferentes. A lei define como contribuinte o prestador."
+  },
+  {
+    "id": "aud-025",
+    "topic": "j13",
+    "prompt": "Qual regime é estabelecido pela LC 123/2006 para arrecadação unificada de tributos de microempresas e empresas de pequeno porte que atendam às condições legais?",
+    "options": [
+      "Regime de execução fiscal",
+      "Lucro real obrigatório",
+      "Simples Nacional",
+      "Fundo de Participação dos Municípios",
+      "Regime geral de previdência"
+    ],
+    "answer": 2,
+    "explain": "O art. 12 da LC 123/2006 institui o Simples Nacional, regulamentado também pela Resolução CGSN 140/2018."
+  },
+  {
+    "id": "aud-026",
+    "topic": "j14",
+    "prompt": "Quais tributos dão nome à dupla IBS e CBS tratada pela LC 214/2025?",
+    "options": [
+      "Imposto sobre Bens e Serviços e Contribuição de Balanço Social",
+      "Imposto sobre Bens e Salários e Contribuição sobre Benefícios Sindicais",
+      "Imposto Bancário Seletivo e Contribuição sobre Bens Sucessórios",
+      "Imposto sobre Benefícios Sociais e Contribuição Bancária Solidária",
+      "Imposto sobre Bens e Serviços e Contribuição Social sobre Bens e Serviços"
+    ],
+    "answer": 4,
+    "explain": "O art. 1º da LC 214/2025 distingue o imposto compartilhado entre entes subnacionais e a contribuição de competência da União."
+  },
+  {
+    "id": "aud-027",
+    "topic": "j15",
+    "prompt": "Qual entidade foi instituída pelo art. 1º da Lei Complementar 227/2026 para a gestão do IBS?",
+    "options": [
+      "Comitê Gestor do Simples Nacional",
+      "Conselho de Recursos do Sistema Financeiro Nacional",
+      "Conselho Municipal de Tributos de Sorocaba",
+      "Comitê Gestor do Imposto sobre Bens e Serviços",
+      "Secretaria do Tesouro Nacional"
+    ],
+    "answer": 3,
+    "explain": "A LC 227/2026 disciplina o CGIBS, cuja finalidade se relaciona à administração do imposto compartilhado."
+  },
+  {
+    "id": "aud-028",
+    "topic": "j16",
+    "prompt": "Qual assunto motivou as alterações no CTN promovidas pela LC 236/2026?",
+    "options": [
+      "Organização do sistema eleitoral",
+      "Criação do imposto sobre a renda",
+      "Regulamentação do serviço público de telefonia",
+      "Extinção dos impostos municipais",
+      "Solução de controvérsias, consensualidade e processo administrativo tributário e aduaneiro"
+    ],
+    "answer": 4,
+    "explain": "A LC 236/2026 introduz no CTN normas gerais sobre esses meios e procedimentos em matéria tributária e aduaneira."
+  },
+  {
+    "id": "aud-029",
+    "topic": "j17",
+    "prompt": "Conforme o art. 8º da Lei 6.830/1980, qual é o prazo indicado na citação para o executado pagar a dívida ou garantir a execução fiscal?",
+    "options": [
+      "15 dias",
+      "10 dias",
+      "2 dias",
+      "5 dias",
+      "30 dias"
+    ],
+    "answer": 3,
+    "explain": "O prazo de cinco dias se refere ao pagamento ou à garantia. A apresentação de embargos segue regra própria."
+  },
+  {
+    "id": "aud-030",
+    "topic": "z1",
+    "prompt": "Nos termos do art. 29 da Constituição, a Lei Orgânica de Sorocaba é promulgada por qual órgão?",
+    "options": [
+      "Assembleia Legislativa estadual",
+      "Secretaria da Fazenda",
+      "Câmara Municipal",
+      "Tribunal de Contas do Estado",
+      "Congresso Nacional"
+    ],
+    "answer": 2,
+    "explain": "A Constituição atribui à Câmara Municipal a votação e a promulgação da lei orgânica do município."
+  },
+  {
+    "id": "aud-031",
+    "topic": "z2",
+    "prompt": "Um auditor precisa consultar a lei local que dispõe sobre o sistema tributário de Sorocaba de forma geral. Qual referência é indicada pelo edital?",
+    "options": [
+      "Lei 3.185/1989",
+      "Lei 4.994/1995",
+      "Lei 11.771/2018",
+      "Lei 1.444/1966",
+      "Lei 12.400/2021"
+    ],
+    "answer": 3,
+    "explain": "O Anexo II associa a Lei 1.444/1966 ao sistema tributário municipal. As demais referências tratam de temas mais específicos."
+  },
+  {
+    "id": "aud-032",
+    "topic": "z4",
+    "prompt": "Qual matéria é tratada pela Lei 3.436/1990 de Sorocaba, conforme o programa de legislação municipal?",
+    "options": [
+      "Instituição do ITBI",
+      "Pagamento do ISSQN por bancos",
+      "Isenção e remissão de IPTU",
+      "Controle de pessoal da Câmara",
+      "Criação do Conselho Municipal de Tributos"
+    ],
+    "answer": 2,
+    "explain": "A Lei 3.436/1990 é a referência local do edital para isenção e remissão ligadas ao IPTU."
+  },
+  {
+    "id": "aud-033",
+    "topic": "z5",
+    "prompt": "Um processo envolve a Taxa de Fiscalização de Instalação e de Funcionamento em Sorocaba. Qual lei local o programa relaciona à cobrança?",
+    "options": [
+      "Lei 12.099/2019",
+      "Lei 3.436/1990",
+      "Lei 11.482/2016",
+      "Lei 4.994/1995",
+      "Lei 3.444/1990"
+    ],
+    "answer": 4,
+    "explain": "A Lei 3.444/1990 trata dessa taxa. A Lei 3.436, do mesmo ano, aborda benefícios relativos ao IPTU."
+  },
+  {
+    "id": "aud-034",
+    "topic": "z6",
+    "prompt": "Qual é a lei municipal sobre o ISSQN indicada pelo edital de Sorocaba como base para a regulamentação dos arts. 23 e 24-A?",
+    "options": [
+      "Lei 4.994/1995",
+      "Lei 1.444/1966",
+      "Lei 11.771/2018",
+      "Lei 3.185/1989",
+      "Lei 12.400/2021"
+    ],
+    "answer": 0,
+    "explain": "A Lei 4.994/1995 disciplina o imposto municipal sobre serviços e é citada pelos decretos de regulamentação."
+  },
+  {
+    "id": "aud-035",
+    "topic": "z7",
+    "prompt": "Segundo o Anexo II, qual decreto regulamenta o § 1º do art. 24-A da Lei 4.994/1995 de Sorocaba?",
+    "options": [
+      "Decreto 14.121/2004",
+      "Decreto 25.826/2020",
+      "Decreto 19.175/2011",
+      "Decreto 24.924/2019",
+      "Decreto 27.034/2022"
+    ],
+    "answer": 4,
+    "explain": "O Decreto 27.034/2022 se refere ao art. 24-A. O Decreto 14.121/2004 se relaciona ao art. 23, § 2º."
+  },
+  {
+    "id": "aud-036",
+    "topic": "z8",
+    "prompt": "Que órgão colegiado foi criado pela Lei 11.482/2016, relacionada ao processo tributário resultante de lançamento de ofício em Sorocaba?",
+    "options": [
+      "Conselho Monetário Nacional",
+      "Tribunal de Contas da União",
+      "Conselho Regional de Contabilidade",
+      "Conselho Municipal de Tributos",
+      "Comitê Gestor do Simples Nacional"
+    ],
+    "answer": 3,
+    "explain": "O edital vincula o processo administrativo e o Conselho Municipal de Tributos à Lei 11.482/2016."
+  },
+  {
+    "id": "aud-037",
+    "topic": "z9",
+    "prompt": "Qual lei indicada no edital reúne diretrizes para procedimentos de conciliação na atuação tributária, de reparação e ressarcimento do Concilia Sorocaba?",
+    "options": [
+      "Lei 11.482/2016",
+      "Lei 11.771/2018",
+      "Lei 4.994/1995",
+      "Lei 3.444/1990",
+      "Lei 12.400/2021"
+    ],
+    "answer": 4,
+    "explain": "O programa associa a Lei 12.400/2021 aos procedimentos do Centro Municipal de Prevenção e Conciliação de Conflitos."
+  },
+  {
+    "id": "aud-038",
+    "topic": "z10",
+    "prompt": "Para examinar os incentivos municipais ao desenvolvimento econômico previstos na Lei 12.099/2019 de Sorocaba, qual decreto regulamentador deve ser consultado?",
+    "options": [
+      "14.121/2004",
+      "25.826/2020",
+      "27.034/2022",
+      "24.924/2019",
+      "19.175/2011"
+    ],
+    "answer": 1,
+    "explain": "O Anexo II indica o Decreto 25.826/2020 como regulamento da Lei 12.099/2019."
+  },
+  {
+    "id": "aud-039",
+    "topic": "z11",
+    "prompt": "Qual par normativo trata de incentivos ligados a empresas, universidades e instituições de pesquisa na área do Parque Tecnológico de Sorocaba?",
+    "options": [
+      "Lei 4.994/1995 e Decreto 27.034/2022",
+      "Lei 3.185/1989 e Decreto 19.175/2011",
+      "Lei 12.099/2019 e Decreto 25.826/2020",
+      "Lei 11.771/2018 e Decreto 24.924/2019",
+      "Lei 4.994/1995 e Decreto 14.121/2004"
+    ],
+    "answer": 3,
+    "explain": "A referência específica ao Parque Tecnológico distingue a Lei 11.771/2018 e seu regulamento do incentivo geral ao desenvolvimento econômico."
+  },
+  {
+    "id": "aud-040",
+    "topic": "k1",
+    "prompt": "Segundo o CPC 00 (R2), quais usuários são destinatários primários dos relatórios financeiros para fins gerais?",
+    "options": [
+      "Exclusivamente empregados atuais",
+      "Investidores e credores por empréstimos e outros credores, existentes e potenciais",
+      "Somente diretores da entidade",
+      "Somente órgãos arrecadadores",
+      "Apenas concorrentes comerciais"
+    ],
+    "answer": 1,
+    "explain": "Esses usuários tomam decisões sobre o fornecimento de recursos e podem não ter acesso direto às informações internas."
+  },
+  {
+    "id": "aud-041",
+    "topic": "k4",
+    "prompt": "Qual demonstração apresenta a posição patrimonial e financeira da entidade em uma determinada data?",
+    "options": [
+      "Demonstração do valor adicionado",
+      "Balanço patrimonial",
+      "Demonstração das mutações do patrimônio líquido",
+      "Demonstração do resultado do exercício",
+      "Demonstração dos fluxos de caixa"
+    ],
+    "answer": 1,
+    "explain": "O balanço apresenta ativos, passivos e patrimônio líquido em uma data. As demais demonstrações descrevem movimentos ao longo de um período."
+  },
+  {
+    "id": "aud-042",
+    "topic": "k5",
+    "prompt": "Uma sociedade teve receita líquida de R$ 320 mil e custo das mercadorias vendidas de R$ 190 mil. Qual é o lucro bruto?",
+    "options": [
+      "R$ 320 mil",
+      "R$ 110 mil",
+      "R$ 190 mil",
+      "R$ 130 mil",
+      "R$ 510 mil"
+    ],
+    "answer": 3,
+    "explain": "O lucro bruto resulta da receita líquida menos o custo das vendas. Outras despesas entram em etapas posteriores da DRE."
+  },
+  {
+    "id": "aud-043",
+    "topic": "h1",
+    "prompt": "Qual trabalho tem como finalidade característica produzir prova técnica contábil para esclarecer pontos de um litígio?",
+    "options": [
+      "Auditoria independente de demonstrações para fins gerais",
+      "Elaboração de orçamento comercial",
+      "Conciliação mensal de folha de pagamento",
+      "Escrituração rotineira",
+      "Perícia contábil"
+    ],
+    "answer": 4,
+    "explain": "A perícia aplica conhecimento especializado a uma questão controvertida e pode resultar em laudo pericial."
+  },
+  {
+    "id": "aud-044",
+    "topic": "h4",
+    "prompt": "Escolhe-se ao acaso o primeiro comprovante entre os dez iniciais e, a partir dele, examina-se cada décimo documento da listagem. Que seleção é essa?",
+    "options": [
+      "Por conveniência",
+      "Por blocos contíguos",
+      "Censo integral",
+      "Seleção exclusiva dos documentos de maior valor",
+      "Sistemática"
+    ],
+    "answer": 4,
+    "explain": "A característica decisiva é o intervalo constante após a escolha do primeiro elemento."
+  },
+  {
+    "id": "aud-045",
+    "topic": "h5",
+    "prompt": "Um auditor pede que o banco lhe envie diretamente uma resposta escrita sobre os saldos de uma entidade. Qual procedimento emprega?",
+    "options": [
+      "Inspeção física de caixa",
+      "Recálculo",
+      "Indagação interna informal",
+      "Confirmação externa",
+      "Observação"
+    ],
+    "answer": 3,
+    "explain": "A evidência é obtida pelo auditor diretamente de um terceiro em resposta à solicitação."
+  },
+  {
+    "id": "aud-046",
+    "topic": "h6",
+    "prompt": "Com evidência suficiente, o auditor conclui que as distorções identificadas são relevantes e generalizadas. Qual opinião cabe segundo a NBC TA 705?",
+    "options": [
+      "Com ressalva por efeito não generalizado",
+      "Sem modificação com parágrafo de ênfase como substituto da opinião",
+      "Abstenção por falta de evidência",
+      "Sem modificação",
+      "Adversa"
+    ],
+    "answer": 4,
+    "explain": "Distorções comprovadas, relevantes e generalizadas justificam opinião adversa. A abstenção decorre, em regra, da falta de evidência suficiente com possíveis efeitos relevantes e generalizados."
+  },
+  {
+    "id": "aud-047",
+    "topic": "x4",
+    "prompt": "Um concurso foi aberto com validade de 18 meses. Segundo o art. 37, III, da Constituição, qual é a prorrogação admitida, se cabível?",
+    "options": [
+      "Uma vez, por 24 meses",
+      "Por prazo indeterminado",
+      "Duas vezes, por 9 meses cada",
+      "Uma única vez, por 18 meses",
+      "Exatamente três vezes, por 6 meses"
+    ],
+    "answer": 3,
+    "explain": "O prazo inicial pode ser de até dois anos e a prorrogação, uma única vez, por igual período."
+  },
+  {
+    "id": "aud-048",
+    "topic": "x5",
+    "prompt": "O parecer prévio emitido pelo órgão competente sobre as contas anuais do prefeito deixa de prevalecer por decisão de que fração dos membros da Câmara, conforme o art. 31, § 2º, da Constituição?",
+    "options": [
+      "Dois terços",
+      "Um terço",
+      "Um décimo",
+      "Metade dos presentes, em qualquer caso",
+      "Um quarto"
+    ],
+    "answer": 0,
+    "explain": "A Constituição exige decisão de dois terços dos membros da Câmara Municipal."
+  },
+  {
+    "id": "aud-049",
+    "topic": "y2",
+    "prompt": "Uma secretaria reparte tarefas entre departamentos da mesma pessoa jurídica, sem criar outra entidade. O que ocorreu?",
+    "options": [
+      "Criação de fundação pública",
+      "Privatização",
+      "Descentralização por outorga a autarquia",
+      "Concessão a empresa privada",
+      "Desconcentração"
+    ],
+    "answer": 4,
+    "explain": "A desconcentração distribui atribuições entre órgãos internos de uma mesma pessoa jurídica."
+  },
+  {
+    "id": "aud-050",
+    "topic": "y5",
+    "prompt": "Ao apurar falta funcional de um servidor e aplicar a penalidade cabível, observados o processo e a defesa, a Administração exerce qual poder predominante?",
+    "options": [
+      "De polícia sobre o comércio local",
+      "Legislativo tributário",
+      "De desapropriação",
+      "Constituinte derivado",
+      "Disciplinar"
+    ],
+    "answer": 4,
+    "explain": "O poder disciplinar permite sancionar infrações no âmbito de uma relação especial com a Administração."
+  },
+  {
+    "id": "aud-051",
+    "topic": "j1",
+    "prompt": "O município cobra pela utilização efetiva de serviço público específico e divisível prestado ao contribuinte. Segundo o art. 77 do CTN, qual espécie tributária se ajusta à descrição?",
+    "options": [
+      "Imposto",
+      "Taxa",
+      "Contribuição de melhoria",
+      "Imposto extraordinário",
+      "Empréstimo compulsório"
+    ],
+    "answer": 1,
+    "explain": "A taxa pode ter como fato gerador serviço público específico e divisível ou exercício regular do poder de polícia."
+  },
+  {
+    "id": "aud-052",
+    "topic": "j4",
+    "prompt": "Sem considerar hipóteses de imunidade, qual imposto municipal está associado à transmissão onerosa entre vivos de propriedade imobiliária?",
+    "options": [
+      "ITBI",
+      "ITCMD",
+      "IPI",
+      "IPVA",
+      "IR"
+    ],
+    "answer": 0,
+    "explain": "O art. 156, II, da Constituição contempla a transmissão imobiliária onerosa entre vivos. A transmissão por doação tem disciplina distinta."
+  },
+  {
+    "id": "aud-053",
+    "topic": "j7",
+    "prompt": "Pelo art. 121 do CTN, como se denomina o sujeito passivo que tem relação pessoal e direta com o fato gerador da obrigação principal?",
+    "options": [
+      "Depositário judicial",
+      "Responsável sem vínculo direto definido apenas por lei",
+      "Sujeito ativo",
+      "Agente arrecadador",
+      "Contribuinte"
+    ],
+    "answer": 4,
+    "explain": "O vínculo pessoal e direto identifica o contribuinte. A responsabilidade de terceiro decorre de disposição expressa de lei."
+  },
+  {
+    "id": "aud-054",
+    "topic": "j8",
+    "prompt": "Qual destas situações suspende a exigibilidade do crédito tributário segundo o art. 151 do CTN?",
+    "options": [
+      "Pagamento integral",
+      "Prescrição",
+      "Compensação efetivada",
+      "Depósito do montante integral",
+      "Remissão"
+    ],
+    "answer": 3,
+    "explain": "O depósito integral suspende a exigibilidade. As demais opções são modalidades de extinção previstas no art. 156."
+  },
+  {
+    "id": "aud-055",
+    "topic": "j8",
+    "prompt": "Nos termos do art. 175 do CTN, qual par de institutos exclui o crédito tributário?",
+    "options": [
+      "Pagamento e compensação",
+      "Transação e remissão",
+      "Moratória e parcelamento",
+      "Prescrição e decadência",
+      "Isenção e anistia"
+    ],
+    "answer": 4,
+    "explain": "O art. 175 reúne isenção e anistia. A exclusão não dispensa por si só as obrigações acessórias pertinentes."
+  },
+  {
+    "id": "aud-056",
+    "topic": "j17",
+    "prompt": "Segundo a Lei de Execuções Fiscais, qual documento instrui a petição inicial e identifica o crédito inscrito?",
+    "options": [
+      "Certidão de Dívida Ativa",
+      "Extrato do cadastro eleitoral",
+      "Declaração geral de quitação",
+      "Parecer prévio sobre as contas anuais",
+      "Certidão negativa de débitos"
+    ],
+    "answer": 0,
+    "explain": "O art. 6º, § 1º, da Lei 6.830/1980 prevê a Certidão de Dívida Ativa como parte integrante da inicial."
+  },
+  {
+    "id": "aud-057",
+    "topic": "k2",
+    "prompt": "Um ativo de R$ 90 mil foi adquirido com R$ 30 mil pagos em dinheiro e o restante financiado, sem juros ou custos iniciais. Qual a mudança no ativo total no ato da compra?",
+    "options": [
+      "Aumento de R$ 90 mil",
+      "Aumento de R$ 60 mil",
+      "Nenhuma alteração",
+      "Redução de R$ 30 mil",
+      "Aumento de R$ 30 mil"
+    ],
+    "answer": 1,
+    "explain": "Entram R$ 90 mil em bens e saem R$ 30 mil do caixa. O saldo de R$ 60 mil também aumenta o passivo."
+  },
+  {
+    "id": "aud-058",
+    "topic": "k2",
+    "prompt": "Antes de pagar uma dívida contabilizada de R$ 15 mil, a empresa tinha ativo de R$ 100 mil e passivo de R$ 40 mil. Sem descontos ou encargos, qual é o patrimônio líquido após o pagamento?",
+    "options": [
+      "R$ 75 mil",
+      "R$ 55 mil",
+      "R$ 60 mil",
+      "R$ 45 mil",
+      "R$ 85 mil"
+    ],
+    "answer": 2,
+    "explain": "O ativo cai para 85 e o passivo para 25, ambos em milhares. A diferença continua em 60."
+  },
+  {
+    "id": "aud-059",
+    "topic": "k3",
+    "prompt": "Um serviço foi integralmente prestado e aceito em novembro, com recebimento em janeiro. Satisfeitos em novembro todos os critérios de reconhecimento, em que mês a receita é reconhecida pelo regime de competência?",
+    "options": [
+      "Novembro",
+      "Janeiro",
+      "Fevereiro",
+      "No mês em que a entidade distribuir o lucro",
+      "Dezembro"
+    ],
+    "answer": 0,
+    "explain": "O reconhecimento segue o cumprimento da prestação. O recebimento posterior liquida o direito registrado."
+  },
+  {
+    "id": "aud-060",
+    "topic": "k3",
+    "prompt": "Em 1º de janeiro, foram pagos R$ 12 mil por seguro de doze meses com cobertura uniforme a partir dessa data. Quanto corresponde à despesa até 31 de março?",
+    "options": [
+      "R$ 12 mil",
+      "R$ 1 mil",
+      "R$ 3 mil",
+      "R$ 9 mil",
+      "R$ 4 mil"
+    ],
+    "answer": 2,
+    "explain": "Cada mês consome R$ 1 mil da cobertura. No primeiro trimestre reconhecem-se três meses e o restante é antecipação."
+  },
+  {
+    "id": "aud-061",
+    "topic": "k4",
+    "prompt": "Uma entidade possui ativo circulante de R$ 250 mil e passivo circulante de R$ 175 mil. Qual é o capital circulante líquido?",
+    "options": [
+      "R$ 75 mil",
+      "R$ 250 mil",
+      "R$ 25 mil",
+      "R$ 175 mil",
+      "R$ 425 mil"
+    ],
+    "answer": 0,
+    "explain": "O capital circulante líquido é a diferença entre ativo circulante e passivo circulante."
+  },
+  {
+    "id": "aud-062",
+    "topic": "k5",
+    "prompt": "A DMPL inicia com R$ 200 mil de patrimônio líquido, recebe aporte de R$ 40 mil, registra lucro de R$ 25 mil e distribuição de R$ 10 mil. Sem outros eventos, qual o saldo final?",
+    "options": [
+      "R$ 255 mil",
+      "R$ 215 mil",
+      "R$ 235 mil",
+      "R$ 275 mil",
+      "R$ 265 mil"
+    ],
+    "answer": 0,
+    "explain": "Somam-se aporte e lucro ao saldo inicial e deduz-se a distribuição. O cálculo é 200 + 40 + 25 − 10."
+  },
+  {
+    "id": "aud-063",
+    "topic": "h1",
+    "prompt": "Na auditoria independente de demonstrações contábeis, qual é o nível de segurança buscado sobre a ausência de distorção relevante no conjunto?",
+    "options": [
+      "Garantia integral de solvência futura",
+      "Certificação de eficiência de toda decisão gerencial",
+      "Segurança absoluta contra qualquer erro",
+      "Certeza de inexistência de qualquer fraude",
+      "Segurança razoável"
+    ],
+    "answer": 4,
+    "explain": "A NBC TA 200 trata de segurança razoável, nível elevado sujeito às limitações inerentes à auditoria."
+  },
+  {
+    "id": "aud-064",
+    "topic": "h2",
+    "prompt": "Qual informação ajuda um auditor experiente sem contato anterior com o trabalho a entender os testes executados?",
+    "options": [
+      "Somente o calendário de feriados",
+      "O currículo do gerente administrativo",
+      "Exclusivamente o orçamento da entidade",
+      "Natureza, época, extensão, resultados e conclusões dos procedimentos",
+      "Apenas o valor final das demonstrações"
+    ],
+    "answer": 3,
+    "explain": "A documentação deve permitir reconstruir os procedimentos e a base das conclusões, conforme a NBC TA 230."
+  },
+  {
+    "id": "aud-065",
+    "topic": "h3",
+    "prompt": "Qual risco corresponde à possibilidade de que os procedimentos do auditor deixem de identificar uma distorção relevante que existe?",
+    "options": [
+      "Risco de detecção",
+      "Risco cambial",
+      "Risco inerente",
+      "Risco de controle",
+      "Risco de liquidez"
+    ],
+    "answer": 0,
+    "explain": "O risco de detecção se relaciona à eficácia dos procedimentos executados pelo auditor."
+  },
+  {
+    "id": "aud-066",
+    "topic": "h4",
+    "prompt": "Mantidas as demais condições, o auditor quer reduzir o risco de amostragem em um teste de controles. Que ajuste, em regra, contribui para isso?",
+    "options": [
+      "Eliminar a definição da população",
+      "Selecionar apenas os itens mais fáceis",
+      "Excluir sem critério unidades da população",
+      "Aumentar o tamanho da amostra",
+      "Reduzir o tamanho da amostra"
+    ],
+    "answer": 3,
+    "explain": "Uma amostra maior, selecionada adequadamente, tende a reduzir a incerteza decorrente da amostragem."
+  },
+  {
+    "id": "aud-067",
+    "topic": "h5",
+    "prompt": "O auditor refaz as multiplicações e somas de uma folha de pagamento para conferir a exatidão aritmética. Qual procedimento realizou?",
+    "options": [
+      "Recálculo",
+      "Indagação",
+      "Confirmação externa",
+      "Inspeção física",
+      "Observação"
+    ],
+    "answer": 0,
+    "explain": "A conferência matemática de documentos é recálculo, procedimento descrito na NBC TA 500."
+  },
+  {
+    "id": "aud-068",
+    "topic": "h6",
+    "prompt": "O auditor obteve evidência suficiente e identificou uma distorção relevante, mas sem efeitos generalizados. Segundo a NBC TA 705, qual opinião é apropriada?",
+    "options": [
+      "Com ressalva",
+      "Abstenção de opinião",
+      "Sem modificação obrigatória",
+      "Adversa",
+      "Sem opinião por impedimento pessoal"
+    ],
+    "answer": 0,
+    "explain": "Quando a distorção é relevante, mas seus efeitos não são generalizados, a opinião adequada é a com ressalva."
+  }
+]

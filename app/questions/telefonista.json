@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "t1",
+    "prompt": "Antes de transferir uma chamada para outro setor, qual providência favorece a continuidade do atendimento?",
+    "options": [
+      "Transferir em silêncio para agilizar.",
+      "Solicitar dados pessoais sem relação com o pedido.",
+      "Encerrar a chamada e esperar novo contato.",
+      "Confirmar o destino e informar a transferência ao solicitante.",
+      "Escolher qualquer ramal livre."
+    ],
+    "answer": 3,
+    "explain": "O encaminhamento deve ser explicado e ter destino pertinente à solicitação.",
+    "topic": "t1"
+  },
+  {
+    "id": "t3",
+    "prompt": "Ao anotar um recado para retorno, que ação reduz o risco de erro de transcrição?",
+    "options": [
+      "Registrar apenas o primeiro nome.",
+      "Confiar no identificador de chamadas sem confirmar.",
+      "Repetir o número ao interlocutor para confirmação.",
+      "Deixar a anotação para o fim do expediente.",
+      "Compartilhar o recado em grupo aberto."
+    ],
+    "answer": 2,
+    "explain": "A confirmação permite corrigir imediatamente um dígito incorreto.",
+    "topic": "t3"
+  },
+  {
+    "id": "t4",
+    "prompt": "Em uma central telefônica privada, como se chama a extensão interna que identifica um ponto de atendimento?",
+    "options": [
+      "Modem",
+      "Provedor",
+      "Roteador",
+      "Repetidor",
+      "Ramal"
+    ],
+    "answer": 4,
+    "explain": "O ramal identifica uma extensão dentro da central e permite o encaminhamento interno.",
+    "topic": "t4"
+  },
+  {
+    "id": "t5",
+    "prompt": "O atendente precisa consultar uma orientação e a ligação ficará em espera. Qual conduta é adequada?",
+    "options": [
+      "Explicar o motivo, pedir autorização para a espera e dar retorno.",
+      "Ativar a espera sem explicar.",
+      "Prometer uma solução sem consultar.",
+      "Interromper o solicitante e desligar.",
+      "Conversar com colegas com a linha aberta."
+    ],
+    "answer": 0,
+    "explain": "Informar e pedir consentimento permite ao cidadão escolher se prefere esperar.",
+    "topic": "t5"
+  },
+  {
+    "id": "c2",
+    "prompt": "Um usuário não entende a sigla mencionada. Qual medida reduz a barreira de comunicação?",
+    "options": [
+      "Falar a sigla mais alto.",
+      "Repetir a frase mais rápido.",
+      "Informar outra sigla equivalente.",
+      "Explicar a sigla em linguagem simples e checar a compreensão.",
+      "Encerrar o atendimento."
+    ],
+    "answer": 3,
+    "explain": "O problema é de significado. Uma explicação em linguagem acessível seguida de confirmação trata a causa.",
+    "topic": "c2"
+  },
+  {
+    "id": "c4",
+    "prompt": "Um desconhecido pede o telefone particular de outra pessoa. Como proceder?",
+    "options": [
+      "Fornecer o dado se houver insistência.",
+      "Divulgar apenas parte do número.",
+      "Preservar o dado e orientar sobre o canal autorizado.",
+      "Usar o telefone pessoal para repassar o dado.",
+      "Ler o cadastro em voz alta."
+    ],
+    "answer": 2,
+    "explain": "O atendimento deve preservar a privacidade e respeitar os procedimentos da instituição.",
+    "topic": "c4"
+  },
+  {
+    "id": "f2",
+    "prompt": "Em uma planilha, qual referência mantém coluna e linha fixas ao copiar uma fórmula?",
+    "options": [
+      "B3",
+      "$B3",
+      "B$3",
+      "B4",
+      "$B$3"
+    ],
+    "answer": 4,
+    "explain": "O sinal de cifrão antes da coluna e da linha torna a referência absoluta.",
+    "topic": "f2"
+  },
+  {
+    "id": "tel-001",
+    "topic": "t1",
+    "prompt": "Uma pessoa liga e diz apenas “Preciso resolver o problema do meu cadastro”. Qual é a melhor pergunta inicial para identificar o destino da ligação?",
+    "options": [
+      "“Qual é a senha do cadastro?”",
+      "“Qual é sua renda familiar?”",
+      "“De qual serviço é o cadastro e o que precisa ser alterado?”",
+      "“Qual é o número do seu documento de identidade?”",
+      "“Posso passar para a primeira unidade disponível?”"
+    ],
+    "answer": 2,
+    "explain": "Identificar o serviço e a natureza do pedido orienta a triagem sem coletar informações desnecessárias."
+  },
+  {
+    "id": "tel-002",
+    "topic": "t1",
+    "prompt": "O ramal de destino não atende e a ligação retorna à central. Qual conduta evita que o usuário fique em um ciclo de transferências?",
+    "options": [
+      "Escolher outro ramal ao acaso.",
+      "Manter a ligação em espera indefinida.",
+      "Encerrar sem informar que a chamada retornou.",
+      "Repetir a transferência ao mesmo ramal imediatamente.",
+      "Retomar o contato e oferecer outro canal ou recado previsto no procedimento."
+    ],
+    "answer": 4,
+    "explain": "Ao retomar o contato, a central explica a indisponibilidade e oferece uma saída viável."
+  },
+  {
+    "id": "tel-003",
+    "topic": "t1",
+    "prompt": "Qual abertura de chamada informa instituição, identifica quem atende e oferece ajuda?",
+    "options": [
+      "“Prefeitura, bom dia. Aqui é Marta. Como posso ajudar?”",
+      "“Prefeitura, aguarde.”",
+      "“Alô, diga.”",
+      "“Bom dia, é a Marta.”",
+      "“Qual ramal o senhor deseja?”"
+    ],
+    "answer": 0,
+    "explain": "O primeiro contato deve permitir que a pessoa saiba onde ligou, com quem fala e como iniciar o pedido."
+  },
+  {
+    "id": "tel-004",
+    "topic": "t1",
+    "prompt": "A ligação chega ao setor errado, mas a atendente conhece o destino correto e pode transferir. Qual é a melhor sequência?",
+    "options": [
+      "Transferir primeiro e explicar depois de desligar.",
+      "Pedir a repetição integral do relato antes de verificar o destino.",
+      "Explicar o encaminhamento, informar o ramal e transferir com a concordância da pessoa.",
+      "Pedir que o usuário tente todos os números da lista.",
+      "Abrir uma solicitação em setor alheio ao assunto."
+    ],
+    "answer": 2,
+    "explain": "O usuário entende o encaminhamento e dispõe do ramal se a ligação cair."
+  },
+  {
+    "id": "tel-005",
+    "topic": "t1",
+    "prompt": "Após a transferência assistida, como verificar que o encaminhamento foi efetivamente aceito antes de a operadora sair da chamada?",
+    "options": [
+      "Confirmar com o destinatário que ele assumirá o atendimento.",
+      "Encerrar quando a chamada entrar em espera.",
+      "Observar apenas o primeiro sinal de chamada.",
+      "Verificar se o número está no catálogo.",
+      "Desativar o fone assim que começar a discagem."
+    ],
+    "answer": 0,
+    "explain": "Na transferência assistida, a confirmação do destinatário distingue atendimento aceito de simples tentativa de conexão."
+  },
+  {
+    "id": "tel-006",
+    "topic": "t2",
+    "prompt": "Em uma central telefônica, qual é a função de um tronco?",
+    "options": [
+      "Interligar a central a outra rede ou central.",
+      "Identificar exclusivamente o usuário de um ramal.",
+      "Colocar o interlocutor em espera.",
+      "Guardar a última mensagem de voz.",
+      "Ajustar o volume do fone."
+    ],
+    "answer": 0,
+    "explain": "O tronco é um caminho de comunicação entre centrais ou com a rede externa."
+  },
+  {
+    "id": "tel-007",
+    "topic": "t2",
+    "prompt": "O que caracteriza uma chamada de saída para a rede pública, do ponto de vista da organização?",
+    "options": [
+      "Ela chega de um telefone externo ao setor.",
+      "Ela é originada internamente e dirigida a um número externo.",
+      "Ela foi perdida antes do atendimento.",
+      "Ela entrou em uma fila automática.",
+      "Ela envolve apenas dois ramais internos."
+    ],
+    "answer": 1,
+    "explain": "A classificação de entrada ou saída depende da origem e do destino em relação à organização."
+  },
+  {
+    "id": "tel-008",
+    "topic": "t2",
+    "prompt": "Que sigla corresponde à discagem direta a distância nacional?",
+    "options": [
+      "DDD",
+      "PABX",
+      "URA",
+      "VoIP",
+      "DDI"
+    ],
+    "answer": 0,
+    "explain": "DDD identifica a discagem interurbana nacional. DDI refere-se à discagem internacional."
+  },
+  {
+    "id": "tel-009",
+    "topic": "t2",
+    "prompt": "No padrão brasileiro de longa distância nacional com escolha explícita da prestadora, qual é a função do CSP?",
+    "options": [
+      "Identificar a prestadora escolhida para completar a ligação.",
+      "Substituir o número do assinante.",
+      "Identificar a pessoa que atende.",
+      "Informar a duração da conversa.",
+      "Determinar o ramal da telefonista."
+    ],
+    "answer": 0,
+    "explain": "O Código de Seleção de Prestadora indica a empresa de longa distância. O código de área indica a localidade."
+  },
+  {
+    "id": "tel-010",
+    "topic": "t2",
+    "prompt": "Em telefonia, o que significa VoIP?",
+    "options": [
+      "Registro em papel de ligações interurbanas",
+      "Identificação visual obrigatória do interlocutor",
+      "Transferência automática de chamadas para o correio de voz",
+      "Ampliação analógica do volume da voz",
+      "Transmissão de voz por redes que usam o protocolo IP"
+    ],
+    "answer": 4,
+    "explain": "VoIP transporta voz digitalizada em pacotes IP."
+  },
+  {
+    "id": "tel-011",
+    "topic": "t3",
+    "prompt": "Uma ligação começa às 14h48 e termina às 15h07 do mesmo dia. Que duração deve constar no registro?",
+    "options": [
+      "59 minutos",
+      "15 minutos",
+      "19 minutos",
+      "41 minutos",
+      "21 minutos"
+    ],
+    "answer": 2,
+    "explain": "São 12 minutos até as 15h e mais 7 minutos até as 15h07."
+  },
+  {
+    "id": "tel-012",
+    "topic": "t3",
+    "prompt": "Um interlocutor pediu retorno até as 16h, mas ninguém confirmou que isso será possível. Qual anotação é mais precisa?",
+    "options": [
+      "“Retorno agendado para amanhã.”",
+      "“Retorno garantido às 16h.”",
+      "“Atendimento encerrado às 16h.”",
+      "“Solicita retorno até as 16h, ainda sem confirmação.”",
+      "“Retorno realizado antes das 16h.”"
+    ],
+    "answer": 3,
+    "explain": "O registro deve separar o pedido do usuário de um compromisso assumido pelo setor."
+  },
+  {
+    "id": "tel-013",
+    "topic": "t3",
+    "prompt": "Há duas pessoas com o mesmo nome na lista de contatos. Qual dado ajuda a encaminhar um recado profissional com menor risco de confusão?",
+    "options": [
+      "Estado civil",
+      "Nome de um familiar",
+      "Setor ou ramal institucional confirmado",
+      "Número de documento particular",
+      "Endereço residencial"
+    ],
+    "answer": 2,
+    "explain": "A lotação ou o ramal identifica o destino no contexto de trabalho, com coleta proporcional à finalidade."
+  },
+  {
+    "id": "tel-014",
+    "topic": "t3",
+    "prompt": "O sistema atribui o número 03851 a uma solicitação. Qual é a principal utilidade de informar esse protocolo ao usuário?",
+    "options": [
+      "Definir a prioridade pelo número mais alto.",
+      "Garantir a aprovação do pedido.",
+      "Eliminar a necessidade de conferir a identidade quando aplicável.",
+      "Substituir a descrição da demanda.",
+      "Facilitar a localização e o acompanhamento do pedido."
+    ],
+    "answer": 4,
+    "explain": "O protocolo identifica o registro e permite referenciá-lo em contatos posteriores."
+  },
+  {
+    "id": "tel-015",
+    "topic": "t3",
+    "prompt": "O sistema de chamadas ficou indisponível e o setor dispõe de formulário de contingência. Como preservar a continuidade e evitar duplicidade?",
+    "options": [
+      "Registrar cada chamada em dois sistemas sem conferência.",
+      "Descartar os formulários antes da conferência.",
+      "Encaminhar os dados para uma conta pessoal.",
+      "Usar o formulário autorizado e conferir os registros antes de lançá-los no sistema restabelecido.",
+      "Aguardar o fim do turno para reconstruir as chamadas de memória."
+    ],
+    "answer": 3,
+    "explain": "O procedimento de contingência permite registrar no momento certo e reconciliar os dados após a recuperação."
+  },
+  {
+    "id": "tel-016",
+    "topic": "t4",
+    "prompt": "Que equipamento ou sistema comuta chamadas automaticamente entre ramais de uma organização e permite conectá-los à rede externa?",
+    "options": [
+      "Impressora térmica",
+      "Microfone",
+      "PABX",
+      "Nobreak",
+      "Repetidor de rádio"
+    ],
+    "answer": 2,
+    "explain": "O PABX é uma central privada automática que gerencia ramais e conexões telefônicas."
+  },
+  {
+    "id": "tel-017",
+    "topic": "t4",
+    "prompt": "Uma gravação oferece “digite 1 para tributos ou 2 para agendamentos” e processa a escolha. Qual recurso realiza essa interação?",
+    "options": [
+      "Alto-falante",
+      "URA",
+      "Mudo",
+      "Identificador de chamadas",
+      "Rediscagem"
+    ],
+    "answer": 1,
+    "explain": "A Unidade de Resposta Audível interage com o usuário e pode encaminhá-lo conforme a opção escolhida."
+  },
+  {
+    "id": "tel-018",
+    "topic": "t4",
+    "prompt": "A atendente quer interromper apenas a transmissão de sua própria voz por alguns segundos, mantendo a escuta da outra parte. Qual função utilizar?",
+    "options": [
+      "Desvio permanente",
+      "Rediscagem",
+      "Encerramento",
+      "Mudo do microfone",
+      "Transferência"
+    ],
+    "answer": 3,
+    "explain": "A função mudo corta o áudio enviado pelo microfone sem encerrar a chamada nem bloquear necessariamente a recepção."
+  },
+  {
+    "id": "tel-019",
+    "topic": "t4",
+    "prompt": "Dois servidores e um usuário precisam conversar simultaneamente na mesma ligação, com autorização e sem dados restritos. Qual função é mais adequada?",
+    "options": [
+      "Captura de ramal",
+      "Desvio em caso de ocupado",
+      "Retenção individual",
+      "Transferência cega",
+      "Conferência"
+    ],
+    "answer": 4,
+    "explain": "A conferência reúne os participantes na mesma conversa. Na transferência, o atendimento muda de ramal."
+  },
+  {
+    "id": "tel-020",
+    "topic": "t4",
+    "prompt": "Um telefone toca na mesa vazia ao lado. O ramal da atendente integra o mesmo grupo e permite atender a ligação a partir de seu próprio aparelho. Que recurso é esse?",
+    "options": [
+      "Bloqueio de saída",
+      "Correio de voz",
+      "Discagem abreviada",
+      "Captura de chamada",
+      "Rediscagem automática"
+    ],
+    "answer": 3,
+    "explain": "A captura permite atender em outro aparelho uma chamada que está tocando em um ramal autorizado."
+  },
+  {
+    "id": "tel-021",
+    "topic": "t5",
+    "prompt": "“Se entendi bem, a guia já foi paga, mas o sistema ainda mostra débito. É isso?” Qual técnica foi empregada?",
+    "options": [
+      "Leitura de roteiro sem escuta",
+      "Paráfrase com confirmação",
+      "Transferência sem consulta",
+      "Interrupção por objeção",
+      "Encerramento unilateral"
+    ],
+    "answer": 1,
+    "explain": "A atendente reformula o relato e abre espaço para o usuário confirmar ou corrigir a interpretação."
+  },
+  {
+    "id": "tel-022",
+    "topic": "t5",
+    "prompt": "Que pergunta é aberta e adequada para compreender uma solicitação nova?",
+    "options": [
+      "“O arquivo foi recebido?”",
+      "“O que aconteceu quando tentou emitir o documento?”",
+      "“O telefone está correto?”",
+      "“O pedido é de hoje?”",
+      "“O senhor deseja aguardar?”"
+    ],
+    "answer": 1,
+    "explain": "Uma pergunta aberta convida à descrição. As demais podem ser respondidas com sim ou não."
+  },
+  {
+    "id": "tel-023",
+    "topic": "t5",
+    "prompt": "Diante de um nome cuja grafia admite duas formas, como a atendente pode registrá-lo com precisão?",
+    "options": [
+      "“Vou usar a forma que vejo com mais frequência.”",
+      "“Pode falar mais alto, sem soletrar?”",
+      "“Vou registrar só a inicial.”",
+      "“Posso trocar por um apelido?”",
+      "“Poderia soletrar seu nome para que eu registre corretamente?”"
+    ],
+    "answer": 4,
+    "explain": "A soletração reduz a ambiguidade entre sons idênticos e letras diferentes."
+  },
+  {
+    "id": "tel-024",
+    "topic": "t5",
+    "prompt": "Qual frase de encerramento ajuda a confirmar a conclusão da demanda?",
+    "options": [
+      "“Se tiver dúvida, descubra o ramal.”",
+      "“O expediente está acabando.”",
+      "“Agora vou atender a próxima ligação.”",
+      "“O protocolo já foi informado. Há mais alguma dúvida sobre o atendimento?”",
+      "“Acho que deve ser isso.”"
+    ],
+    "answer": 3,
+    "explain": "Uma síntese breve e a oportunidade de esclarecer dúvidas fecham a conversa com objetividade."
+  },
+  {
+    "id": "tel-025",
+    "topic": "t5",
+    "prompt": "O usuário traz duas solicitações distintas na mesma ligação. Que estratégia organiza o diálogo?",
+    "options": [
+      "Resumir os dois pedidos e combinar a ordem em que serão tratados.",
+      "Interromper e exigir uma ligação por frase.",
+      "Responder apenas ao último pedido.",
+      "Encerrar o primeiro pedido sem confirmar a conclusão.",
+      "Alternar entre os dois assuntos a cada frase."
+    ],
+    "answer": 0,
+    "explain": "A definição de uma sequência reduz o risco de perder parte da demanda."
+  },
+  {
+    "id": "tel-026",
+    "topic": "t6",
+    "prompt": "O usuário diz que a atendente está falando rápido demais. Que aspecto da emissão da voz deve ser ajustado primeiro?",
+    "options": [
+      "Direção do alto-falante externo",
+      "Intensidade elétrica do toque",
+      "Altura musical",
+      "Ritmo",
+      "Timbre"
+    ],
+    "answer": 3,
+    "explain": "Diminuir a velocidade e inserir pausas facilita a compreensão sem exigir aumento de volume."
+  },
+  {
+    "id": "tel-027",
+    "topic": "t6",
+    "prompt": "Uma frase foi dita em volume suficiente, mas as sílabas finais saíram imprecisas. Qual aspecto deve receber atenção?",
+    "options": [
+      "Volume da campainha",
+      "Alcance da chamada",
+      "Ordem da agenda de contatos",
+      "Duração do expediente",
+      "Articulação e dicção"
+    ],
+    "answer": 4,
+    "explain": "A pronúncia clara das sílabas depende da articulação. Aumentar o volume não corrige a dicção."
+  },
+  {
+    "id": "tel-028",
+    "topic": "t6",
+    "prompt": "Ao transmitir um código de doze algarismos por telefone, qual técnica favorece a conferência?",
+    "options": [
+      "Dividir a sequência em blocos curtos e confirmar a leitura.",
+      "Omitir os zeros à esquerda.",
+      "Ler somente os seis últimos sem explicação.",
+      "Dizer os doze dígitos o mais rápido possível.",
+      "Mudar a ordem dos algarismos para facilitar a memorização."
+    ],
+    "answer": 0,
+    "explain": "Blocos e pausas permitem anotar e conferir sem perder posições ou zeros."
+  },
+  {
+    "id": "tel-029",
+    "topic": "t6",
+    "prompt": "Um cidadão demonstra irritação com uma espera longa. Qual resposta demonstra calma e interesse sem prometer resultado incerto?",
+    "options": [
+      "“Isso acontece com todo mundo.”",
+      "“Entendo o transtorno. Vou consultar a situação do pedido.”",
+      "“Só vou ouvir se o senhor concordar comigo.”",
+      "“A culpa é de outro setor.”",
+      "“O problema estará resolvido em cinco minutos, com certeza.”"
+    ],
+    "answer": 1,
+    "explain": "Reconhecer a dificuldade e propor uma ação verificável ajuda a reduzir a tensão."
+  },
+  {
+    "id": "tel-030",
+    "topic": "t6",
+    "prompt": "A atendente precisa consultar informação pessoal em ambiente compartilhado. Que medida reduz a exposição da conversa?",
+    "options": [
+      "Repetir todos os dados próximos à fila presencial.",
+      "Usar o fone e evitar repetir dados sensíveis em voz alta.",
+      "Anunciar o cadastro em voz alta para localizar ajuda.",
+      "Ativar o viva-voz para ouvir melhor.",
+      "Chamar um colega de outro setor para ouvir."
+    ],
+    "answer": 1,
+    "explain": "O uso individual do fone e a discrição reduzem a exposição a terceiros próximos."
+  },
+  {
+    "id": "tel-031",
+    "topic": "t7",
+    "prompt": "Em rádio com botão PTT e comunicação alternada, qual sequência é adequada?",
+    "options": [
+      "Escutar o canal, pressionar o botão, falar e soltá-lo para ouvir.",
+      "Pressionar o botão apenas no fim da transmissão.",
+      "Manter o botão pressionado durante toda a conversa.",
+      "Desligar o rádio para aguardar a resposta.",
+      "Falar antes de pressionar o botão e mantê-lo pressionado para ouvir."
+    ],
+    "answer": 0,
+    "explain": "O botão push-to-talk aciona a transmissão. Liberá-lo devolve a escuta em comunicação alternada."
+  },
+  {
+    "id": "tel-032",
+    "topic": "t7",
+    "prompt": "Numa comunicação half-duplex, o que caracteriza o uso do canal?",
+    "options": [
+      "Ambas as partes transmitem, mas se alternam.",
+      "A mensagem só pode ser enviada como texto.",
+      "Ambas as partes falam simultaneamente em todos os momentos.",
+      "Apenas uma das partes pode transmitir em qualquer momento da operação inteira.",
+      "O sinal é necessariamente analógico."
+    ],
+    "answer": 0,
+    "explain": "O canal permite comunicação em ambos os sentidos, um sentido de cada vez."
+  },
+  {
+    "id": "tel-033",
+    "topic": "t7",
+    "prompt": "Antes de transmitir pelo rádio, a operadora percebe outra conversa no canal compartilhado. Sem urgência, o que fazer?",
+    "options": [
+      "Esperar que a transmissão termine e verificar se o canal ficou livre.",
+      "Desligar o receptor antes de transmitir.",
+      "Aumentar o volume para encobrir o outro usuário.",
+      "Pressionar o PTT repetidamente para interromper.",
+      "Falar ao mesmo tempo para adiantar o recado."
+    ],
+    "answer": 0,
+    "explain": "O compartilhamento do canal exige alternância e escuta prévia para evitar sobreposição de mensagens."
+  },
+  {
+    "id": "tel-034",
+    "topic": "t7",
+    "prompt": "Qual equipamento é concebido para a comunicação direta de voz entre a portaria e uma sala do mesmo prédio, sem depender de ligação pública?",
+    "options": [
+      "Projetor",
+      "Estabilizador",
+      "Intercomunicador",
+      "Roteador sem terminal de voz",
+      "Digitalizador"
+    ],
+    "answer": 2,
+    "explain": "O intercomunicador permite comunicação interna direta entre pontos instalados."
+  },
+  {
+    "id": "tel-035",
+    "topic": "t7",
+    "prompt": "Para que serve um alfabeto fonético padronizado na transmissão por rádio?",
+    "options": [
+      "Aumentar a potência do transmissor.",
+      "Reduzir a confusão entre letras com sons semelhantes.",
+      "Converter voz em sinal de vídeo.",
+      "Eliminar a necessidade de identificar o destinatário.",
+      "Codificar uma mensagem para garantir sigilo absoluto."
+    ],
+    "answer": 1,
+    "explain": "Palavras convencionadas para cada letra ajudam a distinguir sons próximos em um canal ruidoso."
+  },
+  {
+    "id": "tel-036",
+    "topic": "c1",
+    "prompt": "No pedido “Por favor, informe o horário do protocolo”, feito pelo cidadão à atendente, quem é o emissor dessa mensagem?",
+    "options": [
+      "A unidade de protocolo",
+      "A atendente",
+      "O aparelho",
+      "O cidadão",
+      "A língua portuguesa"
+    ],
+    "answer": 3,
+    "explain": "O emissor formula e envia a mensagem. Nessa fala é o cidadão quem toma a palavra."
+  },
+  {
+    "id": "tel-037",
+    "topic": "c1",
+    "prompt": "Ao fim das instruções, o usuário repete com suas palavras os próximos passos e a atendente confirma. O que a repetição representa na comunicação?",
+    "options": [
+      "Mudança obrigatória de assunto",
+      "Ruído físico na linha",
+      "Perda da identificação do emissor",
+      "Substituição do canal por mensagem escrita",
+      "Retorno sobre a compreensão da mensagem"
+    ],
+    "answer": 4,
+    "explain": "O retorno permite ao emissor avaliar se a mensagem foi compreendida como pretendia."
+  },
+  {
+    "id": "tel-038",
+    "topic": "c1",
+    "prompt": "Numa conversa por telefone em português, qual elemento corresponde ao código compartilhado?",
+    "options": [
+      "O aparelho utilizado",
+      "O setor procurado",
+      "A sala onde o atendente trabalha",
+      "A linha telefônica",
+      "A língua portuguesa"
+    ],
+    "answer": 4,
+    "explain": "O código é o sistema de signos e regras usado para formular e compreender a mensagem."
+  },
+  {
+    "id": "tel-039",
+    "topic": "c1",
+    "prompt": "A telefonista envia um recado escrito pelo correio eletrônico da repartição. Nesse ato, o e-mail funciona como",
+    "options": [
+      "canal.",
+      "assunto do pedido.",
+      "emissor humano.",
+      "destinatário.",
+      "opinião do destinatário."
+    ],
+    "answer": 0,
+    "explain": "O canal é o meio pelo qual a mensagem chega ao destinatário."
+  },
+  {
+    "id": "tel-040",
+    "topic": "c2",
+    "prompt": "A voz do usuário chega entrecortada por estalos devido a um defeito no aparelho. Qual tipo de barreira predomina?",
+    "options": [
+      "Semântica",
+      "Cultural",
+      "Ideológica",
+      "Hierárquica",
+      "Física"
+    ],
+    "answer": 4,
+    "explain": "O obstáculo é uma interferência material no canal de comunicação."
+  },
+  {
+    "id": "tel-041",
+    "topic": "c2",
+    "prompt": "Um recado era “o atendimento reabre na segunda”, mas chegou como “o atendimento encerra na segunda”. Que falha ocorreu?",
+    "options": [
+      "Redundância sem mudança de sentido",
+      "Aumento do volume",
+      "Ausência total de transmissão",
+      "Roteamento correto",
+      "Distorção da mensagem"
+    ],
+    "answer": 4,
+    "explain": "Houve transmissão, porém o conteúdo mudou de sentido no percurso."
+  },
+  {
+    "id": "tel-042",
+    "topic": "c2",
+    "prompt": "A atendente pressupõe que já conhece o pedido e deixa de ouvir a última parte, que altera o encaminhamento. Qual foi a barreira?",
+    "options": [
+      "Ruído eletromagnético",
+      "Erro de digitação do número",
+      "Ausência de rede",
+      "Julgamento antecipado",
+      "Falha do identificador de chamada"
+    ],
+    "answer": 3,
+    "explain": "O pressuposto da atendente bloqueou a escuta integral da mensagem."
+  },
+  {
+    "id": "tel-043",
+    "topic": "c2",
+    "prompt": "A frase “entregue o documento lá depois” gerou dúvida. Qual reformulação elimina a ambiguidade de lugar e tempo?",
+    "options": [
+      "“Leve o documento ao local certo depois.”",
+      "“Procure o responsável em breve.”",
+      "“Entregue na unidade costumeira.”",
+      "“Passe por lá quando puder.”",
+      "“Entregue o documento no balcão 2, em 8 de maio, das 9h às 12h.”"
+    ],
+    "answer": 4,
+    "explain": "Balcão, data e intervalo de horário tornam a orientação verificável."
+  },
+  {
+    "id": "tel-044",
+    "topic": "c3",
+    "prompt": "O catálogo interno e um bilhete sem data indicam horários diferentes. Qual procedimento evita divulgar informação desatualizada?",
+    "options": [
+      "Divulgar os dois horários como definitivos.",
+      "Consultar a unidade responsável ou a fonte institucional vigente.",
+      "Desconsiderar a divergência e improvisar.",
+      "Presumir que o bilhete é mais recente.",
+      "Escolher o horário mais amplo sem verificar."
+    ],
+    "answer": 1,
+    "explain": "A divergência deve ser esclarecida com uma referência autorizada e atual."
+  },
+  {
+    "id": "tel-045",
+    "topic": "c3",
+    "prompt": "Um conhecido pede que a telefonista passe sua demanda à frente, sem hipótese de prioridade prevista. Como agir?",
+    "options": [
+      "Aplicar os mesmos critérios institucionais da fila.",
+      "Favorecer o pedido mediante autorização verbal do próprio conhecido.",
+      "Retirar outro usuário da fila.",
+      "Encaminhar como urgência sem justificativa.",
+      "Aceitar se a conversa for curta."
+    ],
+    "answer": 0,
+    "explain": "A impessoalidade requer critérios objetivos e preserva as prioridades legitimamente previstas."
+  },
+  {
+    "id": "tel-046",
+    "topic": "c3",
+    "prompt": "A pessoa exige uma decisão técnica fora das atribuições da central. Qual é o papel da telefonista?",
+    "options": [
+      "Informar o limite de sua atuação e indicar o responsável competente.",
+      "Interpretar a regra conforme sua preferência.",
+      "Emitir parecer em nome do especialista.",
+      "Negar o pedido em definitivo.",
+      "Autorizar o pedido provisoriamente."
+    ],
+    "answer": 0,
+    "explain": "A central pode orientar e encaminhar, preservando a competência do setor que decide."
+  },
+  {
+    "id": "tel-047",
+    "topic": "c3",
+    "prompt": "A telefonista percebe que forneceu um horário incorreto. Há possibilidade de corrigir a orientação pelo canal autorizado. Qual providência é responsável?",
+    "options": [
+      "Atribuir o erro ao cidadão.",
+      "Manter o horário errado para não se contradizer.",
+      "Apagar o pedido para evitar divergências.",
+      "Corrigir a informação e registrar a retificação conforme o procedimento.",
+      "Aguardar nova reclamação antes de agir."
+    ],
+    "answer": 3,
+    "explain": "A correção tempestiva reduz prejuízos e o registro permite rastrear o atendimento."
+  },
+  {
+    "id": "tel-048",
+    "topic": "c4",
+    "prompt": "Um formulário de recado exige apenas nome e telefone. Qual ação observa a necessidade no tratamento de dados?",
+    "options": [
+      "Limitar o registro aos dados pertinentes à finalidade.",
+      "Acrescentar a renda para uso futuro indeterminado.",
+      "Copiar todo o cadastro no campo de observação.",
+      "Exigir informações familiares sem relação com o recado.",
+      "Solicitar a senha do e-mail como rotina."
+    ],
+    "answer": 0,
+    "explain": "Pela LGPD, a coleta deve se limitar aos dados necessários para a finalidade declarada."
+  },
+  {
+    "id": "tel-049",
+    "topic": "c4",
+    "prompt": "Que medida de rotina protege dados de atendimento quando a operadora deixa temporariamente sua estação?",
+    "options": [
+      "Entregar sua senha ao colega do turno.",
+      "Bloquear a sessão do computador.",
+      "Apenas minimizar a janela.",
+      "Deixar a tela no último cadastro para agilizar o retorno.",
+      "Desativar o bloqueio automático."
+    ],
+    "answer": 1,
+    "explain": "Bloquear a sessão restringe o acesso enquanto o posto está desocupado."
+  },
+  {
+    "id": "tel-050",
+    "topic": "c4",
+    "prompt": "Uma pessoa afirma ser parente de um usuário e pede detalhes de um atendimento restrito. O que deve ocorrer antes de qualquer divulgação?",
+    "options": [
+      "Verificação de identidade e de autorização pelo procedimento aplicável",
+      "Consulta ao número de chamadas do dia",
+      "Envio do conteúdo para o primeiro endereço informado",
+      "Confirmação de que o interlocutor conhece o primeiro nome do usuário",
+      "Aceitação automática do parentesco declarado"
+    ],
+    "answer": 0,
+    "explain": "Conhecer alguém não comprova autorização para receber informações restritas."
+  },
+  {
+    "id": "tel-051",
+    "topic": "c4",
+    "prompt": "Ao preparar uma mensagem com dados pessoais, qual verificação ajuda a evitar envio à pessoa errada?",
+    "options": [
+      "Usar sempre o primeiro contato sugerido automaticamente.",
+      "Substituir o nome do remetente pelo da chefia.",
+      "Conferir o endereço institucional e a autorização do destinatário.",
+      "Aumentar o número de pessoas em cópia.",
+      "Inserir todos os dados no assunto para facilitar buscas."
+    ],
+    "answer": 2,
+    "explain": "A conferência reduz erros de seleção do endereço e exposição indevida dos dados."
+  },
+  {
+    "id": "tel-052",
+    "topic": "c5",
+    "prompt": "Uma pessoa diz que não consegue acompanhar as orientações orais e pede outra forma de comunicação. Qual atitude favorece a acessibilidade?",
+    "options": [
+      "Aumentar o volume sem verificar a necessidade.",
+      "Repetir as frases no mesmo ritmo.",
+      "Verificar a preferência e oferecer um canal acessível disponível.",
+      "Exigir que outra pessoa faça todo contato em seu lugar.",
+      "Encerrar por impossibilidade de atendimento convencional."
+    ],
+    "answer": 2,
+    "explain": "Adaptar o canal à necessidade comunicada preserva a autonomia do usuário."
+  },
+  {
+    "id": "tel-053",
+    "topic": "c5",
+    "prompt": "Qual orientação usa linguagem simples sem perder a informação essencial?",
+    "options": [
+      "“Envie uma cópia do comprovante até sexta-feira.”",
+      "“Proceda com a juntada tempestiva do instrumento comprobatório.”",
+      "“Faça o necessário com o que falta.”",
+      "“Cuide disso no período que todos conhecem.”",
+      "“Regularize a documentação em tempo hábil.”"
+    ],
+    "answer": 0,
+    "explain": "A formulação direta informa a ação, o documento e o prazo em palavras usuais."
+  },
+  {
+    "id": "tel-054",
+    "topic": "c5",
+    "prompt": "O cidadão deseja registrar uma manifestação formal sobre a qualidade do serviço. A central não recebe esse tipo de registro. Qual orientação é apropriada?",
+    "options": [
+      "Pedir que discuta o caso com outros usuários.",
+      "Solicitar que publique seu relato em rede social particular.",
+      "Converter a reclamação em elogio no cadastro.",
+      "Indicar a ouvidoria ou o canal institucional previsto para manifestações.",
+      "Garantir uma decisão favorável antes do registro."
+    ],
+    "answer": 3,
+    "explain": "Indicar o canal competente possibilita registrar a manifestação e acompanhar seu tratamento."
+  },
+  {
+    "id": "tel-055",
+    "topic": "c5",
+    "prompt": "De 240 ligações recebidas, 180 foram atendidas e as demais abandonadas antes do atendimento. Qual foi a taxa de abandono sobre o total recebido?",
+    "options": [
+      "25%",
+      "75%",
+      "33,3%",
+      "30%",
+      "20%"
+    ],
+    "answer": 0,
+    "explain": "Houve 60 abandonos. A razão entre 60 e 240 corresponde a 25%."
+  },
+  {
+    "id": "tel-056",
+    "topic": "f1",
+    "prompt": "Qual componente armazena temporariamente os dados em uso e, em condições normais, perde seu conteúdo quando a energia é desligada?",
+    "options": [
+      "SSD",
+      "Disco óptico",
+      "Disco rígido",
+      "Unidade flash USB",
+      "Memória RAM"
+    ],
+    "answer": 4,
+    "explain": "A memória principal RAM usual é volátil. Os outros dispositivos armazenam dados de forma não volátil."
+  },
+  {
+    "id": "tel-057",
+    "topic": "f1",
+    "prompt": "Qual destes equipamentos é usado para digitalizar um documento em papel e inserir sua imagem no computador?",
+    "options": [
+      "Roteador",
+      "Scanner",
+      "Monitor",
+      "Projetor",
+      "Caixa acústica"
+    ],
+    "answer": 1,
+    "explain": "O scanner é um periférico de entrada que converte o documento em uma representação digital."
+  },
+  {
+    "id": "tel-058",
+    "topic": "f1",
+    "prompt": "Ao organizar arquivos em uma pasta local, qual operação cria outra cópia e preserva o arquivo na origem?",
+    "options": [
+      "Criar apenas um atalho",
+      "Recortar e colar em outra pasta",
+      "Copiar e colar em outra pasta",
+      "Renomear o arquivo",
+      "Mover para a lixeira"
+    ],
+    "answer": 2,
+    "explain": "A cópia gera um segundo arquivo. Um atalho contém uma referência ao original."
+  },
+  {
+    "id": "tel-059",
+    "topic": "f1",
+    "prompt": "Em um navegador de computador, qual atalho usual permite procurar um termo dentro da página aberta?",
+    "options": [
+      "Ctrl + R",
+      "Ctrl + P",
+      "Ctrl + W",
+      "Ctrl + F",
+      "Ctrl + T"
+    ],
+    "answer": 3,
+    "explain": "Ctrl + F abre a pesquisa no conteúdo da página. Ctrl + P abre a impressão."
+  },
+  {
+    "id": "tel-060",
+    "topic": "f1",
+    "prompt": "Ao enviar um aviso por e-mail, qual campo permite incluir destinatários sem exibir seus endereços aos demais receptores?",
+    "options": [
+      "Cc",
+      "Cco",
+      "Responder a",
+      "Assunto",
+      "Para"
+    ],
+    "answer": 1,
+    "explain": "Cco corresponde a cópia oculta. Os destinatários desse campo não aparecem na lista visível aos demais."
+  },
+  {
+    "id": "tel-061",
+    "topic": "f1",
+    "prompt": "Uma mensagem inesperada solicita senha e traz um link para “regularização urgente”. Qual providência é adequada?",
+    "options": [
+      "Responder à própria mensagem informando a senha.",
+      "Confiar automaticamente por haver logotipo institucional.",
+      "Repassar o pedido aos colegas para que testem o link.",
+      "Abrir o anexo em outra estação da repartição.",
+      "Evitar o link e confirmar o pedido pelo canal oficial conhecido."
+    ],
+    "answer": 4,
+    "explain": "Pedidos urgentes de credenciais podem ser fraudulentos. Verifique a origem por um caminho independente."
+  },
+  {
+    "id": "tel-062",
+    "topic": "f1",
+    "prompt": "Qual extensão normalmente identifica uma planilha no formato padrão moderno do Microsoft Excel, sem macros?",
+    "options": [
+      ".jpg",
+      ".xlsx",
+      ".pptx",
+      ".txt",
+      ".docx"
+    ],
+    "answer": 1,
+    "explain": "O formato XLSX é usado para pastas de trabalho do Excel sem macros."
+  },
+  {
+    "id": "tel-063",
+    "topic": "f2",
+    "prompt": "Em uma planilha em português, B2 a B5 contêm 3, 6, 8 e 5 ligações. Qual é o resultado de =SOMA(B2:B5)?",
+    "options": [
+      "8",
+      "17",
+      "22",
+      "24",
+      "19"
+    ],
+    "answer": 2,
+    "explain": "O intervalo inclui os quatro valores. A soma é 3 + 6 + 8 + 5."
+  },
+  {
+    "id": "tel-064",
+    "topic": "f2",
+    "prompt": "Um relatório precisa mostrar apenas linhas cujo setor é “Tributos”, mantendo os demais dados na planilha. Qual recurso atende à necessidade?",
+    "options": [
+      "Exclusão de duplicatas",
+      "Quebra de página",
+      "Formatação de moeda",
+      "Filtro",
+      "Mesclagem de células"
+    ],
+    "answer": 3,
+    "explain": "O filtro exibe as linhas que satisfazem o critério e mantém as demais disponíveis."
+  },
+  {
+    "id": "tel-065",
+    "topic": "f2",
+    "prompt": "Uma lista tem colunas de nomes, ramais e setores. Como ordenar alfabeticamente os nomes sem perder a associação com os ramais?",
+    "options": [
+      "Apagar os cabeçalhos e inverter apenas os nomes.",
+      "Classificar somente a coluna de ramais.",
+      "Classificar a tabela inteira usando a coluna de nomes como chave.",
+      "Ordenar exclusivamente as células dos nomes, sem expandir a seleção.",
+      "Mesclar as colunas de nomes e setores."
+    ],
+    "answer": 2,
+    "explain": "A classificação de linhas completas mantém associados os dados do mesmo registro."
+  },
+  {
+    "id": "tel-066",
+    "topic": "f2",
+    "prompt": "No editor de texto, deseja-se mudar a aparência de todos os títulos de uma categoria com uma única alteração. Qual recurso facilita isso?",
+    "options": [
+      "Estilos de título",
+      "Inserção de notas de rodapé",
+      "Numeração de páginas",
+      "Localização de palavras",
+      "Controle de zoom"
+    ],
+    "answer": 0,
+    "explain": "Os parágrafos que usam o estilo compartilham sua definição de formatação."
+  },
+  {
+    "id": "tel-067",
+    "topic": "f2",
+    "prompt": "Qual comando inicia o próximo trecho na página seguinte sem exigir vários parágrafos em branco?",
+    "options": [
+      "Ativar hifenização",
+      "Inserir quebra de página",
+      "Centralizar parágrafo",
+      "Inserir tabulação",
+      "Diminuir o zoom"
+    ],
+    "answer": 1,
+    "explain": "A quebra de página força a passagem para uma nova página, mesmo com ajustes no trecho anterior."
+  },
+  {
+    "id": "tel-068",
+    "topic": "f2",
+    "prompt": "Uma circular terá texto idêntico, mas nome e endereço diferentes para cada destinatário de uma planilha. Qual recurso deve ser usado?",
+    "options": [
+      "Mala direta",
+      "Sumário automático",
+      "Contagem de palavras",
+      "Marca-d’água",
+      "Correção ortográfica"
+    ],
+    "answer": 0,
+    "explain": "A mala direta combina um documento modelo com os campos de uma fonte de dados."
+  }
+]

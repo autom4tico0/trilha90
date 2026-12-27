@@ -1,0 +1,534 @@
+[
+  {
+    "id": "p1",
+    "prompt": "“Apesar da chuva, a equipe chegou no horário.” O que o trecho permite concluir?",
+    "options": [
+      "O trânsito estava livre.",
+      "A equipe saiu mais cedo.",
+      "A chuva não impediu a chegada pontual.",
+      "A viagem foi curta.",
+      "A chuva começou depois da chegada."
+    ],
+    "answer": 2,
+    "explain": "A concessão sinaliza um obstáculo superado. O texto não informa o motivo da pontualidade.",
+    "topic": "p1"
+  },
+  {
+    "id": "p9",
+    "prompt": "A equipe reduziu a fila. ___, o tempo médio de espera aumentou. Qual conector marca contraste?",
+    "options": [
+      "Portanto",
+      "Logo",
+      "Assim",
+      "Por isso",
+      "Contudo"
+    ],
+    "answer": 4,
+    "explain": "Contudo introduz uma ideia que contraria a expectativa criada pela primeira oração.",
+    "topic": "p9"
+  },
+  {
+    "id": "p6",
+    "prompt": "Em qual frase o acento indicador de crase está correto?",
+    "options": [
+      "O setor começou à revisar os dados.",
+      "O setor enviou a resposta à diretora.",
+      "O setor respondeu à todos.",
+      "O setor atendeu à uma pessoa.",
+      "O setor funciona de segunda à sexta."
+    ],
+    "answer": 1,
+    "explain": "Enviar algo a alguém exige a preposição “a”. Antes de “a diretora”, ocorre a fusão à.",
+    "topic": "p6"
+  },
+  {
+    "id": "p11",
+    "prompt": "Assinale a frase que segue a concordância da norma-padrão.",
+    "options": [
+      "Faz três meses que o setor mudou.",
+      "Houveram novos pedidos ontem.",
+      "Existe vários arquivos no sistema.",
+      "Faltou dois documentos.",
+      "Chegou as respostas."
+    ],
+    "answer": 0,
+    "explain": "Fazer com sentido de tempo decorrido é impessoal e fica no singular.",
+    "topic": "p11"
+  },
+  {
+    "id": "p5",
+    "prompt": "Qual alternativa isola corretamente um vocativo?",
+    "options": [
+      "A senhora, enviou o protocolo.",
+      "O protocolo, já está disponível.",
+      "Entregamos, o protocolo ontem.",
+      "Senhora, o protocolo já está disponível.",
+      "A entrega do protocolo, ocorrerá hoje."
+    ],
+    "answer": 3,
+    "explain": "“Senhora” designa a interlocutora. O vocativo deve ser separado por vírgula.",
+    "topic": "p5"
+  },
+  {
+    "id": "p10",
+    "prompt": "Transponha “A comissão revisou os dados” para a voz passiva analítica, mantendo o tempo verbal.",
+    "options": [
+      "Os dados eram revisados pela comissão.",
+      "Os dados foram revisados pela comissão.",
+      "Os dados serão revistos pela comissão.",
+      "Os dados são revisados pela comissão.",
+      "A comissão tinha revisado os dados."
+    ],
+    "answer": 1,
+    "explain": "O pretérito perfeito passa para o auxiliar ser, seguido do particípio no plural.",
+    "topic": "p10"
+  },
+  {
+    "id": "p15",
+    "prompt": "“Se o formulário estiver completo, o pedido será analisado.” Qual reescrita mantém o sentido e a correção?",
+    "options": [
+      "Como o formulário está completo, o pedido será analisado.",
+      "Mesmo incompleto, o formulário será analisado.",
+      "O pedido será analisado porque o formulário foi preenchido.",
+      "Caso o formulário esteja completo, o pedido será analisado.",
+      "Assim que o pedido for analisado, o formulário será preenchido."
+    ],
+    "answer": 3,
+    "explain": "“Caso” exige subjuntivo nesse uso e conserva a condição. As demais construções mudam a relação lógica.",
+    "topic": "p15"
+  },
+  {
+    "id": "por-001",
+    "topic": "p1",
+    "prompt": "“Desde a mudança, a fila da recepção encurtou. No telefone, porém, a espera dobrou.” É possível concluir que",
+    "options": [
+      "o número de funcionários caiu pela metade.",
+      "a mudança favoreceu todos os usuários.",
+      "os dois canais evoluíram em sentidos diferentes.",
+      "a demanda total dobrou.",
+      "os telefonistas passaram a atuar na recepção."
+    ],
+    "answer": 2,
+    "explain": "A comparação alcança somente os tempos de espera dos dois canais. Não há informação sobre a causa."
+  },
+  {
+    "id": "por-002",
+    "topic": "p1",
+    "prompt": "“Apenas depois de ouvir os moradores a equipe reviu o traçado.” O texto estabelece que",
+    "options": [
+      "a consulta antecedeu a revisão.",
+      "a revisão antecedeu a consulta.",
+      "o traçado foi rejeitado por todos.",
+      "a obra já foi concluída.",
+      "os moradores redigiram o projeto."
+    ],
+    "answer": 0,
+    "explain": "A locução “apenas depois de” situa a escuta antes da revisão, sem revelar o resultado."
+  },
+  {
+    "id": "por-003",
+    "topic": "p2",
+    "prompt": "“Selecione o serviço, preencha os campos e confirme o envio.” Que tipo textual predomina?",
+    "options": [
+      "Injuntivo",
+      "Descritivo",
+      "Expositivo histórico",
+      "Dissertativo-argumentativo",
+      "Narrativo"
+    ],
+    "answer": 0,
+    "explain": "Os imperativos orientam uma sequência de ações do leitor."
+  },
+  {
+    "id": "por-004",
+    "topic": "p2",
+    "prompt": "Um jornal publica, sem assinatura individual, um texto que defende a posição institucional do veículo sobre o orçamento. Trata-se de",
+    "options": [
+      "edital.",
+      "editorial.",
+      "ata.",
+      "verbete.",
+      "relatório de vistoria."
+    ],
+    "answer": 1,
+    "explain": "O editorial expressa a posição do próprio veículo sobre um tema de interesse público."
+  },
+  {
+    "id": "por-005",
+    "topic": "p3",
+    "prompt": "Na frase “O parecer lançou luz sobre o problema”, a expressão “lançou luz sobre” equivale a",
+    "options": [
+      "esclareceu.",
+      "adiou.",
+      "ocultou.",
+      "criou.",
+      "iluminou fisicamente."
+    ],
+    "answer": 0,
+    "explain": "“Lançar luz” tem sentido figurado de tornar algo mais compreensível."
+  },
+  {
+    "id": "por-006",
+    "topic": "p3",
+    "prompt": "“O servidor ratificou o despacho.” Substituir “ratificou” por “retificou” altera o sentido de",
+    "options": [
+      "corrigir para confirmar.",
+      "adiar para suspender.",
+      "confirmar para corrigir.",
+      "assinar para publicar.",
+      "negar para revogar."
+    ],
+    "answer": 2,
+    "explain": "Ratificar significa confirmar. Retificar significa corrigir ou emendar."
+  },
+  {
+    "id": "por-007",
+    "topic": "p4",
+    "prompt": "Assinale o par em que as duas palavras obedecem à ortografia oficial.",
+    "options": [
+      "exceção e previlégio",
+      "exceção e privilégio",
+      "excessão e privilégio",
+      "excessão e previlégio",
+      "exceção e privelégio"
+    ],
+    "answer": 1,
+    "explain": "A grafia é exceção, com “ç”, e privilégio, com “i” na primeira sílaba."
+  },
+  {
+    "id": "por-008",
+    "topic": "p4",
+    "prompt": "Qual palavra recebe acento pela mesma regra que “público”?",
+    "options": [
+      "fácil",
+      "técnico",
+      "também",
+      "café",
+      "país"
+    ],
+    "answer": 1,
+    "explain": "Público e técnico são proparoxítonas. A sílaba tônica é a antepenúltima."
+  },
+  {
+    "id": "por-009",
+    "topic": "p5",
+    "prompt": "Compare “Os fiscais que estavam de plantão saíram” e “Os fiscais, que estavam de plantão, saíram”. Na segunda frase, as vírgulas",
+    "options": [
+      "tornam o verbo impessoal.",
+      "separam dois vocativos.",
+      "indicam uma hipótese futura.",
+      "apresentam o plantão como explicação referente a todo o grupo mencionado.",
+      "limitam o sujeito aos que não estavam de plantão."
+    ],
+    "answer": 3,
+    "explain": "A oração adjetiva explicativa acrescenta uma informação sobre o conjunto. Sem as vírgulas, a oração restringe o grupo."
+  },
+  {
+    "id": "por-010",
+    "topic": "p5",
+    "prompt": "Em “O setor A recebeu dez pedidos e o setor B, doze”, a vírgula após “B” indica",
+    "options": [
+      "introdução de vocativo.",
+      "omissão de um verbo já mencionado.",
+      "expressão de dúvida.",
+      "isolamento de adjunto de tempo.",
+      "início de discurso direto."
+    ],
+    "answer": 1,
+    "explain": "O verbo “recebeu” é recuperável pelo contexto. Trata-se de zeugma."
+  },
+  {
+    "id": "por-011",
+    "topic": "p6",
+    "prompt": "Complete “A equipe dirigiu-se ___ sala e começou ___ analisar os autos.”",
+    "options": [
+      "a / a",
+      "à / à",
+      "à / a",
+      "há / a",
+      "a / à"
+    ],
+    "answer": 2,
+    "explain": "Dirigir-se a uma sala determinada permite a fusão com o artigo. Antes de infinitivo usa-se apenas a preposição."
+  },
+  {
+    "id": "por-012",
+    "topic": "p6",
+    "prompt": "Qual frase emprega corretamente a expressão de tempo?",
+    "options": [
+      "O balcão funciona das 8h as 17h.",
+      "O balcão fecha ás 17h.",
+      "O balcão funciona de 8h às 17h.",
+      "O balcão funciona das 8h às 17h.",
+      "O balcão abre à partir das 8h."
+    ],
+    "answer": 3,
+    "explain": "Em “das ... às”, as duas horas recebem artigo. A preposição a funde-se com as."
+  },
+  {
+    "id": "por-013",
+    "topic": "p7",
+    "prompt": "Em “As atendentes estavam meio cansadas”, a palavra “meio” funciona como",
+    "options": [
+      "adjetivo variável.",
+      "advérbio de intensidade.",
+      "substantivo.",
+      "pronome indefinido.",
+      "numeral fracionário."
+    ],
+    "answer": 1,
+    "explain": "Meio equivale a “um pouco” e modifica cansadas. Por isso é invariável."
+  },
+  {
+    "id": "por-014",
+    "topic": "p7",
+    "prompt": "Como fica “O técnico mantém a cópia” ao colocar apenas o sujeito e o verbo no plural?",
+    "options": [
+      "Os técnicos manteem a cópia.",
+      "Os técnicos mantém a cópia.",
+      "Os técnicos mantêm a cópia.",
+      "Os técnicos mantéem a cópia.",
+      "Os técnicos mantem a cópia."
+    ],
+    "answer": 2,
+    "explain": "No presente, os derivados de ter distinguem a terceira pessoa singular em -ém da plural em -êm."
+  },
+  {
+    "id": "por-015",
+    "topic": "p8",
+    "prompt": "Qual frase segue a colocação pronominal da norma-padrão escrita?",
+    "options": [
+      "Quem avisou-lhe ontem?",
+      "Jamais informaram-nos o prazo.",
+      "Nunca divulgaram-se esses dados.",
+      "Nunca se divulgaram esses dados.",
+      "Não encaminhe-me a senha."
+    ],
+    "answer": 3,
+    "explain": "Palavras negativas como “nunca” atraem o pronome átono para antes do verbo."
+  },
+  {
+    "id": "por-016",
+    "topic": "p8",
+    "prompt": "Dirigindo-se diretamente à autoridade, complete “Vossa Excelência ___ apresentar ___ parecer”.",
+    "options": [
+      "poderás / teu",
+      "poderemos / nosso",
+      "poderá / seu",
+      "podereis / vosso",
+      "podereis / seu"
+    ],
+    "answer": 2,
+    "explain": "Pronomes de tratamento como Vossa Excelência requerem concordância na terceira pessoa."
+  },
+  {
+    "id": "por-017",
+    "topic": "p9",
+    "prompt": "“A equipe revisou a minuta e a enviou ao diretor.” O segundo “a” retoma",
+    "options": [
+      "o envio.",
+      "o diretor.",
+      "a revisão.",
+      "a equipe.",
+      "a minuta."
+    ],
+    "answer": 4,
+    "explain": "O pronome oblíquo substitui o objeto direto de enviou. A equipe enviou a minuta."
+  },
+  {
+    "id": "por-018",
+    "topic": "p9",
+    "prompt": "Qual conector mantém a relação de causa em “O prazo foi ampliado porque o portal ficou indisponível”?",
+    "options": [
+      "embora",
+      "ainda que",
+      "uma vez que",
+      "para que",
+      "à medida que"
+    ],
+    "answer": 2,
+    "explain": "Uma vez que introduz a causa da ampliação. Embora e ainda que expressam concessão."
+  },
+  {
+    "id": "por-019",
+    "topic": "p10",
+    "prompt": "“Se o sistema ___ a responder, nós ___ o cadastro.” Que par indica uma hipótese futura e seu resultado?",
+    "options": [
+      "voltaria / atualizamos",
+      "voltar / atualizaremos",
+      "voltasse / atualizaremos",
+      "voltar / atualizaríamos",
+      "volte / atualizaremos"
+    ],
+    "answer": 1,
+    "explain": "A condição usa o futuro do subjuntivo e a consequência, o futuro do presente."
+  },
+  {
+    "id": "por-020",
+    "topic": "p11",
+    "prompt": "Qual redação apresenta concordância nominal adequada?",
+    "options": [
+      "Seguem anexas as certidões.",
+      "Segue anexa as certidões.",
+      "Seguem anexo as certidões.",
+      "Seguem anexos as certidões.",
+      "Segue anexas as certidões."
+    ],
+    "answer": 0,
+    "explain": "O verbo e o adjetivo se referem ao sujeito plural “as certidões”. Anexas também concorda em gênero."
+  },
+  {
+    "id": "por-021",
+    "topic": "p11",
+    "prompt": "Em qual alternativa a partícula “se” forma voz passiva com concordância correta?",
+    "options": [
+      "Publicou-se dois editais.",
+      "Precisam-se de auxiliares.",
+      "Necessitam-se de recursos.",
+      "Publicaram-se dois editais.",
+      "Tratam-se de dúvidas."
+    ],
+    "answer": 3,
+    "explain": "Dois editais foram publicados. Nos exemplos com complemento preposicionado, o verbo deveria ficar no singular."
+  },
+  {
+    "id": "por-022",
+    "topic": "p12",
+    "prompt": "No sentido de presenciar, qual é a regência formal de assistir?",
+    "options": [
+      "Os servidores assistiram com a sessão.",
+      "Os servidores assistiram na sessão.",
+      "Os servidores assistiram pela sessão.",
+      "Os servidores assistiram da sessão.",
+      "Os servidores assistiram à sessão."
+    ],
+    "answer": 4,
+    "explain": "Na acepção de presenciar, assistir rege a preposição a. A sessão determinada recebe artigo feminino."
+  },
+  {
+    "id": "por-023",
+    "topic": "p12",
+    "prompt": "Qual construção respeita a regência nominal padrão?",
+    "options": [
+      "O projeto é compatível da norma.",
+      "O projeto é compatível pela norma.",
+      "O projeto é compatível com a norma.",
+      "O projeto é compatível sob a norma.",
+      "O projeto é compatível ante a norma."
+    ],
+    "answer": 2,
+    "explain": "Na relação de compatibilidade, o adjetivo rege a preposição com."
+  },
+  {
+    "id": "por-024",
+    "topic": "p13",
+    "prompt": "Em “Chegaram à repartição três encomendas urgentes”, o núcleo do sujeito é",
+    "options": [
+      "urgentes.",
+      "Chegaram.",
+      "encomendas.",
+      "três.",
+      "repartição."
+    ],
+    "answer": 2,
+    "explain": "O sujeito vem depois do verbo. O substantivo encomendas é determinado pelo numeral e pelo adjetivo."
+  },
+  {
+    "id": "por-025",
+    "topic": "p13",
+    "prompt": "Em “O relatório permaneceu incompleto”, qual é a função de “incompleto”?",
+    "options": [
+      "Aposto explicativo",
+      "Objeto direto",
+      "Objeto indireto",
+      "Predicativo do sujeito",
+      "Adjunto adverbial de tempo"
+    ],
+    "answer": 3,
+    "explain": "O verbo de ligação permaneceu relaciona uma qualidade ao sujeito relatório."
+  },
+  {
+    "id": "por-026",
+    "topic": "p14",
+    "prompt": "“Embora a equipe tenha reduzido o prazo, a demanda continuou alta.” A oração inicial exprime",
+    "options": [
+      "comparação.",
+      "finalidade.",
+      "concessão.",
+      "condição.",
+      "consequência."
+    ],
+    "answer": 2,
+    "explain": "A redução poderia levar a outro resultado, mas a demanda permaneceu alta."
+  },
+  {
+    "id": "por-027",
+    "topic": "p14",
+    "prompt": "Em “Revisaram os dados para que o relatório ficasse correto”, a oração introduzida por “para que” expressa",
+    "options": [
+      "causa.",
+      "proporção.",
+      "finalidade.",
+      "tempo.",
+      "oposição."
+    ],
+    "answer": 2,
+    "explain": "A segunda oração explicita o objetivo da revisão."
+  },
+  {
+    "id": "por-028",
+    "topic": "p15",
+    "prompt": "Qual opção mantém o sentido de “A equipe só divulgará o resultado após a conferência”?",
+    "options": [
+      "A conferência será dispensada pela equipe.",
+      "A equipe divulgará o resultado antes da conferência.",
+      "O resultado será divulgado durante a conferência.",
+      "A equipe já divulgou o resultado conferido.",
+      "O resultado somente será divulgado pela equipe depois da conferência."
+    ],
+    "answer": 4,
+    "explain": "A voz passiva preserva o agente, o futuro e a condição temporal de posterioridade."
+  },
+  {
+    "id": "por-029",
+    "topic": "p16",
+    "prompt": "Ontem Lia afirmou “Amanhã entregarei meu relatório”. No discurso indireto, com referência à data da fala, a forma adequada é",
+    "options": [
+      "Lia afirmou que entregara seu relatório na véspera.",
+      "Lia afirmou que entreguei meu relatório no dia anterior.",
+      "Lia afirmou que entrega o relatório toda manhã.",
+      "Lia afirmou que já tinha entregado o relatório.",
+      "Lia afirmou que entregaria seu relatório no dia seguinte."
+    ],
+    "answer": 4,
+    "explain": "O futuro do presente passa ao futuro do pretérito e amanhã torna-se no dia seguinte."
+  },
+  {
+    "id": "por-030",
+    "topic": "p16",
+    "prompt": "“Rui fechou a pasta. De novo aquele erro! Como explicaria isso ao chefe?” A voz da personagem se mistura à do narrador, sem verbo de elocução. É exemplo de",
+    "options": [
+      "citação direta entre aspas da fala de Rui.",
+      "diálogo entre duas personagens.",
+      "instrução normativa.",
+      "discurso indireto introduzido por “que”.",
+      "discurso indireto livre."
+    ],
+    "answer": 4,
+    "explain": "A narração em terceira pessoa incorpora a exclamação e a pergunta interior de Rui."
+  },
+  {
+    "id": "por-031",
+    "topic": "p17",
+    "prompt": "Qual redação é mais objetiva e adequada a um comunicado oficial sobre suspensão de atendimento?",
+    "options": [
+      "Infelizmente, a péssima manutenção nos deixará sem atender.",
+      "Avisamos a todos que vai rolar uma parada no dia 12.",
+      "O atendimento será suspenso em 12 de maio para manutenção.",
+      "Em algum momento haverá uma pausa, ao que parece.",
+      "Quem sabe dia 12 a gente consiga fazer a tal manutenção."
+    ],
+    "answer": 2,
+    "explain": "A redação identifica data, fato e motivo com concisão, impessoalidade e precisão."
+  }
+]

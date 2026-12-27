@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "a1",
+    "prompt": "Os módulos de uma aplicação têm fronteiras bem definidas e são publicados juntos como uma unidade. Qual descrição se ajusta melhor?",
+    "options": [
+      "Monólito modular",
+      "Microsserviços com implantação independente",
+      "Computação exclusivamente sem servidor",
+      "Rede ponto a ponto",
+      "Banco de dados distribuído"
+    ],
+    "answer": 0,
+    "explain": "A unidade de implantação é uma característica central. Uma aplicação monolítica pode ser organizada em módulos internos.",
+    "topic": "a1"
+  },
+  {
+    "id": "a2",
+    "prompt": "Uma API precisa permitir a leitura de um recurso sem solicitar mudança de estado. Qual método HTTP expressa essa intenção?",
+    "options": [
+      "POST",
+      "PATCH",
+      "DELETE",
+      "GET",
+      "PUT"
+    ],
+    "answer": 3,
+    "explain": "GET solicita a representação do recurso e tem semântica de leitura.",
+    "topic": "a2"
+  },
+  {
+    "id": "a3",
+    "prompt": "Qual requisito apresenta um critério mensurável de desempenho?",
+    "options": [
+      "Emitir recibo em PDF.",
+      "Responder a 95% das consultas em até 2 segundos.",
+      "Permitir cadastro por e-mail.",
+      "Cancelar solicitações abertas.",
+      "Listar protocolos por região."
+    ],
+    "answer": 1,
+    "explain": "O limite de dois segundos define uma restrição de qualidade verificável. As demais descrevem funcionalidades.",
+    "topic": "a3"
+  },
+  {
+    "id": "a7",
+    "prompt": "Qual diagrama UML enfatiza a ordem temporal das mensagens entre participantes?",
+    "options": [
+      "Classes",
+      "Pacotes",
+      "Componentes",
+      "Sequência",
+      "Implantação"
+    ],
+    "answer": 3,
+    "explain": "Linhas de vida e mensagens permitem representar uma interação ao longo do tempo.",
+    "topic": "a7"
+  },
+  {
+    "id": "a9",
+    "prompt": "Em um quadro Kanban, o limite de WIP restringe diretamente",
+    "options": [
+      "a duração de cada reunião.",
+      "o orçamento do projeto.",
+      "a quantidade de itens em andamento.",
+      "o número total de entregas no ano.",
+      "o número de integrantes da equipe."
+    ],
+    "answer": 2,
+    "explain": "WIP é o trabalho em andamento. Seu limite ajuda a identificar gargalos e controlar o fluxo.",
+    "topic": "a9"
+  },
+  {
+    "id": "g5",
+    "prompt": "Em BPMN, qual elemento permite escolher exatamente um caminho entre condições mutuamente exclusivas?",
+    "options": [
+      "Gateway paralelo",
+      "Evento de início",
+      "Fluxo de mensagem",
+      "Piscina",
+      "Gateway exclusivo"
+    ],
+    "answer": 4,
+    "explain": "Na divisão exclusiva, segue-se uma das saídas. O gateway paralelo ativa todas.",
+    "topic": "g5"
+  },
+  {
+    "id": "b1",
+    "prompt": "Cada unidade tem vários servidores, e cada servidor pertence a uma única unidade. Qual a cardinalidade de unidade para servidor?",
+    "options": [
+      "Um para muitos",
+      "Muitos para muitos",
+      "Um para um",
+      "Muitos para um",
+      "Nenhum para um"
+    ],
+    "answer": 0,
+    "explain": "Uma unidade pode estar vinculada a vários servidores distintos. O vínculo inverso admite apenas uma unidade por servidor.",
+    "topic": "b1"
+  },
+  {
+    "id": "b4",
+    "prompt": "Uma consulta agrupa protocolos por setor. Qual cláusula permite manter apenas grupos com COUNT(*) maior que 10?",
+    "options": [
+      "WHERE",
+      "ORDER BY",
+      "DISTINCT",
+      "HAVING",
+      "FROM"
+    ],
+    "answer": 3,
+    "explain": "HAVING filtra grupos já formados. WHERE seleciona linhas antes do agrupamento.",
+    "topic": "b4"
+  },
+  {
+    "id": "b8",
+    "prompt": "Uma transferência falha após debitar a origem. Qual propriedade ACID exige desfazer todo o efeito parcial da transação?",
+    "options": [
+      "Disponibilidade",
+      "Durabilidade",
+      "Atomicidade",
+      "Isolamento",
+      "Escalabilidade"
+    ],
+    "answer": 2,
+    "explain": "A operação atômica tem todos os seus efeitos confirmados ou nenhum.",
+    "topic": "b8"
+  },
+  {
+    "id": "v1",
+    "prompt": "Na ITIL 4, que prática tem por objetivo restaurar a operação normal de um serviço o mais rapidamente possível após interrupção?",
+    "options": [
+      "Gerenciamento de problemas",
+      "Melhoria contínua",
+      "Gestão de fornecedores",
+      "Gestão de ativos",
+      "Gerenciamento de incidentes"
+    ],
+    "answer": 4,
+    "explain": "A prioridade do incidente é restaurar o serviço. A investigação de causas é característica do gerenciamento de problemas.",
+    "topic": "v1"
+  },
+  {
+    "id": "l7",
+    "prompt": "Em Git, qual operação cria um novo commit que desfaz os efeitos de um commit anterior sem reescrever o histórico compartilhado?",
+    "options": [
+      "fetch",
+      "revert",
+      "status",
+      "clone",
+      "show"
+    ],
+    "answer": 1,
+    "explain": "O revert registra uma mudança inversa em um novo commit.",
+    "topic": "l7"
+  },
+  {
+    "id": "o6",
+    "prompt": "Uma equipe implanta seu próprio código sem administrar o sistema operacional da plataforma gerenciada. Qual o modelo mais adequado entre os clássicos de nuvem?",
+    "options": [
+      "PaaS",
+      "IaaS",
+      "SaaS",
+      "Hospedagem física própria",
+      "Colocation"
+    ],
+    "answer": 0,
+    "explain": "Em plataforma como serviço o provedor cuida da infraestrutura e do ambiente de execução da aplicação.",
+    "topic": "o6"
+  },
+  {
+    "id": "d3",
+    "prompt": "Após um backup completo, todas as noites é salvo o que mudou desde o último completo. Essa cópia é",
+    "options": [
+      "incremental desde a última cópia diária.",
+      "um espelhamento RAID.",
+      "uma réplica síncrona.",
+      "diferencial.",
+      "uma cópia integral diária."
+    ],
+    "answer": 3,
+    "explain": "A base da cópia diferencial é o último backup completo. O incremental usual considera a última cópia.",
+    "topic": "d3"
+  },
+  {
+    "id": "i5",
+    "prompt": "Qual par combina dois fatores distintos de autenticação?",
+    "options": [
+      "PIN e senha",
+      "Senha e impressão digital",
+      "Duas senhas longas",
+      "Impressão digital e reconhecimento facial",
+      "Senha e resposta secreta"
+    ],
+    "answer": 1,
+    "explain": "Senha é conhecimento e impressão digital é inerência. Duas credenciais da mesma categoria continuam sendo um único tipo de fator.",
+    "topic": "i5"
+  },
+  {
+    "id": "sis-001",
+    "topic": "a4",
+    "prompt": "Uma prefeitura quer avaliar a maturidade dos processos de desenvolvimento de suas fornecedoras de software. Qual par de referências atende a essa finalidade?",
+    "options": [
+      "Scrum e Kanban",
+      "JMeter e Grafana",
+      "JSON e XML",
+      "UML e BPMN",
+      "CMMI e MPS.BR"
+    ],
+    "answer": 4,
+    "explain": "CMMI e MPS.BR oferecem modelos para avaliar e melhorar processos. As outras duplas têm finalidades diferentes."
+  },
+  {
+    "id": "sis-002",
+    "topic": "a5",
+    "prompt": "Um sistema é lançado em partes utilizáveis. A primeira trata do protocolo e a seguinte acrescenta o acompanhamento. Qual característica predomina?",
+    "options": [
+      "Entrega incremental",
+      "Manutenção exclusivamente corretiva",
+      "Substituição integral em entrega única",
+      "Desenvolvimento sem validação",
+      "Especificação imutável"
+    ],
+    "answer": 0,
+    "explain": "Cada incremento agrega uma capacidade funcional ao produto já entregue."
+  },
+  {
+    "id": "sis-003",
+    "topic": "a6",
+    "prompt": "Num formulário HTML, como associar explicitamente o texto “Matrícula” ao controle para melhorar a acessibilidade?",
+    "options": [
+      "Atribuir ao label um id igual ao do campo.",
+      "Usar label com atributo for igual ao id do campo.",
+      "Usar somente a cor de fundo do campo.",
+      "Dar ao campo apenas um placeholder.",
+      "Pôr o texto num parágrafo anterior ao campo."
+    ],
+    "answer": 1,
+    "explain": "A associação explícita com for e id fornece um rótulo reconhecível por tecnologias assistivas e amplia a área de ativação."
+  },
+  {
+    "id": "sis-004",
+    "topic": "a8",
+    "prompt": "O cálculo do imposto passou nos testes isolados. Agora será verificada a comunicação real entre o módulo de cálculo e o de emissão da guia. Qual é o nível de teste?",
+    "options": [
+      "Inspeção de requisitos",
+      "Análise estática",
+      "Unidade",
+      "Integração",
+      "Aceitação pelo cidadão"
+    ],
+    "answer": 3,
+    "explain": "O objeto do teste é a interação entre componentes, incluindo o contrato de troca de dados."
+  },
+  {
+    "id": "sis-005",
+    "topic": "a10",
+    "prompt": "Cada alteração enviada ao repositório dispara compilação, testes e relatório automático, sem implantação em produção. Qual prática está evidenciada?",
+    "options": [
+      "Engenharia reversa",
+      "Implantação contínua em produção",
+      "Integração contínua",
+      "Provisionamento manual",
+      "Homologação apenas ao fim do projeto"
+    ],
+    "answer": 2,
+    "explain": "O fluxo verifica alterações integradas a cada envio. Uma implantação automática não é requisito dessa prática."
+  },
+  {
+    "id": "sis-006",
+    "topic": "g1",
+    "prompt": "Uma equipe combina marcos contratuais definidos no início com entregas iterativas e ajustes do produto. Como classificar esse ciclo de vida?",
+    "options": [
+      "Operação rotineira sem prazo",
+      "Exclusivamente preditivo",
+      "Sequencial sem iteração",
+      "Híbrido",
+      "Exclusivamente adaptativo"
+    ],
+    "answer": 3,
+    "explain": "Elementos preditivos e adaptativos coexistem no ciclo híbrido."
+  },
+  {
+    "id": "sis-007",
+    "topic": "g2",
+    "prompt": "Duas atividades independentes A e B duram 4 e 7 dias. C dura 3 dias e só começa depois de ambas. Sem outras restrições, qual é a duração mínima do projeto?",
+    "options": [
+      "21 dias",
+      "14 dias",
+      "10 dias",
+      "11 dias",
+      "7 dias"
+    ],
+    "answer": 2,
+    "explain": "A e B podem ocorrer ao mesmo tempo. O caminho mais longo é B seguido de C, ou 7 + 3."
+  },
+  {
+    "id": "sis-008",
+    "topic": "g3",
+    "prompt": "Um projeto tem 20% de probabilidade de sofrer um custo adicional de R$ 50 mil. Se o risco não ocorrer, o custo adicional será zero. Qual é a perda esperada?",
+    "options": [
+      "R$ 40 mil",
+      "R$ 50 mil",
+      "R$ 20 mil",
+      "R$ 5 mil",
+      "R$ 10 mil"
+    ],
+    "answer": 4,
+    "explain": "A média ponderada dos resultados é 0,20 × 50.000 + 0,80 × 0."
+  },
+  {
+    "id": "sis-009",
+    "topic": "g4",
+    "prompt": "Um pedido chegou no dia 2, começou a ser atendido no dia 5 e terminou no dia 11, sempre no mesmo horário. Medindo o ciclo a partir do início do trabalho, qual é o tempo de ciclo?",
+    "options": [
+      "3 dias",
+      "11 dias",
+      "8 dias",
+      "9 dias",
+      "6 dias"
+    ],
+    "answer": 4,
+    "explain": "O ciclo entre início e término dura 11 − 5 = 6 dias. Do pedido até a entrega são 9 dias."
+  },
+  {
+    "id": "sis-010",
+    "topic": "g6",
+    "prompt": "Qual indicador mede diretamente a proporção de solicitações finalizadas dentro do prazo entre todas as concluídas no mês?",
+    "options": [
+      "Pendentes no fim do mês divididas pelas abertas",
+      "Abertas no mês divididas pelas concluídas no mês",
+      "Concluídas no prazo divididas pelas concluídas no mês",
+      "Total de reclamações dividido pelo número de dias",
+      "Tempo total de trabalho dividido pelo número de agentes"
+    ],
+    "answer": 2,
+    "explain": "O numerador deve ser o subconjunto dentro do prazo e o denominador a população de conclusões."
+  },
+  {
+    "id": "sis-011",
+    "topic": "b2",
+    "prompt": "Em Item(pedido, produto, nomeProduto, quantidade), a chave é (pedido, produto) e apenas produto determina nomeProduto. Os campos são atômicos. Qual é a primeira forma normal violada?",
+    "options": [
+      "Quinta forma normal, com a quarta satisfeita",
+      "Segunda forma normal",
+      "Terceira forma normal, com a segunda satisfeita",
+      "Quarta forma normal, com a terceira satisfeita",
+      "Primeira forma normal"
+    ],
+    "answer": 1,
+    "explain": "Há dependência parcial de um atributo que não faz parte da chave em relação a somente uma parte da chave composta."
+  },
+  {
+    "id": "sis-012",
+    "topic": "b3",
+    "prompt": "Uma aplicação precisa percorrer relações de vários níveis entre pessoas e empresas. Qual modelo representa diretamente vértices e arestas?",
+    "options": [
+      "Planilha plana",
+      "Banco de grafos",
+      "Fila de mensagens",
+      "Banco chave-valor simples",
+      "Arquivo sequencial fixo"
+    ],
+    "answer": 1,
+    "explain": "No modelo de grafos, relações são arestas e as entidades são vértices, o que permite navegar pelos vínculos."
+  },
+  {
+    "id": "sis-013",
+    "topic": "b5",
+    "prompt": "Em um bloco PL/SQL, SELECT INTO sem agregação não encontra nenhuma linha. Qual exceção predefinida ocorre?",
+    "options": [
+      "DUP_VAL_ON_INDEX",
+      "ZERO_DIVIDE",
+      "TOO_MANY_ROWS",
+      "INVALID_CURSOR",
+      "NO_DATA_FOUND"
+    ],
+    "answer": 4,
+    "explain": "O comando exige uma linha. Zero linhas aciona NO_DATA_FOUND e várias linhas acionam TOO_MANY_ROWS."
+  },
+  {
+    "id": "sis-014",
+    "topic": "b6",
+    "prompt": "Em uma tabela PostgreSQL, qual restrição impede tanto a repetição quanto o valor nulo em uma coluna de identificação que é a única chave primária?",
+    "options": [
+      "PRIMARY KEY",
+      "NOT NULL isoladamente",
+      "UNIQUE isoladamente",
+      "FOREIGN KEY isoladamente",
+      "DEFAULT"
+    ],
+    "answer": 0,
+    "explain": "A chave primária combina unicidade e obrigatoriedade. Uma restrição UNIQUE simples permite valores nulos por padrão."
+  },
+  {
+    "id": "sis-015",
+    "topic": "b7",
+    "prompt": "Duas tabelas InnoDB no MySQL usam uma chave estrangeira ativa. O que impede cadastrar um lançamento com contribuinte inexistente e código não nulo?",
+    "options": [
+      "A paginação de resultados",
+      "A ordem de inserção física",
+      "O índice de texto completo",
+      "A integridade referencial",
+      "O cache de consultas"
+    ],
+    "answer": 3,
+    "explain": "A chave estrangeira exige correspondência com a linha referenciada quando o valor informado não é nulo."
+  },
+  {
+    "id": "sis-016",
+    "topic": "b9",
+    "prompt": "Arquivos brutos são primeiro extraídos e carregados no destino analítico. As transformações são realizadas no próprio destino. Qual é a sequência?",
+    "options": [
+      "CDC sem transformação",
+      "ETL",
+      "OLTP",
+      "ELT",
+      "Backup incremental"
+    ],
+    "answer": 3,
+    "explain": "Em ELT, a carga antecede a transformação. Em ETL a transformação ocorre antes da carga final."
+  },
+  {
+    "id": "sis-017",
+    "topic": "b10",
+    "prompt": "Em um modelo estrela, cada linha de uma tabela registra um item vendido, com quantidade, valor e chaves de data e produto. Como classificar essa tabela?",
+    "options": [
+      "Tabela de fatos",
+      "Catálogo de metadados",
+      "Dimensão de tempo",
+      "Área temporária sem medidas",
+      "Dimensão de produto"
+    ],
+    "answer": 0,
+    "explain": "A linha representa um evento no grão de item vendido e reúne medidas e referências a dimensões."
+  },
+  {
+    "id": "sis-018",
+    "topic": "v2",
+    "prompt": "Segundo o art. 117 da Lei 14.133/2021, a quem cabe acompanhar e fiscalizar a execução de um contrato público de TI em nome da Administração?",
+    "options": [
+      "Exclusivamente ao fornecedor da solução",
+      "Sempre ao tribunal de contas como gestor direto",
+      "A qualquer usuário final, sem designação",
+      "A um ou mais fiscais especialmente designados",
+      "Somente ao representante da contratada"
+    ],
+    "answer": 3,
+    "explain": "O art. 117 prevê representantes da Administração designados para a fiscalização e admite assistência de terceiros."
+  },
+  {
+    "id": "sis-019",
+    "topic": "v3",
+    "prompt": "Um assistente generativo informa números de processos que parecem verossímeis, mas não existem. Qual fenômeno ilustra o caso?",
+    "options": [
+      "Validação cruzada",
+      "Segmentação de clientes",
+      "Normalização de dados",
+      "Alucinação do modelo",
+      "Compressão sem perda"
+    ],
+    "answer": 3,
+    "explain": "Modelos generativos podem produzir conteúdo plausível sem respaldo factual. A conferência em fonte primária é indispensável."
+  },
+  {
+    "id": "sis-020",
+    "topic": "l1",
+    "prompt": "Em Java e C#, uma classe define dois métodos com o mesmo nome e listas de parâmetros diferentes. Como se chama essa técnica?",
+    "options": [
+      "Encapsulamento de campo",
+      "Coleta de lixo",
+      "Sobrescrita de método herdado",
+      "Sobrecarga",
+      "Herança múltipla de classes"
+    ],
+    "answer": 3,
+    "explain": "A assinatura distingue as versões sobrecarregadas. A simples troca do tipo de retorno não basta."
+  },
+  {
+    "id": "sis-021",
+    "topic": "l2",
+    "prompt": "Na mesma folha de estilos e camada, sem !important nem estilos inline, qual seletor tem maior especificidade para um botão que corresponde a todos?",
+    "options": [
+      "form button",
+      "#salvar",
+      ".acao.primaria",
+      "button.acao",
+      "button"
+    ],
+    "answer": 1,
+    "explain": "Um seletor de ID tem precedência sobre seletores que usam apenas classes e tipos nessas condições."
+  },
+  {
+    "id": "sis-022",
+    "topic": "l3",
+    "prompt": "Em JavaScript, qual é o resultado de [1, 2, 3].map(x => x * 2).filter(x => x > 3)?",
+    "options": [
+      "[2, 3]",
+      "[]",
+      "[2, 4, 6]",
+      "[4, 6]",
+      "[6]"
+    ],
+    "answer": 3,
+    "explain": "map produz 2, 4 e 6. O filtro conserva apenas os números maiores que 3."
+  },
+  {
+    "id": "sis-023",
+    "topic": "l4",
+    "prompt": "Em Python 3, qual lista é produzida por [x ** 2 for x in range(1, 6) if x % 2 == 0]?",
+    "options": [
+      "[0, 4, 16]",
+      "[2, 4]",
+      "[1, 9, 25]",
+      "[4, 16]",
+      "[4, 16, 36]"
+    ],
+    "answer": 3,
+    "explain": "O limite 6 não é incluído. Os valores pares 2 e 4 são elevados ao quadrado."
+  },
+  {
+    "id": "sis-024",
+    "topic": "l5",
+    "prompt": "Em Kubernetes, qual objeto oferece um ponto de rede estável para acessar um conjunto de pods selecionados por rótulos?",
+    "options": [
+      "ConfigMap",
+      "PersistentVolume",
+      "Namespace",
+      "Service",
+      "Secret"
+    ],
+    "answer": 3,
+    "explain": "O Service abstrai o acesso aos pods e permite manter o endereço de acesso mesmo quando os pods são substituídos."
+  },
+  {
+    "id": "sis-025",
+    "topic": "l6",
+    "prompt": "Em React, um contador precisa atualizar a interface quando um botão é clicado. Qual Hook armazena o estado local e fornece a função de atualização?",
+    "options": [
+      "useContext",
+      "useRef",
+      "useMemo",
+      "useState",
+      "useEffect"
+    ],
+    "answer": 3,
+    "explain": "A função de atualização de useState solicita nova renderização. Uma alteração isolada em ref não tem esse efeito."
+  },
+  {
+    "id": "sis-026",
+    "topic": "s1",
+    "prompt": "Uma equipe deve executar uma aplicação Java empacotada como WAR que utiliza servlets compatíveis com a versão 9 do contêiner. Qual produto fornece esse contêiner?",
+    "options": [
+      "Nginx sem módulos adicionais",
+      "Apache HTTP Server sem conector",
+      "PostgreSQL",
+      "Apache Tomcat 9",
+      "IIS sem extensão Java"
+    ],
+    "answer": 3,
+    "explain": "O Tomcat implementa o contêiner de servlets. Os demais servidores web listados não executam os servlets por si sós."
+  },
+  {
+    "id": "sis-027",
+    "topic": "s2",
+    "prompt": "Um balanceador continua enviando usuários a uma instância que aceita conexão, mas devolve erro ao processar pedidos. Qual medida permite retirá-la automaticamente da rotação?",
+    "options": [
+      "Troca do nome público do serviço",
+      "Desativação do monitoramento de resposta",
+      "Persistência de sessão sem verificação",
+      "Aumento do tempo de cache do DNS",
+      "Sondagem periódica de saúde na camada de aplicação"
+    ],
+    "answer": 4,
+    "explain": "Uma verificação funcional pode detectar falhas que um teste de porta aberta não identifica."
+  },
+  {
+    "id": "sis-028",
+    "topic": "s3",
+    "prompt": "Para atender mais acessos, a equipe passa de duas para seis instâncias idênticas atrás de um balanceador. Essa mudança exemplifica",
+    "options": [
+      "migração para fita.",
+      "escalabilidade horizontal.",
+      "escalabilidade vertical.",
+      "replicação síncrona obrigatória.",
+      "compactação de arquivos."
+    ],
+    "answer": 1,
+    "explain": "Escalar horizontalmente aumenta a quantidade de instâncias. Escalar verticalmente aumenta a capacidade individual."
+  },
+  {
+    "id": "sis-029",
+    "topic": "s4",
+    "prompt": "Qual ferramenta é voltada à criação de um cenário de carga com usuários virtuais, requisições HTTP e medição de latência?",
+    "options": [
+      "Git",
+      "Apache JMeter",
+      "VMware vCenter",
+      "Microsoft Active Directory",
+      "Grafana"
+    ],
+    "answer": 1,
+    "explain": "O JMeter simula requisições concorrentes e coleta medidas de duração, vazão e erros."
+  },
+  {
+    "id": "sis-030",
+    "topic": "o1",
+    "prompt": "Em um processo com várias threads, qual recurso cada thread normalmente possui de forma individual?",
+    "options": [
+      "Heap compartilhado",
+      "Pilha de execução",
+      "Variáveis globais do processo",
+      "Código do programa",
+      "Espaço de endereçamento do processo"
+    ],
+    "answer": 1,
+    "explain": "Cada thread mantém seu contexto de execução, incluindo pilha e registradores. O espaço de memória do processo é comum."
+  },
+  {
+    "id": "sis-031",
+    "topic": "o2",
+    "prompt": "Uma página válida da memória virtual foi retirada da RAM. Qual evento permite ao sistema trazê-la de volta ao ser acessada?",
+    "options": [
+      "Expiração do certificado",
+      "Falta de página",
+      "Desfragmentação do disco",
+      "Interbloqueio",
+      "Troca de senha"
+    ],
+    "answer": 1,
+    "explain": "A falta de página transfere o controle ao sistema operacional para tornar a página acessível."
+  },
+  {
+    "id": "sis-032",
+    "topic": "o3",
+    "prompt": "O que diferencia tipicamente contêineres Linux de máquinas virtuais completas no mesmo servidor Linux?",
+    "options": [
+      "Uma máquina virtual nunca executa sistema convidado.",
+      "Os contêineres compartilham o núcleo do hospedeiro.",
+      "Cada contêiner exige seu próprio hipervisor físico.",
+      "Uma máquina virtual não admite isolamento de memória.",
+      "Todo contêiner possui núcleo próprio obrigatório."
+    ],
+    "answer": 1,
+    "explain": "A virtualização no nível do sistema operacional compartilha o núcleo e isola os recursos dos processos."
+  },
+  {
+    "id": "sis-033",
+    "topic": "o4",
+    "prompt": "Em Linux, as permissões de um arquivo são representadas por 640. Quais direitos tem o grupo proprietário?",
+    "options": [
+      "Somente leitura",
+      "Leitura e escrita",
+      "Leitura e execução",
+      "Nenhuma permissão",
+      "Somente execução"
+    ],
+    "answer": 0,
+    "explain": "O algarismo central é 4, correspondente à permissão de leitura para o grupo."
+  },
+  {
+    "id": "sis-034",
+    "topic": "o5",
+    "prompt": "Em um domínio Active Directory, uma configuração deve valer para computadores de uma unidade organizacional. Que objeto pode ser vinculado a essa unidade para aplicar a configuração?",
+    "options": [
+      "GPO",
+      "Chave estrangeira",
+      "Volume lógico",
+      "Registro MX",
+      "Instância de banco"
+    ],
+    "answer": 0,
+    "explain": "Um objeto de Política de Grupo pode ser vinculado à unidade organizacional que contém os computadores."
+  },
+  {
+    "id": "sis-035",
+    "topic": "o7",
+    "prompt": "No vSphere, qual componente concentra a administração de vários hosts ESXi e seus clusters?",
+    "options": [
+      "Console de um único convidado",
+      "vCenter Server",
+      "Adaptador de rede virtual",
+      "Arquivo VMDK",
+      "VMware Tools"
+    ],
+    "answer": 1,
+    "explain": "O vCenter Server fornece gerenciamento centralizado. O ESXi é o hipervisor executado nos hosts."
+  },
+  {
+    "id": "sis-036",
+    "topic": "d1",
+    "prompt": "Qual par contém protocolos de compartilhamento de arquivos em rede?",
+    "options": [
+      "SMB e NFS",
+      "SMTP e IMAP",
+      "DHCP e DNS",
+      "NTP e SNMP",
+      "ICMP e ARP"
+    ],
+    "answer": 0,
+    "explain": "SMB e NFS expõem arquivos e diretórios em rede. NFS é frequente em sistemas Unix."
+  },
+  {
+    "id": "sis-037",
+    "topic": "d2",
+    "prompt": "Um RAID 5 usa cinco discos de 2 TB cada. Sem reservas e ignorando sobrecarga de formatação, qual é a capacidade útil?",
+    "options": [
+      "8 TB",
+      "2 TB",
+      "6 TB",
+      "10 TB",
+      "4 TB"
+    ],
+    "answer": 0,
+    "explain": "A paridade distribuída ocupa o equivalente a um disco. A capacidade é (5 − 1) × 2 TB."
+  },
+  {
+    "id": "sis-038",
+    "topic": "d4",
+    "prompt": "Um equipamento conectado à rede oferece compartilhamentos por nome de arquivo e diretório, com SMB e NFS. Qual arquitetura descreve esse uso?",
+    "options": [
+      "RAID 0 como protocolo de rede",
+      "DAS local",
+      "SAN de blocos exclusivamente",
+      "Cache L1",
+      "NAS"
+    ],
+    "answer": 4,
+    "explain": "Um NAS oferece acesso por arquivo pela rede. Uma SAN tradicional apresenta dispositivos em blocos."
+  },
+  {
+    "id": "sis-039",
+    "topic": "d5",
+    "prompt": "Qual é a função do FCP em uma rede Fibre Channel de armazenamento?",
+    "options": [
+      "Resolver nomes de domínio",
+      "Compactar fluxos de vídeo",
+      "Transportar comandos SCSI sobre Fibre Channel",
+      "Atribuir endereços IP aos clientes",
+      "Sincronizar relógios dos servidores"
+    ],
+    "answer": 2,
+    "explain": "O Fibre Channel Protocol para SCSI encapsula a comunicação de armazenamento na infraestrutura Fibre Channel."
+  },
+  {
+    "id": "sis-040",
+    "topic": "r1",
+    "prompt": "Quantos bits compõem um endereço IPv6?",
+    "options": [
+      "48",
+      "64",
+      "32",
+      "256",
+      "128"
+    ],
+    "answer": 4,
+    "explain": "Oito grupos de 16 bits formam os 128 bits de um endereço IPv6."
+  },
+  {
+    "id": "sis-041",
+    "topic": "r2",
+    "prompt": "Em um enlace entre prédios com forte interferência eletromagnética, qual meio guiado transmite luz e é imune a essa interferência no percurso óptico?",
+    "options": [
+      "Fibra óptica",
+      "Linha metálica paralela",
+      "Par trançado sem blindagem",
+      "Cabo coaxial",
+      "Par trançado blindado"
+    ],
+    "answer": 0,
+    "explain": "A fibra transporta sinais ópticos. Os outros meios da lista usam sinais elétricos."
+  },
+  {
+    "id": "sis-042",
+    "topic": "r3",
+    "prompt": "Em um switch gerenciável, quais configurações separam logicamente grupos de portas em distintos domínios de broadcast de camada 2?",
+    "options": [
+      "Cabos de cores diferentes",
+      "VLANs distintas",
+      "Uma tabela DNS compartilhada",
+      "Velocidades de porta diferentes",
+      "Um único endereço de gateway"
+    ],
+    "answer": 1,
+    "explain": "Cada VLAN define um domínio de difusão separado na camada de enlace."
+  },
+  {
+    "id": "sis-043",
+    "topic": "r4",
+    "prompt": "Uma organização deseja separar seus servidores públicos da rede interna, aplicando regras de comunicação específicas entre zonas. Que zona costuma receber esses servidores?",
+    "options": [
+      "Memória cache",
+      "DMZ",
+      "Barramento PCI",
+      "Domínio de colisão obrigatório",
+      "Loopback"
+    ],
+    "answer": 1,
+    "explain": "Uma zona desmilitarizada permite intermediar a exposição de serviços e restringir o acesso à rede interna."
+  },
+  {
+    "id": "sis-044",
+    "topic": "r5",
+    "prompt": "Um funcionário remoto precisa estabelecer um túnel protegido até a rede da organização por uma conexão pública. Qual recurso atende diretamente a esse objetivo?",
+    "options": [
+      "Servidor de horário",
+      "VPN",
+      "Balanceamento de carga",
+      "DHCP",
+      "NAT isolado"
+    ],
+    "answer": 1,
+    "explain": "Uma VPN pode criar um canal protegido para acesso remoto conforme as políticas da organização."
+  },
+  {
+    "id": "sis-045",
+    "topic": "r6",
+    "prompt": "Uma chamada de voz apresenta grande variação no tempo de chegada dos pacotes, embora o atraso médio seja pequeno. Que métrica está elevada?",
+    "options": [
+      "Disponibilidade mensal",
+      "Jitter",
+      "Taxa de acertos do cache",
+      "Largura de banda nominal",
+      "Vazão útil"
+    ],
+    "answer": 1,
+    "explain": "Jitter mede a variação do atraso, que pode prejudicar aplicações de voz em tempo real."
+  },
+  {
+    "id": "sis-046",
+    "topic": "i1",
+    "prompt": "O sistema permanece acessível e não houve exposição de dados, mas um valor de cadastro foi alterado indevidamente. Qual atributo foi diretamente afetado?",
+    "options": [
+      "Escalabilidade",
+      "Integridade",
+      "Disponibilidade",
+      "Interoperabilidade",
+      "Portabilidade"
+    ],
+    "answer": 1,
+    "explain": "A integridade diz respeito à proteção contra alterações indevidas dos dados."
+  },
+  {
+    "id": "sis-047",
+    "topic": "i2",
+    "prompt": "Uma política exige verificar identidade e conformidade dos equipamentos antes de permitir acesso à rede corporativa. Que solução tem essa finalidade central?",
+    "options": [
+      "NAC",
+      "Balanceador HTTP",
+      "Proxy de cache",
+      "Servidor NTP",
+      "Antispam"
+    ],
+    "answer": 0,
+    "explain": "O controle de acesso à rede pode avaliar dispositivos e aplicar políticas de admissão."
+  },
+  {
+    "id": "sis-048",
+    "topic": "i3",
+    "prompt": "No monitoramento de uma rede administrada, qual métrica é obtida dividindo a quantidade de pacotes não entregues pelo total enviado e multiplicando por 100?",
+    "options": [
+      "Latência média",
+      "Tempo médio de recuperação",
+      "Jitter médio",
+      "Vazão em bits por segundo",
+      "Percentual de perda"
+    ],
+    "answer": 4,
+    "explain": "O quociente entre pacotes perdidos e enviados mede a fração de perdas do fluxo."
+  },
+  {
+    "id": "sis-049",
+    "topic": "i4",
+    "prompt": "Para verificar uma assinatura digital válida criada pelo remetente com sua chave privada, qual chave o destinatário utiliza?",
+    "options": [
+      "Chave pública do destinatário",
+      "Chave privada do remetente recebida por mensagem",
+      "Chave privada do destinatário",
+      "Chave pública correspondente do remetente",
+      "Uma senha compartilhada por todos os destinatários"
+    ],
+    "answer": 3,
+    "explain": "A verificação usa a chave pública autenticada do signatário. A chave privada de assinatura permanece sob seu controle."
+  },
+  {
+    "id": "sis-050",
+    "topic": "i6",
+    "prompt": "Um formulário passou a coletar apenas os dados pertinentes e proporcionais ao serviço. Qual princípio da LGPD é diretamente exemplificado?",
+    "options": [
+      "Necessidade",
+      "Transparência",
+      "Livre acesso",
+      "Qualidade dos dados",
+      "Não discriminação"
+    ],
+    "answer": 0,
+    "explain": "O art. 6º, III, da Lei 13.709/2018 trata da limitação dos dados ao mínimo necessário para a finalidade."
+  },
+  {
+    "id": "sis-051",
+    "topic": "u1",
+    "prompt": "Depois de corrigir uma falha recorrente, qual conteúdo mais ajuda outro técnico a reproduzir e validar a solução?",
+    "options": [
+      "A senha da conta usada na intervenção",
+      "Sintomas, ambiente, diagnóstico, passos e critério de validação",
+      "Somente uma captura da tela final",
+      "O número do patrimônio sem a descrição da falha",
+      "Apenas o primeiro nome de quem fez a correção"
+    ],
+    "answer": 1,
+    "explain": "Documentar contexto, procedimento e teste final reduz ambiguidades e facilita a reutilização da solução."
+  },
+  {
+    "id": "sis-052",
+    "topic": "u2",
+    "prompt": "No Excel, a célula C2 contém a fórmula =A2*$B$1. Ao copiá-la para C5, qual fórmula será exibida?",
+    "options": [
+      "=A5*$B$1",
+      "=A5*$B$4",
+      "=A2*$B$4",
+      "=A5*$E$1",
+      "=A2*$B$1"
+    ],
+    "answer": 0,
+    "explain": "A referência relativa A2 avança três linhas. A referência absoluta permanece em B1."
+  },
+  {
+    "id": "sis-053",
+    "topic": "u3",
+    "prompt": "No Documentos Google, deseja-se propor alterações que o responsável possa aceitar ou rejeitar individualmente. Qual modo é adequado?",
+    "options": [
+      "Visualização",
+      "Tela cheia",
+      "Impressão",
+      "Publicação na Web",
+      "Sugestões"
+    ],
+    "answer": 4,
+    "explain": "O modo de sugestões registra alterações propostas para decisão posterior de quem edita."
+  },
+  {
+    "id": "sis-054",
+    "topic": "u4",
+    "prompt": "O manual informa “Changes will take effect after the service is restarted”. Qual interpretação é adequada?",
+    "options": [
+      "As alterações impedirão o reinício do serviço.",
+      "O reinício descartará as alterações.",
+      "O serviço será removido antes da alteração.",
+      "A atualização entrou em vigor antes do reinício.",
+      "As alterações entrarão em vigor após o reinício do serviço."
+    ],
+    "answer": 4,
+    "explain": "“Take effect” equivale a entrar em vigor e “after” indica posterioridade."
+  },
+  {
+    "id": "sis-055",
+    "topic": "b4",
+    "prompt": "Na coluna valor de uma tabela com três linhas constam 10, NULL e 20. Qual é o resultado de SELECT COUNT(*), COUNT(valor) FROM dados?",
+    "options": [
+      "3 e 2",
+      "3 e 30",
+      "3 e 3",
+      "2 e 3",
+      "2 e 2"
+    ],
+    "answer": 0,
+    "explain": "COUNT(*) contabiliza linhas, enquanto COUNT(valor) desconsidera valores nulos."
+  },
+  {
+    "id": "sis-056",
+    "topic": "b4",
+    "prompt": "Uma consulta deve listar todos os bairros, inclusive os que não possuem chamados. Com bairros à esquerda e chamados à direita, qual junção preserva todos os bairros, sem filtros posteriores?",
+    "options": [
+      "INNER JOIN",
+      "LEFT OUTER JOIN",
+      "RIGHT OUTER JOIN apenas",
+      "INTERSECT",
+      "CROSS JOIN com tabela vazia"
+    ],
+    "answer": 1,
+    "explain": "A junção externa à esquerda mantém as linhas da esquerda e preenche com nulos as colunas sem correspondência."
+  },
+  {
+    "id": "sis-057",
+    "topic": "a9",
+    "prompt": "Qual evento do Scrum se concentra em planejar melhorias na qualidade e na eficácia do trabalho da equipe após examinar o Sprint?",
+    "options": [
+      "Sprint Review",
+      "Daily Scrum",
+      "Refinamento do Product Backlog",
+      "Sprint Retrospective",
+      "Sprint Planning"
+    ],
+    "answer": 3,
+    "explain": "A retrospectiva inspeciona como o trabalho ocorreu e define melhorias. A revisão examina o resultado do Sprint com interessados."
+  },
+  {
+    "id": "sis-058",
+    "topic": "b8",
+    "prompt": "Após o COMMIT de uma transação, uma interrupção exige a recuperação do banco. Qual propriedade ACID exige preservar o efeito confirmado?",
+    "options": [
+      "Isolamento",
+      "Consistência eventual",
+      "Durabilidade",
+      "Atomicidade",
+      "Elasticidade"
+    ],
+    "answer": 2,
+    "explain": "A durabilidade assegura que os efeitos confirmados persistam mesmo diante de falhas previstas pelo sistema."
+  },
+  {
+    "id": "sis-059",
+    "topic": "a2",
+    "prompt": "Que código de estado HTTP indica especificamente que a requisição foi bem-sucedida e resultou na criação de um recurso?",
+    "options": [
+      "204",
+      "304",
+      "201",
+      "409",
+      "202"
+    ],
+    "answer": 2,
+    "explain": "201 Created informa criação. 202 indica aceitação para processamento e 204 indica sucesso sem conteúdo."
+  },
+  {
+    "id": "sis-060",
+    "topic": "g2",
+    "prompt": "Uma EAP é construída por decomposição hierárquica. Qual é o seu foco primário?",
+    "options": [
+      "Organizar o escopo total do trabalho do projeto",
+      "Representar apenas a estrutura de cargos",
+      "Fixar os salários da equipe",
+      "Ordenar os riscos exclusivamente por custo",
+      "Substituir o orçamento pelo cronograma"
+    ],
+    "answer": 0,
+    "explain": "A estrutura analítica do projeto decompõe o escopo em componentes gerenciáveis, chegando aos pacotes de trabalho."
+  },
+  {
+    "id": "sis-061",
+    "topic": "d3",
+    "prompt": "Um backup completo foi feito no domingo. De segunda a quarta, cada cópia incremental gravou as mudanças desde a cópia anterior. Para restaurar a quarta-feira, de quais cópias se precisa?",
+    "options": [
+      "Domingo e todas as incrementais até quarta",
+      "Somente quarta",
+      "Terça e quarta",
+      "Domingo e quarta",
+      "Somente domingo"
+    ],
+    "answer": 0,
+    "explain": "Cada incremental depende da base anterior. A restauração exige o completo e toda a cadeia na ordem correta."
+  }
+]

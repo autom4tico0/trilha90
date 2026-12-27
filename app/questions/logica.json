@@ -1,0 +1,520 @@
+[
+  {
+    "id": "m1",
+    "prompt": "Uma proposição condicional “se P, então Q” é falsa somente quando",
+    "options": [
+      "P e Q são verdadeiras.",
+      "P e Q são falsas.",
+      "P é verdadeira e Q é falsa.",
+      "P é falsa e Q é verdadeira.",
+      "P e Q têm o mesmo valor."
+    ],
+    "answer": 2,
+    "explain": "Uma condição verdadeira com a consequência falsa é o único contraexemplo à implicação.",
+    "topic": "m1"
+  },
+  {
+    "id": "m2",
+    "prompt": "Qual é a negação de “Todos os pedidos foram analisados”?",
+    "options": [
+      "Nenhum pedido foi analisado.",
+      "Todos os pedidos foram recusados.",
+      "Algum pedido foi analisado.",
+      "Exatamente um pedido foi analisado.",
+      "Pelo menos um pedido não foi analisado."
+    ],
+    "answer": 4,
+    "explain": "Para refutar uma afirmação universal basta um contraexemplo.",
+    "topic": "m2"
+  },
+  {
+    "id": "m3",
+    "prompt": "Ana chegou antes de Bia. Caio chegou depois de Bia e antes de Davi. Quem foi o terceiro a chegar?",
+    "options": [
+      "Caio",
+      "Ana",
+      "Bia",
+      "Davi",
+      "Não é possível determinar."
+    ],
+    "answer": 0,
+    "explain": "As restrições dão a ordem Ana, Bia, Caio e Davi.",
+    "topic": "m3"
+  },
+  {
+    "id": "m6",
+    "prompt": "Entre 40 candidatos, 24 estudam Português, 19 estudam Lógica e 8 estudam ambas. Quantos não estudam nenhuma das duas?",
+    "options": [
+      "3",
+      "8",
+      "11",
+      "5",
+      "13"
+    ],
+    "answer": 3,
+    "explain": "A união tem 24 + 19 − 8 = 35 pessoas. Restam 5 fora dela.",
+    "topic": "m6"
+  },
+  {
+    "id": "m12",
+    "prompt": "Um valor de R$ 200 sobe 20% e depois cai 20%. Qual o resultado?",
+    "options": [
+      "R$ 200",
+      "R$ 196",
+      "R$ 192",
+      "R$ 190",
+      "R$ 184"
+    ],
+    "answer": 2,
+    "explain": "Multiplique 200 por 1,20 e depois por 0,80. A segunda variação incide sobre 240.",
+    "topic": "m12"
+  },
+  {
+    "id": "m13",
+    "prompt": "Qual é a mediana dos tempos de espera, em minutos, 12, 3, 7, 4 e 9?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "9",
+      "7"
+    ],
+    "answer": 4,
+    "explain": "Em ordem crescente, temos 3, 4, 7, 9, 12. A mediana é o valor central.",
+    "topic": "m13"
+  },
+  {
+    "id": "m11",
+    "prompt": "Se 4 atendentes com igual produtividade concluem um lote em 6 horas, quanto tempo levam 3 atendentes na mesma condição?",
+    "options": [
+      "4 horas",
+      "8 horas",
+      "4 horas e meia",
+      "6 horas",
+      "9 horas"
+    ],
+    "answer": 1,
+    "explain": "O trabalho exige 24 horas de uma pessoa. Divididas por 3 pessoas, resultam em 8 horas.",
+    "topic": "m11"
+  },
+  {
+    "id": "log-001",
+    "topic": "m1",
+    "prompt": "Dadas P verdadeira e Q falsa, qual expressão é verdadeira?",
+    "options": [
+      "P e não Q",
+      "P se e somente se Q",
+      "não P ou Q",
+      "se P então Q",
+      "P e Q"
+    ],
+    "answer": 0,
+    "explain": "A negação de Q é verdadeira. Logo, os dois termos de “P e não Q” são verdadeiros."
+  },
+  {
+    "id": "log-002",
+    "topic": "m1",
+    "prompt": "Uma tabela-verdade lista todas as combinações possíveis de quatro proposições simples independentes. Quantas linhas de valores terá?",
+    "options": [
+      "32",
+      "8",
+      "12",
+      "4",
+      "16"
+    ],
+    "answer": 4,
+    "explain": "Cada proposição admite dois valores. Há 2⁴ = 16 combinações."
+  },
+  {
+    "id": "log-003",
+    "topic": "m2",
+    "prompt": "Qual é a negação de “O sistema está ativo e a fila está vazia”?",
+    "options": [
+      "O sistema não está ativo e a fila não está vazia.",
+      "O sistema está ativo ou a fila está vazia.",
+      "O sistema não está ativo ou a fila não está vazia.",
+      "O sistema está ativo e a fila não está vazia.",
+      "O sistema não está ativo e a fila está vazia."
+    ],
+    "answer": 2,
+    "explain": "Pela lei de De Morgan, basta que uma das duas afirmações falhe, inclusive quando ambas falham."
+  },
+  {
+    "id": "log-004",
+    "topic": "m2",
+    "prompt": "“Se há prazo, então há protocolo” equivale logicamente a",
+    "options": [
+      "Se há protocolo, então há prazo.",
+      "Se não há prazo, então não há protocolo.",
+      "Se não há protocolo, então não há prazo.",
+      "Há prazo ou não há protocolo.",
+      "Há prazo e não há protocolo."
+    ],
+    "answer": 2,
+    "explain": "A contrapositiva inverte a ordem e nega as duas proposições."
+  },
+  {
+    "id": "log-005",
+    "topic": "m3",
+    "prompt": "Lia, Rui e Ana usam, cada qual, uma sala entre 1, 2 e 3, sem repetir. Lia usa a 2 e Rui não usa a 1. Qual a ordem dos ocupantes das salas 1, 2 e 3?",
+    "options": [
+      "Lia, Rui, Ana",
+      "Lia, Ana, Rui",
+      "Rui, Lia, Ana",
+      "Ana, Lia, Rui",
+      "Ana, Rui, Lia"
+    ],
+    "answer": 3,
+    "explain": "Com a sala 2 ocupada por Lia, resta a 3 para Rui e a 1 para Ana."
+  },
+  {
+    "id": "log-006",
+    "topic": "m4",
+    "prompt": "Todo documento urgente é registrado. Alguns pedidos de compra são documentos urgentes. Segue-se necessariamente que",
+    "options": [
+      "todo documento registrado é urgente.",
+      "somente pedidos de compra são registrados.",
+      "todos os pedidos de compra são urgentes.",
+      "alguns pedidos de compra são registrados.",
+      "nenhum pedido de compra é registrado."
+    ],
+    "answer": 3,
+    "explain": "Os pedidos cuja urgência foi afirmada pertencem ao conjunto de registrados."
+  },
+  {
+    "id": "log-007",
+    "topic": "m4",
+    "prompt": "“Se chover, o ato será transferido. O ato foi transferido. Logo, choveu.” Qual é a análise correta?",
+    "options": [
+      "A conclusão é uma contrapositiva válida.",
+      "A primeira premissa afirma uma equivalência.",
+      "A conclusão não decorre das premissas, pois pode haver outra causa.",
+      "A segunda premissa nega o antecedente.",
+      "As premissas são incompatíveis."
+    ],
+    "answer": 2,
+    "explain": "Afirmar a consequência de uma condicional não garante a ocorrência do antecedente."
+  },
+  {
+    "id": "log-008",
+    "topic": "m5",
+    "prompt": "Na sequência 3, 8, 15, 24, 35, as diferenças seguem os ímpares consecutivos. Qual o próximo termo?",
+    "options": [
+      "49",
+      "47",
+      "48",
+      "46",
+      "50"
+    ],
+    "answer": 2,
+    "explain": "As diferenças são 5, 7, 9 e 11. Somando 13 a 35, obtém-se 48."
+  },
+  {
+    "id": "log-009",
+    "topic": "m5",
+    "prompt": "Um agente está voltado para o norte. Gira 90° para a direita, 180° e depois 90° para a esquerda. Para qual direção olha?",
+    "options": [
+      "Oeste",
+      "Sul",
+      "Nordeste",
+      "Norte",
+      "Leste"
+    ],
+    "answer": 1,
+    "explain": "Após cada giro, passa por leste, oeste e finalmente sul."
+  },
+  {
+    "id": "log-010",
+    "topic": "m5",
+    "prompt": "Hoje é quarta-feira. Daqui a 100 dias corridos, que dia da semana será?",
+    "options": [
+      "Sábado",
+      "Quinta-feira",
+      "Domingo",
+      "Terça-feira",
+      "Sexta-feira"
+    ],
+    "answer": 4,
+    "explain": "Cem dias equivalem a 14 semanas e dois dias. Dois dias depois de quarta é sexta."
+  },
+  {
+    "id": "log-011",
+    "topic": "m6",
+    "prompt": "De 60 pessoas, 42 usam o portal, 30 usam telefone e 10 não usam nenhum desses canais. Quantas usam somente o portal?",
+    "options": [
+      "12",
+      "32",
+      "22",
+      "28",
+      "20"
+    ],
+    "answer": 4,
+    "explain": "A união é 50 e a interseção é 42 + 30 − 50 = 22. Somente o portal é 42 − 22."
+  },
+  {
+    "id": "log-012",
+    "topic": "m6",
+    "prompt": "Se A = {1, 2, 3, 5} e B = {2, 4, 5, 6}, qual é a diferença A − B?",
+    "options": [
+      "{4, 6}",
+      "{1, 2, 3, 4, 5, 6}",
+      "{2, 5}",
+      "{1, 3, 4, 6}",
+      "{1, 3}"
+    ],
+    "answer": 4,
+    "explain": "Conservam-se apenas os elementos de A que não pertencem a B."
+  },
+  {
+    "id": "log-013",
+    "topic": "m7",
+    "prompt": "Qual o valor de 18 − 2 × (3² − 5) + 6 ÷ 3?",
+    "options": [
+      "66",
+      "18",
+      "12",
+      "10",
+      "14"
+    ],
+    "answer": 2,
+    "explain": "Primeiro 9 − 5 = 4. Depois 18 − 8 + 2 = 12."
+  },
+  {
+    "id": "log-014",
+    "topic": "m7",
+    "prompt": "Um saldo de −14 recebe um crédito de 25 e dois débitos de 9. O novo saldo é",
+    "options": [
+      "−21.",
+      "−7.",
+      "29.",
+      "−2.",
+      "7."
+    ],
+    "answer": 1,
+    "explain": "A conta é −14 + 25 − 18 = −7."
+  },
+  {
+    "id": "log-015",
+    "topic": "m8",
+    "prompt": "Duas rotinas começam juntas às 8h. Uma se repete a cada 18 minutos e outra a cada 24. Quando voltarão a começar juntas pela primeira vez?",
+    "options": [
+      "9h00",
+      "9h12",
+      "8h42",
+      "8h48",
+      "9h24"
+    ],
+    "answer": 1,
+    "explain": "O mínimo múltiplo comum de 18 e 24 é 72 minutos."
+  },
+  {
+    "id": "log-016",
+    "topic": "m8",
+    "prompt": "Deseja-se dividir 84 pastas azuis e 126 verdes em tantos kits idênticos quanto possível, sem sobras. Quantos kits serão feitos?",
+    "options": [
+      "21",
+      "28",
+      "42",
+      "14",
+      "63"
+    ],
+    "answer": 2,
+    "explain": "O máximo divisor comum de 84 e 126 é 42. Cada kit terá duas pastas azuis e três verdes."
+  },
+  {
+    "id": "log-017",
+    "topic": "m9",
+    "prompt": "Uma equipe concluiu 2/5 dos processos. Outra concluiu metade dos restantes. Que fração do total ainda falta?",
+    "options": [
+      "2/5",
+      "7/10",
+      "1/5",
+      "3/10",
+      "1/10"
+    ],
+    "answer": 3,
+    "explain": "Restaram 3/5 depois da primeira equipe. Metade de 3/5 equivale a 3/10."
+  },
+  {
+    "id": "log-018",
+    "topic": "m9",
+    "prompt": "Quantos frascos completos de 3/4 de litro podem ser cheios com 9 litros, sem perdas?",
+    "options": [
+      "6",
+      "8",
+      "15",
+      "12",
+      "10"
+    ],
+    "answer": 3,
+    "explain": "Divida 9 por 3/4, isto é, multiplique 9 por 4/3."
+  },
+  {
+    "id": "log-019",
+    "topic": "m10",
+    "prompt": "Um lote de 360 itens foi dividido na razão 2 : 3 : 4. Qual foi a maior parte?",
+    "options": [
+      "120",
+      "180",
+      "80",
+      "144",
+      "160"
+    ],
+    "answer": 4,
+    "explain": "O total de partes é 9. Cada parte vale 40 e a maior cota recebe quatro partes."
+  },
+  {
+    "id": "log-020",
+    "topic": "m10",
+    "prompt": "Um prêmio de R$ 600 é dividido em partes inversamente proporcionais a 2 e 3. Quem tem índice 2 recebe quanto?",
+    "options": [
+      "R$ 300",
+      "R$ 200",
+      "R$ 240",
+      "R$ 360",
+      "R$ 400"
+    ],
+    "answer": 3,
+    "explain": "Os inversos 1/2 e 1/3 estão na razão 3 para 2. A primeira cota vale 3/5 do prêmio."
+  },
+  {
+    "id": "log-021",
+    "topic": "m11",
+    "prompt": "Uma impressora produz 135 páginas em 9 minutos. Mantido o ritmo, quantas páginas produzirá em 14 minutos?",
+    "options": [
+      "195",
+      "180",
+      "225",
+      "205",
+      "210"
+    ],
+    "answer": 4,
+    "explain": "A taxa constante é 15 páginas por minuto. Em 14 minutos, são 210 páginas."
+  },
+  {
+    "id": "log-022",
+    "topic": "m11",
+    "prompt": "Se 6 máquinas idênticas executam um trabalho em 15 horas, quantas são necessárias para concluí-lo em 10 horas com a mesma produtividade?",
+    "options": [
+      "8",
+      "12",
+      "4",
+      "10",
+      "9"
+    ],
+    "answer": 4,
+    "explain": "São exigidas 90 horas-máquina. Dividindo por 10 horas, obtêm-se 9 máquinas."
+  },
+  {
+    "id": "log-023",
+    "topic": "m12",
+    "prompt": "Após desconto de 15%, um curso custa R$ 340. Qual era o preço original?",
+    "options": [
+      "R$ 425",
+      "R$ 355",
+      "R$ 400",
+      "R$ 395",
+      "R$ 391"
+    ],
+    "answer": 2,
+    "explain": "O preço pago corresponde a 85% do inicial. Divida 340 por 0,85."
+  },
+  {
+    "id": "log-024",
+    "topic": "m12",
+    "prompt": "Uma taxa de acerto passou de 60% a 75%. Qual foi o aumento relativo em relação à taxa inicial?",
+    "options": [
+      "25%",
+      "15%",
+      "75%",
+      "35%",
+      "20%"
+    ],
+    "answer": 0,
+    "explain": "São 15 pontos percentuais. Em relação aos 60% iniciais, a razão 15/60 é 25%."
+  },
+  {
+    "id": "log-025",
+    "topic": "m12",
+    "prompt": "Um estoque caiu 20%. De quanto deve ser o aumento sobre o saldo para voltar ao estoque original?",
+    "options": [
+      "30%",
+      "25%",
+      "16%",
+      "22%",
+      "20%"
+    ],
+    "answer": 1,
+    "explain": "De 100 restam 80. A recuperação de 20 sobre a base 80 representa 25%."
+  },
+  {
+    "id": "log-026",
+    "topic": "m13",
+    "prompt": "Em duas avaliações, uma aluna obteve notas 6 e 9, com pesos 1 e 2 respectivamente. Qual a média ponderada?",
+    "options": [
+      "8",
+      "8,5",
+      "9",
+      "7",
+      "7,5"
+    ],
+    "answer": 0,
+    "explain": "Some 6 × 1 a 9 × 2 e divida a soma dos produtos por 3."
+  },
+  {
+    "id": "log-027",
+    "topic": "m13",
+    "prompt": "Para os valores 4, 5, 5, 8, 10, qual é o par formado pela moda e pela amplitude, nessa ordem?",
+    "options": [
+      "5 e 6",
+      "8 e 6",
+      "6 e 5",
+      "5 e 10",
+      "5 e 5"
+    ],
+    "answer": 0,
+    "explain": "A moda é o valor mais frequente, 5. A amplitude é 10 − 4 = 6."
+  },
+  {
+    "id": "log-028",
+    "topic": "m13",
+    "prompt": "A média de quatro tempos é 12 minutos. Três deles são 8, 10 e 15 minutos. Quanto vale o quarto?",
+    "options": [
+      "15 minutos",
+      "12 minutos",
+      "14 minutos",
+      "13 minutos",
+      "17 minutos"
+    ],
+    "answer": 0,
+    "explain": "Os tempos somam 48. Subtraindo os 33 conhecidos, restam 15 minutos."
+  },
+  {
+    "id": "log-029",
+    "topic": "m14",
+    "prompt": "Um gráfico de setores reparte 240 protocolos. O setor que representa os pedidos online tem ângulo de 135°. Quantos foram feitos online?",
+    "options": [
+      "90",
+      "80",
+      "135",
+      "60",
+      "100"
+    ],
+    "answer": 0,
+    "explain": "O setor ocupa 135/360 = 3/8 do círculo. Três oitavos de 240 são 90."
+  },
+  {
+    "id": "log-030",
+    "topic": "m14",
+    "prompt": "Uma tabela mostra pedidos recebidos e concluídos por mês. Em janeiro foram 120 e 100, em fevereiro 90 e 105. Havia 30 pendentes em 1º de janeiro. Quantos restaram no fim de fevereiro?",
+    "options": [
+      "15",
+      "35",
+      "50",
+      "25",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "Some os 210 recebidos ao saldo inicial e subtraia os 205 concluídos. O saldo final é 35."
+  }
+]
