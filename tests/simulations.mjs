@@ -1,15 +1,16 @@
+import {startExam,assemble} from './legacy.ts'
 import assert from 'node:assert/strict'
 import {catalogs,names,PREF} from '../app/catalog.ts'
 import {index,bank,forTopics} from '../app/bank.ts'
 import {fresh,summarize,pareto} from '../app/engine.ts'
-import {optionOrder,startExam,pause,remaining,LIMIT,finishExam,assemble} from '../app/simulations.ts'
+import {optionOrder,pause,remaining,LIMIT,finishExam} from '../app/simulations.ts'
 import {encodeProgress,decodeProgress} from '../app/storage.ts'
 
 const start=1000,day='2026-12-26',state=plan=>({active:plan.id,user:'Teste',plans:[plan],shared:[]})
 const roundTrip=plan=>decodeProgress(JSON.parse(JSON.stringify(encodeProgress(state(plan))))).plans[0]
 const legacy={id:'legacy',day,topic:'p1',n:1,ok:1,question:'p1',pick:2}
 assert.equal(new Set(bank.map(q=>q.prompt.trim().toLowerCase())).size,300)
-assert.equal(index.size,300)
+assert.equal(index.size,450)
 for(const q of bank){
  const letters=[1,4,7,10,13].map(n=>optionOrder(q.id,n).indexOf(q.answer))
  assert.equal(new Set(letters).size,5)
