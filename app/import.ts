@@ -1,9 +1,9 @@
 import { simplified,type Topic } from "./catalog";
 export async function extract(file:File){
  if(!file.name.toLowerCase().endsWith('.pdf'))return file.text()
- const path='/reader/pdf.min.mjs';
+ const path=new URL('./reader/pdf.min.mjs',document.baseURI).href;
  const pdf=await import(/* @vite-ignore */ path);
- pdf.GlobalWorkerOptions.workerSrc='/reader/pdf.worker.min.mjs'
+ pdf.GlobalWorkerOptions.workerSrc=new URL('./reader/pdf.worker.min.mjs',document.baseURI).href
  const task=pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true,disableFontFace:true})
  try{
   const doc=await task.promise;const pages=[]

@@ -2,74 +2,48 @@
 import { finishExam,remaining as timeRemaining } from './simulations'
 import { ThemeToggle } from './theme'
 import { Simulations } from './simulated'
-import { encodeProgress,decodeProgress } from './storage'
-import { Bell,ClipboardCheck,BookOpen,BrainCircuit,CalendarDays,ChartNoAxesCombined,Check,ChevronDown,ChevronRight,Clock3,CloudCheck,Flag,GraduationCap,HelpCircle,LayoutDashboard,ListChecks,Menu,NotebookPen,PanelLeft,Play,Plus,Settings,SlidersHorizontal,Sparkles,Target,TriangleAlert,UsersRound,X,type LucideIcon } from 'lucide-react';
+import { createProgress, portable, progressKey, type Status } from './progress'
+import { useInstall, AppOptions, Reconnect, SyncNotice } from './pwa'
+import { Download,Smartphone,Bell,ClipboardCheck,BookOpen,BrainCircuit,CalendarDays,ChartNoAxesCombined,Check,ChevronDown,ChevronRight,Clock3,CloudCheck,Flag,GraduationCap,HelpCircle,LayoutDashboard,ListChecks,Menu,NotebookPen,PanelLeft,Play,Plus,Settings,SlidersHorizontal,Sparkles,Target,TriangleAlert,UsersRound,X,type LucideIcon } from 'lucide-react';
 import React,{ useEffect,useMemo,useRef,useState } from "react";
-import { forTopics,type Exercise } from './bank';
+import {papers} from './papers'
+import {pendingVideos,incorrect} from './lessons'
+import {WeekMeter} from './weekly-ui'
+import {VideoLesson} from './video'
+import { type Exercise } from './bank';
 import { catalogs,codes,names,PREF,shifts,subjects } from './catalog';
 import { accuracy,diff,fmt,fresh,pareto,pct,pretty,schedule,sum,summarize,today,uid,type Attempt,type Plan,type State,type Summary,type Task } from './engine';
 import { Progress,TaskLine } from './shared';
 import { Alert,AsideHelp,CalendarView,Contents,Dialog,Errors,Groups,ImportForm,Lesson,Performance,QuestionForm,QuestionHub,Quiz,SettingsForm } from './views';
 const nav:[string,LucideIcon][]=[['Visão geral',LayoutDashboard],['Plano de estudos',CalendarDays],['Conteúdo',BookOpen],['Questões',ListChecks],['Desempenho',ChartNoAxesCombined],['Caderno de erros',NotebookPen],['Estudo em grupo',UsersRound],['Meus concursos',GraduationCap]]
-const init=():State=>({active:'ti',user:'Susan Anderson',plans:Object.entries(names).map(([id,name])=>fresh(name,PREF,id)),shared:[]})
-const key='trilha90.v1'
+const init=():State=>({active:'ti',user:'Estudante',plans:Object.entries(names).map(([id,name])=>fresh(name,PREF,id)),shared:[]})
 
-type Status='loading'|'local'|'saved'|'saving'|'error'|'conflict'|'volatile';
 function useProgress(){
- const [state,set]=useState<State>(init),[status,statusSet]=useState<Status>('loading')
- const mem=useRef({version:0,cloud:false,busy:false,pending:null as State|null,hold:false,current:state})
- const data=mem.current;
- const cache=(v:State,dirty:boolean)=>{
-  try{localStorage.setItem(key,JSON.stringify({version:data.version,data:encodeProgress(v),dirty}));return true}catch{return false}
- }
+ const [{state,status},set]=useState<{state:State,status:Status}>(()=>({state:init(),status:'loading'}))
+ const sync=useRef<ReturnType<typeof createProgress> | null>(null)
  useEffect(()=>{
-  let current=true
-  async function load(){
-   let local:any
-   try{local=JSON.parse(localStorage.getItem(key)||'null')}catch{}
-   const apply=(raw:State)=>{const st=decodeProgress(raw);data.current=st;set(st)}
-   try{
-    const response=await fetch('/api/progresso',{cache:'no-store',signal:AbortSignal.timeout(8500)})
-    if(!current)return
-    if(response.status===401){if(local?.data)apply(local.data);statusSet('local');return}
-    if(!response.ok)throw Error()
-    const remote=await response.json() as {data:State|null,version:number};if(!current)return;
-    data.cloud=true;data.version=remote.version
-    if(local?.dirty&&local.data){
-      apply(local.data);
-      if(remote.version!==local.version&&JSON.stringify(remote.data)!==JSON.stringify(local.data)){data.hold=true;statusSet('conflict');return}
-      if(remote.version===local.version){data.pending=data.current;void flush();return}
-    }else if(remote.data)apply(remote.data)
-    else if(local?.data&&!local.version){apply(local.data);data.pending=data.current;void flush();return}
-    cache(data.current,false);statusSet('saved')
-   }catch{if(current){if(local?.data)apply(local.data);data.version=local?.version||0;statusSet('error')}}
-  } void load();return()=>{current=false}
+  const session=createProgress(init(),(state,status)=>set({state,status}))
+  sync.current=session
+  const visible=()=>{if(!document.hidden && navigator.onLine)void session.retry()}
+  window.addEventListener('online',session.retry)
+  window.addEventListener('offline',session.disconnected)
+  document.addEventListener('visibilitychange',visible)
+  void session.load()
+  return ()=>{
+   window.removeEventListener('online',session.retry)
+   window.removeEventListener('offline',session.disconnected)
+   document.removeEventListener('visibilitychange',visible)
+   session.dispose()
+  }
  },[])
- async function flush(){
-  if(data.busy||!data.pending||!data.cloud||data.hold)return
-  data.busy=true;statusSet('saving')
-  try{
-   while(data.pending){
-    const toSend=data.pending;data.pending=null
-    const res=await fetch('/api/progresso',{method:'POST',headers:{'content-type':'application/json','x-trilha':'app'},body:JSON.stringify({version:data.version,data:encodeProgress(toSend)}),keepalive:JSON.stringify(toSend).length<18000})
-    if(res.status===409){data.hold=true;statusSet('conflict');return}
-    if(!res.ok)throw Error()
-    data.version=(await res.json() as {version:number}).version
-    cache(data.current,!!data.pending)
-   }statusSet('saved')
-  }catch{statusSet('error')}finally{data.busy=false}
- }
- const write=(mutate:(cur:State)=>State)=>{
-  const v=mutate(data.current);data.current=v;set(v);
-  const ok=cache(v,status!=='local')
-  if(!data.cloud){if(!ok)statusSet('volatile');return}
-  data.pending=v;void flush()
- }
- return {state,status,write}
+ const write=(mutate:(value:State)=>State)=>sync.current?.write(mutate)
+ return {state,status,write,retry:()=>void sync.current?.retry()}
 }
 const blank={id:'',topic:'',day:'',n:0,ok:0}
 export default function Home(){
- const {state,status,write}=useProgress()
+ const {state,status,write,retry}=useProgress()
+ const app=useInstall()
+ const appTitle=app.installed?'Estudo offline':'Instalar Trilha90'
  const [view,setView]=useState(0),[modal,show]=useState(''),[open,setOpen]=useState(false),[slim,setSlim]=useState(false),[pick,setPick]=useState(false)
  const [message,say]=useState(''),[task,setTask]=useState<Task>(),[selected,select]=useState(''),[exercise,setQuiz]=useState<Exercise>(),[last,lastSet]=useState<Attempt>(blank),[now,setNow]=useState(''),[hour,setHour]=useState(0),[editId,editSet]=useState('')
  const [savedFilter,setFilter]=useState(''),[completed,setCompleted]=useState(false)
@@ -84,7 +58,7 @@ export default function Home(){
  // expire timers when another view is open or the user returns after leaving.
  useEffect(()=>{
   if(status==='loading')return
-  const running=state.plans.filter(q=>q.draft&&q.draft.since!==null&&!(view===8&&q.id===state.active))
+  const running=state.plans.filter(q=>q.draft&&q.draft.ids[0]?.startsWith("PMSO2102-")&&q.draft.since!==null&&!(view===8&&q.id===state.active))
   if(!running.length)return
   const expire=()=>{
    const at=Date.now()
@@ -101,11 +75,12 @@ export default function Home(){
  const topics=p.topics||catalogs[p.id];
  const rows=useMemo(()=>summarize(p,topics),[p.sessions,p.attempts,topics])
  const metrics=useMemo(()=>pareto(rows),[rows])
- const agenda=useMemo(()=>now?schedule(p,rows,now):null,[p.exam,p.minutes,p.days,rows,now])
+ const agenda=useMemo(()=>now?schedule(p,rows,now,pendingVideos(p)):null,[p,rows,now])
+ if(status==='locked'||status==='otherAccount')return <Reconnect retry={retry} other={status==='otherAccount'}/>
  if(!now||!agenda||status==='loading')return <div className="loading"><img src="/favicon.svg" alt="" width={42}/>Preparando sua trilha…</div>
  const days=diff(now,p.exam)
  const learned=rows.filter(r=>r.learn).length,reviewed=rows.filter(r=>r.review).length;
- const answered=sum(rows,r=>r.n),right=sum(rows,r=>r.ok),minutes=sum(p.sessions,s=>s.min)+Math.floor(sum(p.exams||[],r=>r.seconds)/60)
+ const answered=sum(p.attempts,r=>r.n),right=sum(p.attempts,r=>r.ok),minutes=sum(p.sessions,s=>s.min)+Math.floor(sum(p.exams||[],r=>r.seconds)/60)
  const tasks=agenda.slots[0]?.tasks||[],todo=tasks.filter(t=>!t.done),timeLeft=sum(todo,t=>t.min)
  const unresolved=p.attempts.filter(a=>a.n>a.ok&&!a.resolved).length
  const go=(i:number)=>{setFilter('');setView(i);show('');setPick(false);setOpen(false);window.scrollTo({top:0,behavior:'instant'})}
@@ -118,7 +93,7 @@ export default function Home(){
  const studyTopic=(r:Summary)=>study({topic:r.topic,kind:!r.learn?'Estudo':r.learn===now?'Prática':'Revisão',min:r.learn?15:30})
  const record=(a:Attempt)=>{lastSet(a);update(q=>({...q,attempts:[...q.attempts,a]}))}
  const quiz=(b:Exercise)=>{setQuiz(b);lastSet(blank);show('quiz')}
- const exer=forTopics(topics)
+ const exer=p.topics?[]:papers[p.id]||[]
  const questions=(id:string)=>{go(3);setFilter(id)}
  const addPlan=()=>{editSet('');setPick(false);setOpen(false);show('new')}
  const savePlan=(plan:Plan)=>{write(v=>({...v,active:plan.id,plans:editId?v.plans.map(a=>a.id===editId?plan:a):[...v.plans,plan]}));go(0);notify('Plano de estudos atualizado.')}
@@ -134,6 +109,7 @@ export default function Home(){
  {nav.map(([label,Icon],i)=><React.Fragment key={label}>{(i===0||i===5)&&<h4>{i===0?'Menu':'Organização'}</h4>}<button title={label} onClick={()=>go(i)} className={'navlink '+(view===i?'active':'')} aria-current={view===i?'page':undefined}><Icon/><span>{label}</span>{i===5&&unresolved>0&&<em>{unresolved}</em>}</button>{i===3&&!p.topics&&<button title="Simulados" onClick={()=>go(8)} className={'navlink '+(view===8?'active':'')} aria-current={view===8?'page':undefined}><ClipboardCheck/><span>Simulados</span>{p.draft&&<i className="examDot"/>}</button>}</React.Fragment>)}
  </nav><div className="spacer"/>
  <div className="bottomTools">
+ {!portable&&<button className="navlink" title={appTitle} onClick={()=>{setOpen(false);show('app')}}>{app.installed?<Smartphone/>:<Download/>}<span>{appTitle}</span></button>}
  <button className="navlink" title="Configurações" onClick={()=>{setOpen(false);show('settings')}}><Settings/><span>Configurações</span></button>
  <button className="navlink" title="Como funciona" onClick={()=>{setOpen(false);show('help')}}><HelpCircle/><span>Como funciona</span></button>
  </div></aside>
@@ -149,7 +125,8 @@ export default function Home(){
  <button className="avatar" aria-label="Perfil e configurações" onClick={()=>show('settings')}>{state.user.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()}</button>
  </div></header>
  <div className="workspace" key={p.id}>
- {['conflict','error','volatile'].includes(status)&&<div className="warn"><TriangleAlert/>{status==='conflict'?'Há outra versão na conta. Seu progresso local foi preservado. Exporte uma cópia nas configurações antes de carregar a versão da conta.':status==='error'?'Sincronização indisponível. Mantenha esta aba e exporte uma cópia nas configurações.':'Armazenamento indisponível. Exporte seus dados antes de sair.'}<button className="link" onClick={()=>show('settings')}>Configurações</button></div>}
+ <SyncNotice status={status} retry={retry}/>
+ {['conflict','volatile'].includes(status)&&<div className="warn"><TriangleAlert/>{status==='conflict'?'Há outra versão na conta. Seu progresso local foi preservado. Exporte uma cópia nas configurações antes de carregar a versão da conta.':'Armazenamento indisponível. Exporte seus dados antes de sair.'}<button className="link" onClick={()=>show('settings')}>Configurações</button></div>}
  {view===0?<><section className="hero">
  <div className="heroText"><button className="countdown" onClick={()=>{setRead(true);show('news')}}><Flag size={15}/>{remaining}</button>
  <h1>{hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite'}, {first}!</h1>
@@ -163,14 +140,14 @@ export default function Home(){
  <Stat icon={Target} title="Taxa de acerto" value={accuracy(right,answered).replace('.',',')} color="teal" action={()=>go(4)}><span>Meta de 90%</span></Stat>
  <Stat icon={Clock3} title="Tempo de estudo" value={minutes?pretty(minutes):'0h 00min'} color="orange" action={()=>go(1)}><span>{pretty(sum(p.sessions.filter(s=>s.day===now),s=>s.min)+Math.floor(sum(p.exams||[],r=>r.day===now?r.seconds:0)/60))} hoje</span></Stat>
  </div>
- <div className="dashboard">
+ <WeekMeter {...tools}/><div className="dashboard">
  <section className="panel today"><div className="cardHead"><h2>Plano de hoje</h2><button className="link" onClick={()=>go(1)}>Ver plano completo</button></div>
  <div className="between progressLabel"><span>{tasks.length-todo.length} de {tasks.length} atividades</span><b>{pct(tasks.length-todo.length,tasks.length)}%</b></div><Progress value={pct(tasks.length-todo.length,tasks.length)}/>
  <div className="taskList">{tasks.map((t,i)=><TaskLine key={i} task={t} onClick={()=>t.done?go(1):study(t)}/>)}
  {!tasks.length&&<p className="empty">Sem atividades agendadas. Consulte o plano para organizar os próximos dias.</p>}</div></section>
  <Week {...tools}/>
  </div>
- {!p.topics&&!p.draft&&<section className="panel insight"><div className="tint blue"><ClipboardCheck/></div><div><h3>Simulado de 50 questões</h3><p>25 gerais e 25 específicas · 3 horas · Meta de 45 acertos</p></div><button className="link" onClick={()=>go(8)}>Ver simulados</button></section>}
+ {!p.topics&&!p.draft&&<section className="panel insight"><div className="tint blue"><ClipboardCheck/></div><div><h3>Prova anterior de Sorocaba</h3><p>Vunesp 2022 · 50 questões · 3 horas</p></div><button className="link" onClick={()=>go(8)}>Ver simulados</button></section>}
  <section className="panel insight"><div className="tint purple"><Sparkles/></div><div><h3>{metrics.length?'Prioridade de revisão':'Estratégia de Pareto'}</h3><p>{metrics.length?metrics[0].topic.title+' concentra '+pct(metrics[0].errors,answered-right)+'% dos seus erros. Faça uma nova rodada de questões sobre esse tema.':'Registre seus resultados para identificar os tópicos que concentram mais erros e ajustar o tempo de revisão.'}</p></div><button className="link" onClick={()=>go(4)}>Ver desempenho</button></section>
  </>:<>
  {view===1&&<CalendarView {...tools}/>}
@@ -186,14 +163,21 @@ export default function Home(){
  <button className={'btn '+(v.id===p.id?'soft':'white')} onClick={()=>usePlan(v.id)}>{v.id===p.id?'Plano atual':'Abrir plano'}</button></section>)}
  <AsideHelp/></>}
  </>}
- <footer><span>{p.board} · {p.topics?'Plano personalizado':'Sorocaba • Edital nº 02/2026'}</span><button className="link small" onClick={()=>show('settings')}><CloudCheck size={16}/>{{saved:'Sincronizado',saving:'Salvando…',local:'Salvo neste navegador',error:'Pendente',volatile:'Sem armazenamento',conflict:'Conflito',loading:'Carregando…'}[status]}</button></footer>
+ <footer><span>{p.board} · {p.topics?'Plano personalizado':'Sorocaba • Edital nº 02/2026'}</span><button className="link small" onClick={()=>show('settings')}><CloudCheck size={16}/>{{offline:'Sem conexão',saved:'Sincronizado',saving:'Salvando…',local:'Salvo neste navegador',error:'Pendente',volatile:'Sem armazenamento',conflict:'Conflito',loading:'Carregando…'}[status]}</button></footer>
  </div></main>
- {modal&&<Dialog title={({study:task?.kind||'Estudo',settings:'Configurações',help:'Como funciona',news:'Avisos do concurso',new:editId?'Editar edital':'Novo concurso',record:'Registrar questões',quiz:'Questão de treino'} as Record<string,string>)[modal]} close={close}>
- {modal==='settings'&&<SettingsForm {...tools} state={state} write={write} status={status} close={close} clearLocal={()=>{localStorage.removeItem(key);location.reload()}}/>}
- {modal==='help'&&<><h3>Da leitura à revisão</h3><p>Escolha seu cargo no topo e ajuste os dias disponíveis. O plano reserva 30 minutos para cada assunto novo e blocos de 15 minutos para revisão ou prática.</p><p>Conclua cada tarefa para atualizar o calendário. Volte ao assunto em outro dia, tente explicar sem olhar e registre suas dificuldades.</p><h3>Simulados de Sorocaba</h3><p>Em Simulados, faça uma prova de 50 questões. O resultado entra no desempenho assim que você entregar. As respostas incorretas e em branco entram no caderno de erros. Cada cargo tem um histórico independente.</p><h3>Prioridade adaptativa</h3><p>O plano usa o peso dos blocos da prova e seus erros. O gráfico de Pareto mostra os assuntos que somam 80% dos erros. Eles têm preferência em quatro de cada cinco blocos livres quando há temas disponíveis. O quinto alterna os assuntos.</p><p>Os resultados dos bancos externos precisam ser lançados em Registrar questões. Para criar outro plano, abra Meus concursos e selecione Novo concurso.</p><AsideHelp/></>}
+ {modal&&<Dialog title={({app:appTitle,study:task?.kind||'Estudo',settings:'Configurações',help:'Como funciona',news:'Avisos do concurso',new:editId?'Editar edital':'Novo concurso',record:'Registrar questões',feedback:'Reforço por assunto',quiz:'Questão de treino'} as Record<string,string>)[modal]} close={close}>
+ {modal==='app'&&<AppOptions app={app} status={status}/>}
+ {modal==='settings'&&<SettingsForm {...tools} state={state} write={write} status={status} close={close} clearLocal={()=>{
+   if(!navigator.onLine){notify('Conecte-se à internet para carregar os dados da conta.');return}
+   localStorage.removeItem(progressKey);location.reload()
+ }}/>}
+ {modal==='help'&&<><h3>Da leitura à revisão</h3><p>Escolha o cargo e ajuste a meta semanal em Configurações. A barra reparte as horas pelos dias ativos e você pode personalizar cada dia. O plano reserva 30 minutos para cada assunto novo e blocos de 15 minutos para revisão ou prática.</p><p>Conclua cada tarefa para atualizar o calendário. Volte ao assunto em outro dia, tente explicar sem olhar e registre suas dificuldades.</p><h3>Simulados de Sorocaba</h3><p>Consulte o caderno original da Vunesp e marque 50 respostas. Em simulados, as aulas aparecem apenas depois de entregar. No treino, aparecem logo após um erro. Registrar o tempo assistido não altera a nota. O resultado entra no desempenho assim que você entregar. As respostas incorretas e em branco entram no caderno de erros. Cada cargo tem um histórico independente.</p><h3>Prioridade adaptativa</h3><p>O plano usa o peso dos blocos da prova e seus erros. O gráfico de Pareto mostra os assuntos que somam 80% dos erros. Eles têm preferência em quatro de cada cinco blocos livres quando há temas disponíveis. O quinto alterna os assuntos.</p><p>Os resultados dos bancos externos precisam ser lançados em Registrar questões. Para criar outro plano, abra Meus concursos e selecione Novo concurso.</p><AsideHelp/></>}
  {modal==='news'&&<><div className="notice"><Flag/>{p.estimate?'Prazo provisório · ':'Prova de '}{p.name} · {fmt(p.exam)} {shifts[p.id]}</div><Alert {...tools}/><p>Você tem {todo.length} {todo.length===1?'atividade pendente':'atividades pendentes'} hoje e {unresolved} {unresolved===1?'registro aberto':'registros abertos'} no caderno de erros.</p>{!p.topics&&<AsideHelp/>}<button className="btn primary" onClick={()=>go(1)}>Consultar meu plano</button></>}
  {modal==='new'&&<ImportForm original={state.plans.find(a=>a.id===editId)} now={now} save={savePlan} usePlan={usePlan}/>}
- {modal==='record'&&<QuestionForm {...tools} selected={selected} commit={(a:Attempt)=>{record(a);close();notify('Resultado registrado. O plano foi recalculado.')}}/>}
+ {modal==='record'&&<QuestionForm {...tools} selected={selected} commit={(a:Attempt)=>{record(a);show(incorrect(a)&&!p.draft?'feedback':'');notify('Resultado registrado. O plano foi recalculado.')}}/>}
+ {modal==='feedback'&&<><p>{last.ok} de {last.n} acertos. O assunto foi para o caderno de erros.</p>
+ <VideoLesson key={last.id} p={p} change={change} topic={topics.find(t=>t.id===last.topic)!} attempt={last}/>
+ <div className="actions"><button className="btn primary" onClick={()=>questions(last.topic)}>Praticar o assunto</button><button className="link" onClick={close}>Ver depois</button></div></>}
  {modal==='study'&&task&&<Lesson {...tools} task={task} close={close} completed={completed} finish={(m:number,note:string)=>{
  const id=task.topic.id;update(q=>({...q,notes:{...q.notes,[id]:note},sessions:[...q.sessions,{id:uid(),topic:id,day:now,kind:task.kind,min:m}]}));setCompleted(true)
  }}/>}

@@ -1,9 +1,10 @@
+import {availability,weekProgress} from './weekly'
 import type { Draft,Report } from './simulations';
 import type { Topic } from './catalog';
-export type TaskType='Estudo'|'Revisão'|'Prática';
+export type TaskType='Estudo'|'Revisão'|'Prática'|'Videoaula';
 export type Session={id:string,day:string,topic:string,kind:TaskType,min:number}
 export type Attempt={id:string,day:string,topic:string,n:number,ok:number,question?:string,pick?:number,note?:string,resolved?:boolean,examId?:string};
-export type Plan={id:string,name:string,org:string,board:string,exam:string,minutes:number,days:number[],topics?:Topic[],sessions:Session[],attempts:Attempt[],notes:Record<string,string>,preliminary?:boolean,estimate?:boolean,draft?:Draft,exams?:Report[]}
+export type Plan={id:string,name:string,org:string,board:string,exam:string,minutes:number,days:number[],weekly?:number[],videos?:Record<string,{seen?:string,opened?:string,useful?:boolean,failed?:boolean,attempt?:string}>,archivedDraft?:Draft,topics?:Topic[],sessions:Session[],attempts:Attempt[],notes:Record<string,string>,preliminary?:boolean,estimate?:boolean,draft?:Draft,exams?:Report[]}
 export type State={plans:Plan[],active:string,user:string, shared:Card[]}
 export type Card={id:string,front:string,back:string,author:string}
 export const uid=()=>crypto.randomUUID();
@@ -44,19 +45,27 @@ export function pareto(rows:Summary[]){
 }
 export type Task={topic:Topic,kind:TaskType,min:number,done?:string,focus?:boolean}
 export type Slot={day:string,tasks:Task[],available:boolean}
-export function schedule(plan:Plan,all:Summary[],now:string){
+export function schedule(plan:Plan,all:Summary[],now:string,pendingVideo:ReadonlySet<string>=new Set()){
  const rows=all.map(r=>({...r})), focus=new Set(pareto(rows).filter(r=>r.focus).map(r=>r.topic.id));
  const days=Math.max(0,diff(now,plan.exam));
  const slots:Slot[]=[];
  const done=plan.sessions.filter(s=>s.day===now);
- const used=sum(done,s=>s.min);
+ const used=sum(done,s=>s.min)+Math.floor(sum(plan.exams||[],e=>e.day===now?e.seconds:0)/60)
+ const limits=availability(plan),progress=weekProgress(plan,now)
+ let remainingWeek=progress.remaining
+ const daily=new Map<string,number>(),lessons=new Set<string>()
  for(let i=0;i<Math.min(days,3660);i++){
   const day=add(now,i);
-  slots.push({day,tasks:i?[]:done.flatMap(s=>{const r=rows.find(r=>r.topic.id===s.topic);return r?[{topic:r.topic,kind:s.kind,min:s.min,done:s.id}]:[]}),available:plan.days.includes(time(day).getUTCDay())})
+  const allowance=Math.max(0,limits[time(day).getUTCDay()]-(day===now?used:0))
+  const room=day<progress.end?Math.min(allowance,remainingWeek):allowance
+  if(day<progress.end)remainingWeek-=room
+  daily.set(day,room)
+  slots.push({day,tasks:i?[]:done.flatMap(s=>{const r=rows.find(r=>r.topic.id===s.topic);return r?[{topic:r.topic,kind:s.kind,min:s.min,done:s.id}]:[]}),available:room>=15})
  }
  const active=slots.filter(s=>s.available);
  const need=sum(rows,r=>!r.learn?45:!r.review?15:0);
- const capacity=Math.max(0,active.length*plan.minutes-(active[0]?.day===now?Math.min(used,plan.minutes):0));
+ const capacity=sum(active,s=>daily.get(s.day)!)
+ let capacityLeft=capacity
  const counter:Record<string,number>={};
  for(const s of plan.sessions)counter[s.topic]=(counter[s.topic]||0)+1;
  let extra=plan.sessions.filter(s=>s.kind==='Prática').length+sum(all,r=>Math.max(0,r.round-1));
@@ -71,7 +80,7 @@ export function schedule(plan:Plan,all:Summary[],now:string){
  const pool=rows.filter(r=>!r.learn);
  for(const [index,slot] of active.entries()){
   const left=active.length-index,day=slot.day;
-  let room=plan.minutes-(day===now?used:0);
+  let room=daily.get(day)!;capacityLeft-=room
   const covered=new Set(slot.tasks.map(t=>t.topic.id));
   const areaUsed=new Set(slot.tasks.map(t=>t.topic.area));
   const put=(r:Summary,kind:TaskType,min:number)=>{
@@ -85,11 +94,11 @@ export function schedule(plan:Plan,all:Summary[],now:string){
   }
   const due=rows.filter(r=>r.learn&&!r.review&&r.learn<day).sort((a,b)=>a.learn.localeCompare(b.learn)||rank(a,b))
   const mandatory=pool.length*45+due.length*15;
-  const tight=mandatory>=0.72*(Math.max(0,room)+(left-1)*plan.minutes);
+  const tight=mandatory>=0.72*(Math.max(0,room)+capacityLeft);
   // Schedule first passes early, preserving at least one later day for recall.
   const target=tight?Math.ceil(pool.length/Math.max(1,left-1)):Math.ceil(pool.length/Math.max(1,Math.floor((left-1)*0.76)));
   // At low daily capacity, rotate groups of new lessons and recalls instead of leaving all recalls to the last day.
-  const catchUp=due.length && (left===1||plan.minutes===30&&(due.length>=2||left<=2)||due.length*15>=Math.max(0,room)+(left-1)*plan.minutes)
+  const catchUp=due.length && (left===1||room<=30&&(due.length>=2||left<=2)||due.length*15>=Math.max(0,room)+capacityLeft)
   if(catchUp){
     for(const r of due){if(room<15)break;if(!covered.has(r.topic.id))put(r,'Revisão',15)}
   }
@@ -103,6 +112,10 @@ export function schedule(plan:Plan,all:Summary[],now:string){
   for(const r of due){if(room<15)break;if(!covered.has(r.topic.id))put(r,'Revisão',15)}
   // Use spare time for spaced recall and concentrated practice. Every fifth block rotates.
   const firstDelay=add(day,-6),past=add(day,-14);
+  if(room>=15&&!tight&&!plan.draft){
+   const video=rows.filter(r=>r.need>0&&r.learn&&!lessons.has(r.topic.id)&&!covered.has(r.topic.id)&&pendingVideo.has(r.topic.id)).sort(rank)[0]
+   if(video){put(video,'Videoaula',15);lessons.add(video.topic.id)}
+  }
   const isDue=(r:Summary)=>r.review<=(r.round===1?firstDelay:past);
   while(room>=15&&covered.size<all.length){
    const candidates=rows.filter(r=>r.learn&&r.review&&!covered.has(r.topic.id));

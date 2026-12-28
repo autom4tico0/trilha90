@@ -1,0 +1,28 @@
+.goalMeter,.availability,.videoBox{display:grid;gap:12px;min-width:0}
+.goalMeter{padding:18px 22px;margin-bottom:var(--gap,18px)}
+.goalMeter .cardHead,.goalMeter .track,.goalMeter h2{margin:0}
+.goalMeter .cardHead,.goalMeter .between,.availability .between{flex-wrap:wrap;gap:8px}
+.availability,.videoBox{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.availability .between strong{color:var(--purple);font-size:1.35rem}
+.availability input[type=range]{cursor:pointer;accent-color:var(--purple);background:none;padding:0;height:24px;width:100%;border:none}
+.availability .actions .link{padding:4px 6px;border-radius:6px}
+.availability .link[aria-pressed=true]{background:var(--shade)}
+.availability .dow{margin:0;gap:4px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.availability .dow button{padding:8px 0;min-width:0;width:auto}
+.availability .dayChoice{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+.availability .dayChoice select{width:100%;margin:0}
+@media(max-width:520px){.goalMeter,.availability,.videoBox{padding:12px}.availability .dow button{font-size:.8rem}}
+.videoBox{margin:14px 0;overflow-wrap:anywhere}
+.videoBox iframe{display:block;width:100%;aspect-ratio:16/9;min-height:202px;border:none;border-radius:12px;background:#161928}
+.videoBox .actions,.proofSource .actions{margin:0;align-items:center;flex-wrap:wrap}
+.videoBox .clipSelect{flex:1;min-width:130px;max-width:100%;font-size:.875rem}
+.videoBox .clipSelect select{display:block;max-width:100%;text-overflow:ellipsis;width:100%;margin:4px 0}
+.videoBox input[type=number]{width:78px;padding:8px;margin:0}
+.videoBox .actions label:not(.clipSelect){display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.proofSource{display:grid;gap:10px;margin:10px 0}
+.proofSource .actions{display:flex;justify-content:flex-start}
+.recovery summary{cursor:pointer;line-height:1.5;padding:12px 0}
+.recovery details+details{border-top:1px solid var(--line)}
+.letters.options{display:flex;flex-wrap:wrap;gap:8px}
+.letters .option{justify-content:center;flex:1;padding:10px 4px;min-width:36px}
+.letters .option strong{margin:0}

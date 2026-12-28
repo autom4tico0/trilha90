@@ -1,0 +1,30 @@
+.pwaWelcome { display:grid;place-items:center;min-height:100dvh;padding:20px }
+.pwaWelcome section { max-width:450px;text-align:center;justify-items:center;padding:28px }
+.pwaWelcome h1 { font-size:1.55rem }
+.installArt { background:#efedff url('/trilha.svg') no-repeat right center;background-size:cover;
+  display:flex;align-items:center;min-height:118px;padding:20px;border-radius:16px;gap:10px }
+.installArt strong { font-size:1.55rem;letter-spacing:-.06em;color:#191c36 }
+.installArt span { color:#6544e9 }
+.installSteps { display:grid;gap:10px;margin:0;padding-left:22px;color:var(--text) }
+.installSteps li::marker { color:var(--purple);font-weight:700 }
+.installSteps svg { color:var(--purple);margin-inline:3px }
+.offlineChoice { padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px }
+.offlineChoice .between { gap:12px }
+.offlineChoice small { display:block;margin-top:6px }
+.offlineSwitch { flex-shrink:0;background:var(--sub);padding:3px;border-radius:22px;width:48px;height:28px }
+.offlineSwitch span { display:block;width:22px;height:22px;background:#fff;border-radius:50% }
+.offlineSwitch[aria-checked="true"] { background:#6544e9 }
+.offlineSwitch[aria-checked="true"] span { margin-left:auto }
+.workspace>.syncNotice { margin:0 0 16px;align-items:center;flex-wrap:wrap }
+.syncNotice span { flex:1 1 180px }
+@media (max-width:520px) {
+  .installArt { min-height:100px;padding:14px;background-position:74% center }
+  .installArt strong { background:#efedffcc;border-radius:9px;padding:1px 5px;font-size:1.25rem }
+  .installArt img { width:38px;height:38px }
+}
+@media (display-mode:standalone) {
+  .workspace { padding-bottom:calc(20px + env(safe-area-inset-bottom)) }
+  .bottomTools { padding-bottom:env(safe-area-inset-bottom) }
+  .modalBody { padding-bottom:calc(24px + env(safe-area-inset-bottom)) }
+  @media (max-width:720px) { input:not([type=checkbox]),textarea,select { font-size:1rem } }
+}
