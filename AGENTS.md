@@ -20,7 +20,7 @@
 
 - Manter Sorocaba como foco inicial dos cargos Analista de Sistemas I, Telefonista Atendente e Auditor Fiscal de Tributos Municipais. Preservar a inclusão de novos concursos, os temas claro, escuro e automático, o caderno de erros, o histórico, a cobertura do edital e as revisões.
 - Preservar os IDs de tópicos, questões e tentativas. Uma mudança de layout ou carga horária não pode apagar o progresso. Recalcular o plano futuro segundo a disponibilidade, o prazo, os pesos por cargo e o desempenho do estudante. Manter a análise de Pareto dos erros. Só usar frequência histórica da banca com amostra verificável e identificada.
-- Não introduzir um agente de IA no escopo atual. Manter gamificação e videoaulas como propostas até que uma tarefa peça sua implementação. Conteúdo de apoio não é fonte de questões.
+- Não introduzir um agente de IA no escopo atual. Manter gamificação como proposta. Preservar o reforço por vídeo sob demanda no treino e após a entrega do simulado. Durante a prova, inclusive em pausa, não mostrar o reforço. Conteúdo de apoio não é fonte de questões.
 
 ## Questões permitidas e migração
 
@@ -42,6 +42,9 @@
 - Verificar cronograma, questões e simulados, persistência e regressões relevantes, responsividade, acessibilidade e temas.
 - Preservar autenticação e isolamento por usuário, a versão dos registros e migrações seguras. Não inserir credenciais, tokens, dados pessoais, estado local, exportações de banco ou arquivos de ambiente em commits.
 - Nunca implantar em produção, apagar informações ou executar migrações destrutivas sem autorização explícita. Código no GitHub não implica deploy nem migração dos dados D1.
+
+- Comandos de entrega e recuperação em [RESTAURAR.md](RESTAURAR.md). Execute `npm run release` após alterações estáveis. Distribua somente os pacotes verificados e sem dados de alunos.
+- O modo de prova anterior da Vunesp conserva a divisão original do caderno. Não confundir com o simulado-alvo da FCC. Só liberar o modelo FCC quando houver itens suficientes e elegíveis.
 
 ## Evolução e comunicação
 - Preservar o PWA instalável, o estudo offline opcional e a sincronização com detecção de conflitos. Quando esses arquivos existirem na base, executar também `tests/pwa.mjs` após o build em mudanças de aplicação. Distribuição nativa pelas lojas permanece futura.
