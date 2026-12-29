@@ -2,6 +2,10 @@
 import { BookOpenCheck,BookText,Calculator,Check,ChevronRight,Clock3,CodeXml,Database,Headphones,Play,Scale,type LucideIcon } from 'lucide-react';
 import { type Topic } from './catalog';
 import { pretty,type Task } from './engine';
+export function AppIcon({size,alt=''}:{size:number,alt?:string}){
+ // eslint-disable-next-line @next/next/no-img-element -- Bundled SVG must also work offline in the static export without an image server.
+ return <img src="/favicon.svg" width={size} height={size} alt={alt}/>
+}
 export function Progress({value}:{value:number}){return <div className="track"><div style={{width:value+'%'}}/></div>}
 export function topicIcon(t:Topic):[LucideIcon,string]{
  if(t.id[0]==='p')return [BookText,'blue']

@@ -1,4 +1,5 @@
 "use client"
+import {useOrigin} from './origin-filter'
 import { useEffect,useState } from 'react'
 import { ArrowLeft,Check,ChevronLeft,ChevronRight,Clock3,Flag,History,Pause,Play,Sparkles,Target,TriangleAlert } from 'lucide-react'
 import { index } from './bank'
@@ -18,6 +19,7 @@ const clock=(secs:number)=>[Math.floor(secs/3600),Math.floor(secs/60)%60,secs%60
 const top=()=>window.scrollTo({top:0,behavior:'instant'})
 
 export function Simulations({p,update,go}:Props){
+ const origin=useOrigin(p.id)
  const [selected,select]=useState('')
  const history=p.exams||[],d=p.draft,report=history.find(r=>r.id===selected)
  const display=(id:string)=>{select(id);top()}
@@ -46,8 +48,9 @@ export function Simulations({p,update,go}:Props){
   <div className="pageTitle"><div><h1>Simulados</h1><p>{p.name} · {p.board} · {p.org}</p></div>
    <button className="btn white" onClick={()=>go(3)}>Treinar por assunto<ChevronRight/></button>
   </div>
+  {!d&&origin.controls}
   <section className="panel pad"><h2>Modelo FCC · indisponível</h2><p>Faltam 25 questões gerais de peso 1 e 25 específicas de peso 2 com fonte verificada da FCC. Você pode treinar separadamente com a prova anterior abaixo.</p></section>
-  <div className="simHome">
+  {(d||origin.available)&&<><div className="simHome">
    <section className="panel simCover">
     <div className="simCoverTop"><span className="simNumber">{d?'Em pausa':'Simulado '+two(history.length+1)}</span><span><Clock3 size={17}/> {d?clock(Math.ceil(remaining(d)/1000))+' restantes':'3 horas'}</span></div>
     <h2>{d?d.picks.filter(x=>x>=0).length+' de 50 respondidas':'Vunesp 2022 · 50 questões'}</h2>
@@ -70,6 +73,7 @@ export function Simulations({p,update,go}:Props){
   <section className="panel pad simInfo"><Sparkles size={23}/><div><h3>Prova anterior · Vunesp 2022</h3>
    <p>Consulte o PDF original em cada questão e responda aqui. A prova mantém as mesmas 50 questões e alternativas na ordem original a cada tentativa. O gabarito e o reforço por videoaula aparecem após a entrega.</p>
    <p>O tempo continua correndo se você sair. Use “Pausar” antes de fechar a página. Ao fim das 3 horas, questões em branco contam como erros.</p></div></section>
+  </>}
   <section className="panel pad"><div className="cardHead"><h2>Histórico de simulados</h2><small>{history.length} {history.length===1?'concluído':'concluídos'}</small></div>
    {!history.length&&<p>Ao concluir seu primeiro simulado, você poderá rever cada resposta aqui.</p>}
    {history.slice().reverse().map((r,i)=><button className="simRecord" key={r.id} disabled={!!d} onClick={()=>display(r.id)}>
@@ -91,7 +95,7 @@ function Player({p,d,finish,edit}:Playing){
   document.addEventListener('visibilitychange',tick)
   return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick)}
  },[])
- useEffect(()=>{if(left===0)finish()},[left===0])
+ useEffect(()=>{if(left===0)finish()},[left,finish])
  const pos=d.pos,question=index.get(d.ids[pos])!,pick=d.picks[pos]
  const cut=paperInfo[p.id].general
  const total=d.picks.filter(i=>i>=0).length,marked=d.flags.filter(Boolean).length

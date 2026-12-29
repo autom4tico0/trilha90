@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { CloudOff, Download, Share, Smartphone, WifiOff } from 'lucide-react'
 import { allowOffline, portable, offlineEnabled, type Status } from './progress'
+import { AppIcon } from './shared'
 import { useTheme } from 'next-themes'
 
 type InstallEvent = Event & {
@@ -12,8 +13,12 @@ type InstallEvent = Event & {
 export function useInstall() {
   const [prompt, capture] = useState<InstallEvent>()
   const [installed, setInstalled] = useState(false)
-  const [ios, setIos] = useState(false)
-  const [ready, setReady] = useState<'checking'|'ready'|'unsupported'>('checking')
+  const [ios] = useState(() => typeof navigator !== 'undefined' && (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)))
+  const supportsOffline = !portable && process.env.NODE_ENV === 'production' &&
+    typeof window !== 'undefined' && window.isSecureContext && 'serviceWorker' in navigator
+  const [ready, setReady] = useState<'checking'|'ready'|'unsupported'>(supportsOffline?'checking':'unsupported')
   const {resolvedTheme} = useTheme()
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolvedTheme==='dark' ? '#1a1e31' : '#6544e9')
@@ -21,9 +26,6 @@ export function useInstall() {
   useEffect(() => {
     if (portable) return
     const standalone = matchMedia('(display-mode: standalone)')
-    const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    setIos(apple)
     const check = () => setInstalled(standalone.matches || !!(navigator as Navigator & {standalone?:boolean}).standalone)
     const offer = (event: Event) => { event.preventDefault(); capture(event as InstallEvent) }
     const done = () => { setInstalled(true); capture(undefined) }
@@ -32,7 +34,7 @@ export function useInstall() {
     window.addEventListener('beforeinstallprompt', offer)
     window.addEventListener('appinstalled', done)
     let active = true
-    if (process.env.NODE_ENV === 'production' && window.isSecureContext && 'serviceWorker' in navigator) {
+    if (supportsOffline) {
       const sw = navigator.serviceWorker
       const register = async () => {
         try {
@@ -48,14 +50,14 @@ export function useInstall() {
         } catch { if (active) setReady(sw.controller ? 'ready' : 'unsupported') }
       }
       void register()
-    } else setReady('unsupported')
+    }
     return () => {
       active = false
       standalone.removeEventListener('change', check)
       window.removeEventListener('beforeinstallprompt', offer)
       window.removeEventListener('appinstalled', done)
     }
-  }, [])
+  }, [supportsOffline])
   const install = async () => {
     if (!prompt) return
     capture(undefined)
@@ -76,7 +78,7 @@ export function AppOptions({ app, status }: {app:ReturnType<typeof useInstall>, 
     if (ok) setEnabled(!enabled)
   }
   return <div className="stack">
-    <div className="installArt" aria-hidden="true"><img src="/favicon.svg" width="46" height="46" alt=""/><strong>Trilha<span>90</span></strong></div>
+    <div className="installArt" aria-hidden="true"><AppIcon size={46}/><strong>Trilha<span>90</span></strong></div>
     {app.installed ? <div className="notice"><Smartphone/>O Trilha90 está instalado neste aparelho.</div> : <>
       <p>Abra seu plano pela tela inicial. Use a mesma conta para manter o histórico entre aparelhos.</p>
       {app.canPrompt ? <button type="button" className="btn primary" onClick={app.install}><Download/>Instalar Trilha90</button>
@@ -106,11 +108,12 @@ export function AppOptions({ app, status }: {app:ReturnType<typeof useInstall>, 
 
 export function Reconnect({retry, other}: {retry:()=>void, other:boolean}) {
   return <div className="pwaWelcome"><section className="panel stack">
-    <img src="/favicon.svg" alt="Trilha90" width={54} height={54}/>
+    <AppIcon size={54} alt="Trilha90"/>
     <h1>{other ? 'Há registros de outra conta' : 'Conecte-se para abrir o plano'}</h1>
     <p>{other ? 'Volte à conta anterior para sincronizar os registros pendentes neste aparelho.' :
       'Verifique a conexão e entre na sua conta. Para abrir o plano sem internet, ative essa opção no menu do aplicativo enquanto estiver online.'}</p>
     <button className="btn primary" onClick={retry}>Tentar novamente</button>
+    {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Reload the entire page in the top frame to refresh the account session. */}
     <a className="link" href="/" target="_top">Reabrir o site</a>
   </section></div>
 }

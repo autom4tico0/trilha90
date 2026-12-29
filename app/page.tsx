@@ -5,7 +5,7 @@ import { Simulations } from './simulated'
 import { createProgress, portable, progressKey, type Status } from './progress'
 import { useInstall, AppOptions, Reconnect, SyncNotice } from './pwa'
 import { Download,Smartphone,Bell,ClipboardCheck,BookOpen,BrainCircuit,CalendarDays,ChartNoAxesCombined,Check,ChevronDown,ChevronRight,Clock3,CloudCheck,Flag,GraduationCap,HelpCircle,LayoutDashboard,ListChecks,Menu,NotebookPen,PanelLeft,Play,Plus,Settings,SlidersHorizontal,Sparkles,Target,TriangleAlert,UsersRound,X,type LucideIcon } from 'lucide-react';
-import React,{ useEffect,useMemo,useRef,useState } from "react";
+import React,{ useCallback,useEffect,useMemo,useRef,useState } from "react";
 import {papers} from './papers'
 import {pendingVideos,incorrect} from './lessons'
 import {WeekMeter} from './weekly-ui'
@@ -13,7 +13,7 @@ import {VideoLesson} from './video'
 import { type Exercise } from './bank';
 import { catalogs,codes,names,PREF,shifts,subjects } from './catalog';
 import { accuracy,diff,fmt,fresh,pareto,pct,pretty,schedule,sum,summarize,today,uid,type Attempt,type Plan,type State,type Summary,type Task } from './engine';
-import { Progress,TaskLine } from './shared';
+import { AppIcon,Progress,TaskLine } from './shared';
 import { Alert,AsideHelp,CalendarView,Contents,Dialog,Errors,Groups,ImportForm,Lesson,Performance,QuestionForm,QuestionHub,Quiz,SettingsForm } from './views';
 const nav:[string,LucideIcon][]=[['Visão geral',LayoutDashboard],['Plano de estudos',CalendarDays],['Conteúdo',BookOpen],['Questões',ListChecks],['Desempenho',ChartNoAxesCombined],['Caderno de erros',NotebookPen],['Estudo em grupo',UsersRound],['Meus concursos',GraduationCap]]
 const init=():State=>({active:'ti',user:'Estudante',plans:Object.entries(names).map(([id,name])=>fresh(name,PREF,id)),shared:[]})
@@ -36,7 +36,7 @@ function useProgress(){
    session.dispose()
   }
  },[])
- const write=(mutate:(value:State)=>State)=>sync.current?.write(mutate)
+ const write=useCallback((mutate:(value:State)=>State)=>sync.current?.write(mutate),[])
  return {state,status,write,retry:()=>void sync.current?.retry()}
 }
 const blank={id:'',topic:'',day:'',n:0,ok:0}
@@ -70,21 +70,21 @@ export default function Home(){
   const timer=setTimeout(expire,Math.min(...running.map(q=>timeRemaining(q.draft!)))+10)
   document.addEventListener('visibilitychange',expire)
   return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',expire)}
- },[state.plans,state.active,view,status==='loading'])
+ },[state.plans,state.active,view,status,write])
  const p=state.plans.find(v=>v.id===state.active)??state.plans[0]
  const topics=p.topics||catalogs[p.id];
- const rows=useMemo(()=>summarize(p,topics),[p.sessions,p.attempts,topics])
+ const rows=useMemo(()=>summarize(p,topics),[p,topics])
  const metrics=useMemo(()=>pareto(rows),[rows])
  const agenda=useMemo(()=>now?schedule(p,rows,now,pendingVideos(p)):null,[p,rows,now])
  if(status==='locked'||status==='otherAccount')return <Reconnect retry={retry} other={status==='otherAccount'}/>
- if(!now||!agenda||status==='loading')return <div className="loading"><img src="/favicon.svg" alt="" width={42}/>Preparando sua trilha…</div>
+ if(!now||!agenda||status==='loading')return <div className="loading"><AppIcon size={42}/>Preparando sua trilha…</div>
  const days=diff(now,p.exam)
  const learned=rows.filter(r=>r.learn).length,reviewed=rows.filter(r=>r.review).length;
  const answered=sum(p.attempts,r=>r.n),right=sum(p.attempts,r=>r.ok),minutes=sum(p.sessions,s=>s.min)+Math.floor(sum(p.exams||[],r=>r.seconds)/60)
  const tasks=agenda.slots[0]?.tasks||[],todo=tasks.filter(t=>!t.done),timeLeft=sum(todo,t=>t.min)
  const unresolved=p.attempts.filter(a=>a.n>a.ok&&!a.resolved).length
  const go=(i:number)=>{setFilter('');setView(i);show('');setPick(false);setOpen(false);window.scrollTo({top:0,behavior:'instant'})}
- const usePlan=(id:string)=>{write(v=>({...v,active:id}));go(0)}
+ const selectPlan=(id:string)=>{write(v=>({...v,active:id}));go(0)}
  const update=(fn:(plan:Plan)=>Plan)=>write(v=>({...v,plans:v.plans.map(q=>q.id===p.id?fn(q):q)}))
  const change=(patch:Partial<Plan>)=>update(q=>({...q,...patch}))
  const close=()=>show('')
@@ -98,7 +98,7 @@ export default function Home(){
  const addPlan=()=>{editSet('');setPick(false);setOpen(false);show('new')}
  const savePlan=(plan:Plan)=>{write(v=>({...v,active:plan.id,plans:editId?v.plans.map(a=>a.id===editId?plan:a):[...v.plans,plan]}));go(0);notify('Plano de estudos atualizado.')}
  const tools={p,topics,rows,agenda,metrics,now,register,studyTopic,study,questions,quiz,exer,change,go,notify,openSettings:()=>show('settings'),right,answered,learned,reviewed,minutes}
- const header=<div className="navhead"><img src="/favicon.svg" alt=""/><strong>Trilha<span>90</span></strong><button className="icon mobileOnly" onClick={()=>setOpen(false)} aria-label="Fechar menu"><X/></button></div>
+ const header=<div className="navhead"><AppIcon size={39}/><strong>Trilha<span>90</span></strong><button className="icon mobileOnly" onClick={()=>setOpen(false)} aria-label="Fechar menu"><X/></button></div>
  const first=state.user.trim().split(' ')[0]
  const remaining=p.estimate?Math.max(days,0)+' dias no plano provisório':days<=0?'Prova '+(days===0?'hoje':'encerrada'):days===1?'Prova amanhã':days+' dias para a prova'
  const alert=days<=0||agenda.missing>0||p.preliminary
@@ -118,7 +118,7 @@ export default function Home(){
  <button className="icon mobileOnly" onClick={()=>setOpen(true)} aria-label="Abrir menu"><Menu/></button>
  <button className="icon desktopOnly collapse" onClick={()=>setSlim(!slim)} aria-label="Alternar menu"><PanelLeft size={20}/></button>
  <div className="switcher"><button className="switchButton" onClick={()=>setPick(!pick)} aria-expanded={pick}><span className="org">{p.org||'Meus concursos'}</span><ChevronRight className="org" size={16}/><strong>{p.name}</strong><ChevronDown size={17}/></button>
- {pick&&<><button className="scrim menuCover" aria-label="Fechar concursos" onClick={()=>setPick(false)}/><div className="popover"><b>Escolher concurso</b>{state.plans.map(x=><button key={x.id} onClick={()=>usePlan(x.id)}><div>{x.name}<small>{x.org} · {x.board}</small></div>{x.id===p.id&&<Check size={16}/>}</button>)}<button onClick={addPlan}><Plus size={17}/>Novo concurso</button></div></>}</div>
+ {pick&&<><button className="scrim menuCover" aria-label="Fechar concursos" onClick={()=>setPick(false)}/><div className="popover"><b>Escolher concurso</b>{state.plans.map(x=><button key={x.id} onClick={()=>selectPlan(x.id)}><div>{x.name}<small>{x.org} · {x.board}</small></div>{x.id===p.id&&<Check size={16}/>}</button>)}<button onClick={addPlan}><Plus size={17}/>Novo concurso</button></div></>}</div>
  <div className="spacer"/><span className="date"><CalendarDays size={18}/><span>{shortDate}</span></span>
  <button className="icon notify" onClick={()=>{setRead(true);show('news')}} aria-label="Avisos">{!read&&<i/>}<Bell size={21}/></button>
  <ThemeToggle/>
@@ -152,15 +152,15 @@ export default function Home(){
  </>:<>
  {view===1&&<CalendarView {...tools}/>}
  {view===2&&<Contents {...tools}/>}
- {view===3&&<QuestionHub {...tools} key={savedFilter} preset={savedFilter}/>}
- {view===8&&!p.topics&&<Simulations p={p} update={update} go={go}/>}
+ {view===3&&<QuestionHub {...tools} key={p.id+':'+savedFilter} preset={savedFilter}/>}
+ {view===8&&!p.topics&&<Simulations key={p.id} p={p} update={update} go={go}/>}
  {view===4&&<Performance {...tools}/>}
  {view===5&&<Errors {...tools}/>}
  {view===6&&<Groups state={state} write={write} {...tools}/>}
  {view===7&&<><div className="pageTitle"><div><h1>Meus concursos</h1><p>Cada cargo tem seu próprio plano e histórico.</p></div><button className="btn primary" onClick={addPlan}><Plus/>Novo concurso</button></div>
  {state.plans.map(v=><section className="panel rowBlock" key={v.id}><div className="tint purple"><GraduationCap/></div><div className="grow"><small>{v.org} · {v.board} {codes[v.id]&&'· Cargo '+codes[v.id]}</small><h3>{v.name}</h3><p>{fmt(v.exam)} {v.estimate&&'· Prazo provisório'} {shifts[v.id]&&' · '+shifts[v.id]} · {(v.topics||catalogs[v.id]).length} tópicos {v.preliminary&&!v.estimate?'· Plano provisório':''}</p></div>
  {v.topics&&<button className="link" onClick={()=>{editSet(v.id);show('new')}}>Editar edital</button>}
- <button className={'btn '+(v.id===p.id?'soft':'white')} onClick={()=>usePlan(v.id)}>{v.id===p.id?'Plano atual':'Abrir plano'}</button></section>)}
+ <button className={'btn '+(v.id===p.id?'soft':'white')} onClick={()=>selectPlan(v.id)}>{v.id===p.id?'Plano atual':'Abrir plano'}</button></section>)}
  <AsideHelp/></>}
  </>}
  <footer><span>{p.board} · {p.topics?'Plano personalizado':'Sorocaba • Edital nº 02/2026'}</span><button className="link small" onClick={()=>show('settings')}><CloudCheck size={16}/>{{offline:'Sem conexão',saved:'Sincronizado',saving:'Salvando…',local:'Salvo neste navegador',error:'Pendente',volatile:'Sem armazenamento',conflict:'Conflito',loading:'Carregando…'}[status]}</button></footer>
@@ -173,7 +173,7 @@ export default function Home(){
  }}/>}
  {modal==='help'&&<><h3>Da leitura à revisão</h3><p>Escolha o cargo e ajuste a meta semanal em Configurações. A barra reparte as horas pelos dias ativos e você pode personalizar cada dia. O plano reserva 30 minutos para cada assunto novo e blocos de 15 minutos para revisão ou prática.</p><p>Conclua cada tarefa para atualizar o calendário. Volte ao assunto em outro dia, tente explicar sem olhar e registre suas dificuldades.</p><h3>Simulados de Sorocaba</h3><p>Consulte o caderno original da Vunesp e marque 50 respostas. Em simulados, as aulas aparecem apenas depois de entregar. No treino, aparecem logo após um erro. Registrar o tempo assistido não altera a nota. O resultado entra no desempenho assim que você entregar. As respostas incorretas e em branco entram no caderno de erros. Cada cargo tem um histórico independente.</p><h3>Prioridade adaptativa</h3><p>O plano usa o peso dos blocos da prova e seus erros. O gráfico de Pareto mostra os assuntos que somam 80% dos erros. Eles têm preferência em quatro de cada cinco blocos livres quando há temas disponíveis. O quinto alterna os assuntos.</p><p>Os resultados dos bancos externos precisam ser lançados em Registrar questões. Para criar outro plano, abra Meus concursos e selecione Novo concurso.</p><AsideHelp/></>}
  {modal==='news'&&<><div className="notice"><Flag/>{p.estimate?'Prazo provisório · ':'Prova de '}{p.name} · {fmt(p.exam)} {shifts[p.id]}</div><Alert {...tools}/><p>Você tem {todo.length} {todo.length===1?'atividade pendente':'atividades pendentes'} hoje e {unresolved} {unresolved===1?'registro aberto':'registros abertos'} no caderno de erros.</p>{!p.topics&&<AsideHelp/>}<button className="btn primary" onClick={()=>go(1)}>Consultar meu plano</button></>}
- {modal==='new'&&<ImportForm original={state.plans.find(a=>a.id===editId)} now={now} save={savePlan} usePlan={usePlan}/>}
+ {modal==='new'&&<ImportForm original={state.plans.find(a=>a.id===editId)} now={now} save={savePlan} selectPlan={selectPlan}/>}
  {modal==='record'&&<QuestionForm {...tools} selected={selected} commit={(a:Attempt)=>{record(a);show(incorrect(a)&&!p.draft?'feedback':'');notify('Resultado registrado. O plano foi recalculado.')}}/>}
  {modal==='feedback'&&<><p>{last.ok} de {last.n} acertos. O assunto foi para o caderno de erros.</p>
  <VideoLesson key={last.id} p={p} change={change} topic={topics.find(t=>t.id===last.topic)!} attempt={last}/>
@@ -189,14 +189,17 @@ export default function Home(){
 function Stat({title,value,icon:Icon,color,action,children}:{title:string,value:string,icon:LucideIcon,color:string,action:()=>void,children:React.ReactNode}){
  return <button className="panel stat" onClick={action}><div><span className={'tint '+color}><Icon/></span><span>{title}</span></div><strong>{value}</strong><small>{children}</small></button>
 }
-function Week({agenda,p,openSettings}:any){
- const list:Task[]=agenda.slots.slice(0,7).flatMap((s:any)=>s.tasks)
+function Week({agenda,p,openSettings}:{agenda:ReturnType<typeof schedule>,p:Plan,openSettings:()=>void}){
+ const list:Task[]=agenda.slots.slice(0,7).flatMap(s=>s.tasks)
  const labels=p.topics?subjects(p.topics):['Específicos','Português','Raciocínio lógico']
  const arr=labels.map((name:string,i:number)=>({name,value:sum(list.filter(t=>p.topics?t.topic.area===name:i===0?t.topic.weight===2:t.topic.id[0]===(i===1?'p':'m')),t=>t.min)}))
  const d=arr.length>3?[...arr.slice(0,2),{name:'Outros',value:sum(arr.slice(2),v=>v.value)}]:arr
  const total=sum(d,e=>e.value)
- let acc=0
- const segs=d.map(e=>{const start=acc;const size=total?e.value/total*100:0;acc+=size;return {...e,start,size,percent:Math.round(acc)-Math.round(start)}})
+ const segs=d.map((e,i)=>{
+  const start=total?sum(d.slice(0,i),v=>v.value)/total*100:0
+  const size=total?e.value/total*100:0
+  return {...e,start,size,percent:Math.round(start+size)-Math.round(start)}
+ })
  const colors=['var(--chart-violet)','var(--chart-blue)','var(--chart-teal)']
  return <section className="panel week"><div className="cardHead"><h2>Tempo por matéria</h2><button className="icon" onClick={openSettings} aria-label="Ajustar meu tempo"><SlidersHorizontal size={19}/></button></div><p>Planejado para os próximos 7 dias</p>
  <div className="pieHolder"><div className="donut"><svg viewBox="0 0 120 120" aria-label="Distribuição do tempo"><circle cx="60" cy="60" r="50" stroke="var(--chart-track)" strokeWidth="15" fill="none"/>{segs.map((e,i)=>e.size>0&&<circle key={i} cx="60" cy="60" r="50" pathLength="100" fill="none" stroke={colors[i]} strokeWidth="15" strokeDasharray={Math.max(.1,e.size-(e.size===100?0:.9))+' 100'} strokeDashoffset={-e.start} transform="rotate(-90 60 60)"/>)}</svg><div><b>{pretty(total).replace('min','').replace(' ','')}</b><small>na semana</small></div></div>

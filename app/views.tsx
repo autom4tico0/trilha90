@@ -1,4 +1,5 @@
 "use client"
+import {useOrigin} from './origin-filter'
 import { ClipboardCheck,Check,CheckCircle2,ChevronDown,ChevronLeft,ChevronRight,CircleAlert,Copy,Download,ExternalLink,Flag,Info,Mic,NotebookPen,Pause,Play,Plus,RotateCcw,Search,Share2,SlidersHorizontal,Sparkles,Target,Timer,TriangleAlert,Upload,X } from 'lucide-react'
 import React,{ useEffect,useMemo,useRef,useState } from 'react'
 import { AppearanceSettings } from './theme'
@@ -61,7 +62,7 @@ export function Contents(x:Tools){
  const items=list.filter(r=>p.topics||r.topic.weight===group)
  if(!items.length)return null
  return <div key={group}>{!p.topics&&<h3 className="sectionTitle">{group===2?'Conhecimentos específicos':'Conhecimentos gerais'} · Peso {group}</h3>}
- {subjects(items.map(r=>r.topic)).map((ar,index)=>{
+ {subjects(items.map(r=>r.topic)).map(ar=>{
  const rr=items.filter(r=>r.topic.area===ar),[Icon,color]=topicIcon(rr[0].topic)
  return <details className="panel day subjects" key={ar+showAll+term+status} open={!!term||showAll||status!=='Todos'}><summary><div className={'tint '+color}><Icon/></div><div className="grow"><b>{ar}</b><small>{rr.filter(r=>r.learn).length} de {rr.length} estudados</small></div><ChevronDown/></summary>
  {rr.map(r=><div className="topicRow" key={r.topic.id}><div className="grow"><b>{r.topic.title}</b><small>{r.review?'Revisado em '+fmt(r.review):r.learn?'A revisar':'Não estudado'}{r.n?' · '+ac(r.ok,r.n)+' de acerto':''}</small></div><button className="link" onClick={()=>questions(r.topic.id)}>Questões</button><button className="btn soft" onClick={()=>studyTopic(r)}>{r.learn?(r.learn===x.now?'Praticar':'Revisar'):'Estudar'}</button></div>)}
@@ -69,18 +70,18 @@ export function Contents(x:Tools){
  {!list.length&&<p className="empty">Nenhum tópico neste filtro.</p>}
  {!p.topics&&<AsideHelp/>}</>
 }
-export function Lesson({task:t,now,p,exer,change,completed,finish,quiz,questions,register,close}:Tools&{task:Task,completed:boolean,finish:(n:number,s:string)=>void,close:()=>void}){
+export function Lesson({task:t,p,exer,change,completed,finish,quiz,questions,register,close}:Tools&{task:Task,completed:boolean,finish:(n:number,s:string)=>void,close:()=>void}){
  const topic=t.topic,id=topic.id;
  const [note,setNote]=useState(p.notes[id]||''),[elapsed,setElapsed]=useState(0),[running,run]=useState(false),[m,mins]=useState(String(t.min))
  const start=useRef(0)
- useEffect(()=>{if(!running)return;start.current=Date.now()-elapsed*1000;const timer=setInterval(()=>{const n=Math.floor((Date.now()-start.current)/1000);setElapsed(n);if(n>=t.min*60)run(false)},300);return()=>clearInterval(timer)},[running,t.min])
+ useEffect(()=>{if(!running)return;const timer=setInterval(()=>{const n=Math.floor((Date.now()-start.current)/1000);setElapsed(n);if(n>=t.min*60)run(false)},300);return()=>clearInterval(timer)},[running,t.min])
  const related=exer.filter(a=>a.topic===id)
  const q=p.draft?undefined:related.find(a=>!p.attempts.some(b=>b.question===a.id))||related.find(a=>p.attempts.filter(b=>b.question===a.id).at(-1)?.ok===0)||related[0]
  const sec=Math.max(0,t.min*60-elapsed)
  if(completed)return <div className="stack"><div className="notice"><CheckCircle2/>Atividade concluída. Seu plano foi atualizado.</div><h3>{topic.title}</h3><p>{t.kind==='Estudo'?'Revise o assunto em outro dia para verificar o que ficou na memória.':'Registre como foi a prática para orientar o próximo reforço.'}</p><button className="btn primary" onClick={()=>q?quiz(q):questions(id)}>{q?'Responder questão da prova':'Praticar questões'}</button><button className="btn white" onClick={()=>register(id)}>Registrar resultado externo</button><button className="link" onClick={close}>Voltar ao painel</button></div>
  return <div className="stack">
  <div><small>{topic.area}{p.topics?'':' · Peso '+topic.weight}</small><h2>{topic.title}</h2></div>
- <div className="timer"><Timer/><strong>{String(Math.floor(sec/60)).padStart(2,'0')}:{String(sec%60).padStart(2,'0')}</strong><button className="icon" aria-label="Reiniciar cronômetro" onClick={()=>{setElapsed(0);run(false)}}><RotateCcw size={18}/></button><button disabled={!sec} className="btn soft" onClick={()=>run(!running)}>{running?<Pause/>:<Play/>}{running?'Pausar':elapsed?'Retomar':'Iniciar foco'}</button></div>
+ <div className="timer"><Timer/><strong>{String(Math.floor(sec/60)).padStart(2,'0')}:{String(sec%60).padStart(2,'0')}</strong><button className="icon" aria-label="Reiniciar cronômetro" onClick={()=>{setElapsed(0);run(false)}}><RotateCcw size={18}/></button><button disabled={!sec} className="btn soft" onClick={()=>{if(!running)start.current=Date.now()-elapsed*1000;run(!running)}}>{running?<Pause/>:<Play/>}{running?'Pausar':elapsed?'Retomar':'Iniciar foco'}</button></div>
  <div><h3>{t.kind==='Revisão'?'Recupere de memória':'Roteiro de estudo'}</h3><p>{t.kind==='Revisão'?'Antes de consultar a anotação, responda de memória. ':''}{topic.guide}</p></div>
  <div className="actions"><Ext href={studyLink(topic,p)}>Buscar material</Ext><Ext href={questionPage(topic)||qLink(topic,p)}>Buscar questões</Ext>{!p.topics&&<Ext href={official+'#page='+(topic.weight===1?34:p.id==='aud'?40:37)}>Edital</Ext>}</div>
  <VideoLesson key={id} p={p} topic={topic} change={change} study/>
@@ -99,19 +100,20 @@ export function QuestionHub({p,topics,register,quiz,exer,preset,go,change}:Tools
  const isFCC=p.board.toUpperCase()==='FCC'
  const bucket=topics.filter(t=>!filter||t.area===filter)
  const bySubject=questionPage(t||bucket.find(t=>t.area===filter))
- const list=exer.filter(b=>(!item||b.topic===item)&&(!filter||bucket.some(x=>x.id===b.topic)))
+ const origin=useOrigin(p.id)
+ const list=!origin.available?[]:exer.filter(b=>(!item||b.topic===item)&&(!filter||bucket.some(x=>x.id===b.topic)))
  const results=useMemo(()=>new Map(p.attempts.filter(a=>a.question).map(a=>[a.question,a])),[p.attempts])
  const recent=(id:string)=>results.get(id)
  const [limit,more]=useState(15)
- useEffect(()=>more(15),[filter,item,mode])
  const shown=list.slice().sort((a,b)=>Number(!!recent(a.id))-Number(!!recent(b.id))).filter(b=>mode==='Todas'||(mode==='Inéditas'?!recent(b.id):recent(b.id)?.ok===0))
  return <><div className="pageTitle"><div><h1>Questões</h1><p>Treine aqui ou registre os resultados de outros bancos.</p></div><div className="actions">{!p.topics&&<button className="btn primary" onClick={()=>go(8)}><ClipboardCheck/>{p.draft?'Voltar ao simulado':'Simulado de 50 questões'}</button>}<button className="btn white" onClick={()=>register(item)}><Plus/>Registrar questões</button></div></div>
- <div className="panel pad twin"><label>Matéria<select value={filter} onChange={e=>{choose(e.target.value);set('')}}><option value="">Todas as matérias</option>{subjects(topics).map(a=><option key={a}>{a}</option>)}</select></label><TopicSelect topics={bucket} value={item} onChange={set} optional/></div>
+ {!p.topics&&origin.controls}
+ <div className="panel pad twin"><label>Matéria<select value={filter} onChange={e=>{choose(e.target.value);set('');more(15)}}><option value="">Todas as matérias</option>{subjects(topics).map(a=><option key={a}>{a}</option>)}</select></label><TopicSelect topics={bucket} value={item} onChange={id=>{set(id);more(15)}} optional/></div>
  <section className="panel pad"><div className="cardHead"><h2>Bancos de questões</h2></div>
  <div className="actions resourceLinks">{bySubject&&<Ext href={bySubject}>Questões da matéria</Ext>}<Ext href={t?qLink(t,p):isFCC?'https://www.qconcursos.com/questoes-de-concursos/bancas/fcc/':qLink()}>Qconcursos {t?'· busca por tópico':isFCC?'· FCC':''}</Ext>{p.id==='ti'&&<Ext href="https://www.pciconcursos.com.br/provas/analista-de-sistema">PCI · Provas de analista</Ext>}<Ext href={isFCC?'https://www.tecconcursos.com.br/bancas/fcc':'https://www.tecconcursos.com.br/'}>TEC Concursos {isFCC?'· FCC':''}</Ext><Ext href={'https://www.google.com/search?q='+encodeURIComponent('questões de concurso '+p.board+' '+(t?.title||filter||p.name)+' gabarito')}>Outras questões</Ext></div><p>Os links abrem em outra aba e podem exigir cadastro. Selecione o assunto no banco e use “Registrar questões” ao voltar.</p></section>
  {t&&<VideoLesson key={t.id} p={p} topic={t} change={change}/>}
  {p.draft&&<div className="warn">Treino e aulas suspensos até entregar o simulado deste cargo.</div>}
- <div className="pageTitle sub"><div><h2>Questões de provas anteriores · {shown.length}</h2><p>Abra o PDF original e marque a resposta aqui.</p></div><select aria-label="Filtrar tentativas" value={mode} onChange={e=>toggle(e.target.value)}>{['Todas','Inéditas','Errei'].map(v=><option key={v}>{v}</option>)}</select></div>
+ <div className="pageTitle sub"><div><h2>Questões de provas anteriores · {shown.length}</h2><p>Abra o PDF original e marque a resposta aqui.</p></div><select aria-label="Filtrar tentativas" value={mode} onChange={e=>{toggle(e.target.value);more(15)}}>{['Todas','Inéditas','Errei'].map(v=><option key={v}>{v}</option>)}</select></div>
  {shown.slice(0,limit).map(b=>{const a=recent(b.id);return <button key={b.id} disabled={!!p.draft} className="panel questionRow" onClick={()=>quiz(b)}><div className="grow"><small>{topicFor(b.topic,topics).title} · Vunesp 2022 · {a?(a.pick===-1?'Em branco':a.ok?'Acertou':'Errou'):'Inédita'}</small><b>{b.prompt}</b></div><ChevronRight/></button>})}
  {shown.length>limit&&<button className="btn soft" onClick={()=>more(limit+15)}>Ver mais questões</button>}
  {!shown.length&&<div className="panel pad"><h3>{list.length?'Nenhuma questão neste filtro':'Treine com os bancos acima'}</h3><p>{list.length?'Mude o filtro para ver todas as questões.':'Ainda não há questões verificadas para esta seleção. Use os links de prática ou escolha outro assunto.'}</p><button className="link" onClick={()=>{set('');choose('');toggle('Todas')}}>Limpar filtros</button></div>}
@@ -179,7 +181,7 @@ export function Groups({state,write,p,notify,metrics,topics}:Tools&Write){
  const addCard=(a:string,f:string,b:string)=>{const card={id:uid(),author:a.slice(0,70),front:f.trim().slice(0,1000),back:b.trim().slice(0,2000)};write(v=>({...v,shared:[card,...v.shared]}));question('');answer('');setPaste('');notify('Cartão adicionado ao grupo.')}
  const invite=(s:Card)=>'Trilha90 • '+s.author+'\nPergunta • '+s.front+'\nResposta • '+s.back
  async function share(text:string,copy=false){
-  if(!copy&&navigator.share){try{await navigator.share({text});return}catch(e){if((e as any).name==='AbortError')return}}
+  if(!copy&&navigator.share){try{await navigator.share({text});return}catch(e){if(e instanceof Error&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);notify('Copiado. Envie o texto para seu grupo.')}catch{manual(text)}
  }
  const fromText=()=>{const m=paste.match(/Trilha90 • ([^\n]+)\nPergunta • ([\s\S]+?)\nResposta • ([\s\S]+)/);if(!m)return notify('Cole o texto completo do cartão, incluindo a resposta.');addCard(m[1],m[2],m[3])}
@@ -210,12 +212,19 @@ export function SettingsForm({p,now,write,state,close,status,clearLocal,notify}:
  <CopySite/>
  <h3>Dados de estudo</h3><p>{status==='local'?'O progresso fica neste navegador.':'Os registros ficam vinculados à sua conta, com uma cópia neste navegador.'} Exporte o histórico de todos os seus planos em JSON.</p><button type="button" className="btn white" onClick={exportData}><Download/>Exportar meus dados</button>{status==='conflict'&&<button type="button" className="link" onClick={()=>{if(window.confirm('Substituir o histórico deste navegador pelo da conta? Exporte a cópia local antes de continuar.'))clearLocal()}}>Carregar dados da conta</button>}</form>
 }
-export function ImportForm({now,original,save,usePlan}:{now:string,original?:Plan,save:(p:Plan)=>void,usePlan:(id:string)=>void}){
+type Dictation={
+ lang:string, continuous:boolean, interimResults:boolean,
+ start():void, stop():void, abort():void,
+ onresult:(event:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void,
+ onerror:()=>void, onend:()=>void
+}
+type DictationWindow=Window & {SpeechRecognition?:new()=>Dictation,webkitSpeechRecognition?:new()=>Dictation}
+export function ImportForm({now,original,save,selectPlan}:{now:string,original?:Plan,save:(p:Plan)=>void,selectPlan:(id:string)=>void}){
  const [name,job]=useState(original?.name||''),[org,employer]=useState(original?.org||''),[board,banca]=useState(original?.board||''),[exam,date]=useState(original?.exam||''),[words,speak]=useState(''),[recording,listen]=useState(false),[message,feedback]=useState(''),[busy,wait]=useState(false)
  const [raw,text]=useState(original?.topics?.map(t=>t.area+': '+(t.guide.includes(' • ')?t.guide.split(' • ')[0]:t.title)).join('\n')||''),[checked,check]=useState(!original?.preliminary&&!!original),[full,keep]=useState('')
  const [confirm,ok]=useState(false),[estimate,markEstimate]=useState(!!original?.estimate)
  const templates=useMemo(()=>Object.values(catalogs).flat(),[])
- const mic=useRef<any>(null)
+ const mic=useRef<Dictation>(null)
  const topicList=useMemo(()=>readTopics(raw),[raw])
  const mapped=role(name+' '+words)
  const local=simplified(name+' '+org+' '+words).includes('sorocaba')&&mapped
@@ -228,18 +237,19 @@ export function ImportForm({now,original,save,usePlan}:{now:string,original?:Pla
   else if(!exam){date(add(now,90));markEstimate(true)}
   if(info.program){text(seedProgram(info.program,templates));check(false)}
   const key=role(v)
-  if(key&&simplified(v).includes('sorocaba')&&!original&&!info.program){usePlan(key);return}
+  if(key&&simplified(v).includes('sorocaba')&&!original&&!info.program){selectPlan(key);return}
   if(!key&&!info.program&&!raw){text(seedProgram('',templates));check(false)}
   feedback(info.program?'Confira os tópicos sugeridos a partir das matérias que você informou.':key?'Usamos o cargo semelhante em Sorocaba como referência até você incluir o programa oficial.':'Sugestão inicial de Português e Lógica. Importe o edital para substituir esta base pelo programa do seu cargo.')
  }
  useEffect(()=>()=>mic.current?.abort(),[])
  const dictate=()=>{
-   const Rec=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition
+   const {SpeechRecognition,webkitSpeechRecognition}=window as DictationWindow
+   const Rec=SpeechRecognition||webkitSpeechRecognition
    if(!Rec){feedback('Este navegador não oferece ditado. Use o microfone do teclado ou digite o pedido.');return}
    if(recording){mic.current?.stop();return}
    try{
     const r=mic.current=new Rec();r.lang='pt-BR';r.continuous=false;r.interimResults=false;
-    r.onresult=(e:any)=>{const s=e.results[0][0].transcript;speak(s);apply(s)}
+    r.onresult=e=>{const s=e.results[0]?.[0]?.transcript;if(s){speak(s);apply(s)}}
     r.onerror=()=>feedback('Não foi possível captar a voz. Verifique o microfone ou digite o pedido.')
     r.onend=()=>listen(false);feedback('');listen(true);r.start()
    }catch{listen(false);feedback('Não foi possível ativar o microfone. Digite o pedido.')}
@@ -286,7 +296,7 @@ export function ImportForm({now,original,save,usePlan}:{now:string,original?:Pla
  <label>Órgão<input value={org} maxLength={130} onChange={e=>employer(e.target.value)}/></label>
  <div className="twin"><label>Banca<input value={board} maxLength={70} onChange={e=>banca(e.target.value)}/></label><label>{estimate?'Prazo provisório':'Data da prova'}<input type="date" value={exam} min={add(now,1)} max={add(now,3660)} onChange={e=>{date(e.target.value);markEstimate(false)}}/></label></div>
  {estimate&&<small>Sem data informada, o plano usa um prazo provisório de 90 dias. Preencha a data oficial quando confirmada.</small>}
- {local&&!original&&<button className="btn soft" onClick={()=>usePlan(mapped)}>Abrir plano de Sorocaba já disponível</button>}
+ {local&&!original&&<button className="btn soft" onClick={()=>selectPlan(mapped)}>Abrir plano de Sorocaba já disponível</button>}
  <div className="actions"><label className="btn white file"><Upload/>Importar PDF ou TXT<input type="file" accept=".pdf,.txt" onChange={e=>{file(e.target.files?.[0]);e.target.value=''}}/></label>
  <Ext href={'https://www.google.com/search?q='+encodeURIComponent('edital conteúdo programático '+org+' '+name+' '+board+' filetype:pdf')}>Procurar edital</Ext></div>
  {full&&<button className="link" onClick={()=>text(textProgram(full,name))}>Extrair de novo para este cargo</button>}

@@ -36,6 +36,9 @@ export function VideoLesson({p,topic,change,attempt,study}:Props){
  return <section className="videoBox" aria-label={'Videoaula de '+topic.title}>
   <div className="between"><small>YouTube · {topic.title}</small>{history?.seen&&<small>Já assistida</small>}</div>
   <b>{clip.title}</b><small>{clip.channel}</small>
+  {clip.id==="YkP9YGrv4GM"&&<small>Aula em inglês. Revise as funções das camadas FC-0 a FC-4.</small>}
+  {clip.id==="znRQ-UsCnlM"&&<small>Introdução em português às redes de armazenamento. Para aprofundar o protocolo, selecione a aula de FCP.</small>}
+  {topic.id==="z6"&&<small>Apoio conceitual sobre o ISS. Para a questão 43, confira a definição de estabelecimento prestador na Lei Municipal 4.994/1995 de Sorocaba.</small>}
   {open&&<iframe key={clip.id} title={'Videoaula · '+clip.title} src={'https://www.youtube-nocookie.com/embed/'+clip.id+'?playsinline=1&autoplay=0'+(clip.start?'&start='+clip.start:'')} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>}
   <div className="actions">
    <button type="button" className="btn soft" onClick={()=>{choose(clip.id);toggle(!open);if(!open)update({opened:new Date().toISOString()})}}><PlayCircle/>{open?'Recolher aula':'Ver aula aqui'}</button>

@@ -7,7 +7,7 @@ export async function cleanCopy(base:URL){
  const files:Record<string,Uint8Array>=Object.create(null)
  const manifest='trilha90-manifest.json'
  async function read(path:string){
-  const res=await fetch(new URL(path,base),{redirect:'error',cache:'no-store',credentials:'omit'})
+  const res=await fetch(new URL(path,base),{redirect:'error',cache:'no-store',credentials:'same-origin'})
   if(!res.ok)throw Error('Arquivo ausente')
   return new Uint8Array(await res.arrayBuffer())
  }
