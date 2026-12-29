@@ -36,3 +36,15 @@ jobs:
         run: npm run release
       - name: Conferir se a entrega alterou arquivos rastreados
         run: git diff --exit-code HEAD --
+      - name: Auditar dependências, navegadores e acessibilidade
+        run: npm run check:ci
+      - name: Verificar fontes e metadados em execução agendada ou manual
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm run check:links
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: evidencias
+          path: outputs/*.audit.json
+          retention-days: 14
+          if-no-files-found: warn
