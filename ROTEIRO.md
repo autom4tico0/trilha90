@@ -27,20 +27,58 @@ Os três cadernos somam 150 referências e compartilham alguns enunciados. As fo
 
 O catálogo tem 324 vídeos em 167 tópicos, incluindo assuntos das provas anteriores. A data em cada entrada indica conferência de metadados via YouTube. A indicação é por assunto e há seleções específicas para algumas questões. O início por segundo é suportado e só deve ser preenchido depois da análise do trecho. O player carrega após o clique, com link direto e opção de troca. O site não hospeda vídeos ou PDFs.
 
-## Revisão contínua e dívida técnica
+## Roadmap de 28/12/2026
 
-- Rotina local de entrega em `npm run release`. O inventário automático confere os arquivos rastreados, os três ZIPs e a restauração isolada do JSON. A conferência compara os arquivos com a origem e considera a remoção deliberada do identificador de hospedagem.
-- O fluxo de qualidade em `.github/workflows/qualidade.yml` verifica alterações e não publica o site. Conferir cada execução no GitHub. O agendamento do GitHub só funciona quando o fluxo está na branch padrão.
-- Revisão de código deste ciclo em filtros, agenda, temporizadores, seleção de plano, instalação, importação por voz, testes, documentação e entrega. A conferência automática dos demais arquivos não substitui revisão manual de cada componente.
-- **Alta • Disponibilidade de aulas.** O carregamento em 0:00 ainda exige teste de reprodução real. Validar em celular e computador, incluindo troca de vídeo e retorno ao estudo.
-- **Média • Validação de interface.** Conferir o primeiro quadro do filtro FCC ao reabrir Questões e Simulados, alternar cargo, pausar e retomar o cronômetro e testar o aviso de instalação em aparelho real.
-- **Média • Cobertura.** Conferir autenticação, persistência, isolamento de contas e desempenho sob rede instável em ambiente isolado. Os testes locais usam dados temporários. Validar as migrações em cópia descartável antes de qualquer mudança de banco.
+[Auditoria, indicadores e registro de dívida](AUDITORIA.md) · [Resultados remotos](https://github.com/autom4tico0/trilha90/actions/workflows/qualidade.yml)
 
-## Próximos passos
+🟢 Implementado e validado no escopo descrito. 🔵 Implementado, em validação. 🟡 Parcial. 🟠 Em desenvolvimento. 🔴 Bloqueado. ⚪ Planejado. A prioridade indica a ordem de tratamento, começando por A. Cada linha explicita a dependência da etapa seguinte. O estado técnico local não comprova envio nem publicação.
 
-1. [ ] Homologar a reprodução em celular e computador, revisar a correspondência pedagógica e a atualidade dos vídeos, registrar trechos precisos e completar as 9 lacunas de Auditor (z2 a z5 e z7 a z11). No teste em nuvem, duas aulas abriram no player mas ficaram carregando em 0:00.
-2. [ ] Validar acessibilidade, experiência sem conexão em aparelho físico, cópia portátil em HTTPS e fluxos de contas no ambiente de homologação.
-3. [ ] Ampliar as provas validadas. Registrar a procedência, a situação definitiva e as permissões antes de incorporar textos. Preservar Sorocaba como foco. A seleção inicial por banca e município já existe. Ampliar as cidades e permitir múltiplas bancas e filtro por ano sem alterar a seleção automaticamente.
-4. [ ] Liberar o modelo-alvo FCC só com 25 gerais de peso 1 e 25 específicas de peso 2 elegíveis, em 3h. Quando faltarem itens, mostrar o saldo por bloco e oferecer treino menor separado com confirmação. O treino histórico já disponível repete a prova original a cada tentativa.
-5. [ ] Medir a frequência histórica por banca somente com amostra identificada. Avaliar o desempenho após o reforço em outras questões do mesmo assunto.
-6. [ ] Revisar a branch e obter autorização para integrar e publicar. Renovar os backups com `npm run release` a cada entrega estável. Gamificação e lojas de aplicativos permanecem como propostas. O agente de IA segue fora do escopo.
+| Módulo | Estado | Prioridade | Evidência e próxima condição |
+|---|---|---|---|
+| 01 Estrutura e arquitetura | 🟢 | B | Compilação das edições conectada e portátil. Preservar a separação |
+| 02 Engenharia | 🟢 | A | Lint, tipos e testes na rotina de entrega. Revisar cada diff |
+| 03 Algoritmo adaptativo | 🟡 | B | Pesos, erros, revisões e tempo testados. Frequência histórica exige amostra identificada |
+| 04 Banco de questões | 🟡 | A | 150 referências conferidas. Ampliar apenas com prova e gabarito rastreáveis |
+| 05 Simulados | 🟡 | A | Prova Vunesp completa de 50 por cargo. Aguardar acervo FCC compatível |
+| 06 Videoaulas | 🟡 | A | Indicação nos três cargos. D05 requer reprodução real e nove tópicos do Auditor |
+| 07 Metas semanais | 🟢 | B | Redução de 40h para 20h e limites testados. Manter histórico |
+| 08 Cronogramas e revisões | 🟢 | B | Distribuição, prazo e saldo testados. Monitorar D03 |
+| 09 Histórico e desempenho | 🟡 | A | Retomada e concorrência locais verificadas. Confirmar contas em ambiente conectado |
+| 10 Interface e experiência | 🟡 | A | Seleção combinada e ano. Conferir matriz e navegação assistiva |
+| 11 Gamificação | ⚪ | C | Aguardar decisão de produto. Sem efeito na nota |
+| 12 Segurança | 🟡 | A | D01 e D04. Manter auditoria de dependências e revisar ambiente real |
+| 13 Backups e recuperação | 🟢 | A | Restauração isolada com hashes e três ZIPs. Repetir em cada revisão |
+| 14 Portabilidade | 🟢 | B | Pacote e manifesto conferidos. Sem dados pessoais |
+| 15 PWA e offline | 🟡 | A | Testes isolados de rede e sincronização. Instalação em dispositivo ainda necessária |
+| 16 GitHub e versionamento | 🟡 | A | Principal ancestral da branch na base. Reconfirmar SHA e aguardar autorização de merge |
+| 17 Testes automatizados | 🟡 | A | 20 testes locais. Ampliar cobertura de fluxos conectados |
+| 18 GitHub Actions | 🔵 | A | Conferir a nova matriz no SHA remoto. Agendamento depende da branch padrão |
+| 19 Monitoramento | 🟡 | A | Revisão semanal, links e medição por entrega. Sem monitor autenticado contínuo |
+| 20 Acessibilidade | 🟡 | A | Contraste, redução de movimento e axe. Conferir leitor de tela |
+| 21 Autorrevisão | 🟢 | A | Reprodução da falha, regressão e revisão integrada |
+| 22 Aperfeiçoamento contínuo | 🟡 | B | Revisão semanal ampliada. Confirmar o próximo ciclo e fechar D05 a D08 |
+| 23 Homologação | 🔵 | A | Conferir publicação privada após aprovação técnica e comparar com o pacote |
+| 24 Produção | 🔴 | A | Versão 4 preservada. Nova publicação depende de homologação e autorização específica |
+
+## Resolução das pendências da auditoria
+
+| ID | Situação anterior | Solução e evidência | Aceite e situação |
+|---|---|---|---|
+| P01 | Inventário simples | Análise por categoria, inventário e revisão direcionada | Parcial. Cobertura manual de terceiros limitada |
+| P02 | Dependências sem controle | D01 e D04, entradas inválidas e npm audit | Árvore sem alertas na consulta. Segurança operacional parcial |
+| P03 | 17 testes | 20 testes, incluindo combinação de bancas, rotação e cópia danificada | Aprovado localmente |
+| P04 | Sem sondagem | Semanal, disponibilidade, p95 e regressões no CI | Parcial. D08 e acesso autenticado |
+| P05 | Sem referência | Ensaio de 25 mil tentativas, RSS e gzip | Aprovado para o processo local. Sem extrapolar para carga real |
+| P06 | Sem jornada automatizada | Meta, filtro, erro, pausa, retomada e entrega | Parcial. Exige conferir CI e fluxos conectados |
+| P07 | Conferência pontual | 355 destinos verificados quanto à resposta | Automação implementada. D05 e D07 abertos |
+| P08 | Sem matriz | Chromium, Firefox e WebKit em 390, 820 e 1366 px | Confirmar resultados por revisão |
+| P09 | Sem análise automatizada | axe em quatro telas e ajustes visuais | Parcial. D06 |
+| P10 | Dívida sem indicador | Oito registros com impacto, estado e critérios em AUDITORIA.md | Implementado. Atualizar a cada ciclo |
+| P11 | Homologação v2 | Pacote portátil conferido | Verificar versão publicada e fluxos privados |
+| P12 | Instruções fora da principal | Verificar ancestralidade, diff e CI da branch | Integração depende de autorização |
+
+## Condições de ampliação
+
+- Fechar os tópicos z2 a z5 e z7 a z11 de Auditor com vídeos pertinentes e fontes verificáveis. Confirmar a troca de professor e a retomada após falha. A abertura em 0:00, sozinha, não comprova reprodução.
+- Preservar Sorocaba e o filtro escolhido. Liberar o modelo-alvo FCC somente com 25 itens gerais de peso 1 e 25 específicos de peso 2, em 3h. O histórico Vunesp preserva a ordem original. Não ampliar a seleção sem consentimento.
+- Medir o desempenho em outras questões do mesmo tópico quando houver amostra adequada. Manter projeções como referência de treino. Lojas de aplicativos são propostas. O agente de IA permanece fora do escopo.
