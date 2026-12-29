@@ -1,3 +1,4 @@
+import { validState } from '../../validate-state'
 import { getChatGPTUser } from "../../chatgpt-auth";
 import { env } from "cloudflare:workers";
 export const dynamic = "force-dynamic";
@@ -17,12 +18,27 @@ export async function GET() {
 export async function POST(req:Request) {
  const user=await getChatGPTUser();
  if(!user) return reply({},401);
- if(req.headers.get("x-trilha")!=="app" || !req.headers.get('content-type')?.startsWith('application/json'))return reply({},403);
- const body=await req.text();
- if(new TextEncoder().encode(body).length>1800000)return reply({},413);
- const {data,version,account}=JSON.parse(body);
+ if(req.headers.get("x-trilha")!=="app" || req.headers.get('sec-fetch-site')==='cross-site' ||
+    req.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase()!=='application/json')return reply({},403);
+ // Drain the request before replying, without buffering more than the D1 budget.
+ const reader=req.body?.getReader()
+ if(!reader)return reply({},400)
+ const decoder=new TextDecoder()
+ let size=0,body=''
+ while(true){
+  const {done,value}=await reader.read()
+  if(done)break
+  size+=value.byteLength
+  if(size<=1800000)body+=decoder.decode(value,{stream:true})
+ }
+ if(size>1800000)return reply({},413)
+ body+=decoder.decode()
+ let payload
+ try{payload=JSON.parse(body)}catch{return reply({},400)}
+ if(!payload||typeof payload!=='object')return reply({},400)
+ const {data,version,account}=payload;
  if(account!==undefined && account!==await accountKey(user.userId))return reply({conflict:true},409);
- if (!Number.isSafeInteger(version) || version<0 || !Array.isArray(data?.plans) || !data.plans.length) return reply({},400);
+ if (!Number.isSafeInteger(version) || version<0 || !validState(data)) return reply({},400);
  const serialized=JSON.stringify(data);
  const ret=version===0?
     await env.DB!.prepare('INSERT OR IGNORE INTO progress(owner,data,version) VALUES(?,?,1)').bind(user.userId,serialized).run():
