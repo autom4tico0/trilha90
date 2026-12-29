@@ -78,7 +78,7 @@ for(const [id,topics] of Object.entries(catalogs)){
  const target=pool.filter(q=>q.topic.startsWith('p')).at(-1)
  const err={id:'wrong',day,topic:target.topic,n:1,ok:0,question:target.id,pick:(target.answer+1)%5}
  assert(assemble({...base,attempts:[err]},()=>0.5).includes(target.id))
- console.log(id,topics.length,'topics, 150 questions, 9 complete exams, no repetitions inside each 3-exam cycle. Timing, compatibility and scoring passed.')
+ console.log('Historical fixture only:',id,topics.length,'topics, 150 questions, 9 complete exams, no repetitions inside each 3-exam cycle. Timing, compatibility and scoring passed.')
 }
 const large=fresh('Analista',PREF,'ti')
 let p=large

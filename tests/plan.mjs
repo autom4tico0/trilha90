@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import {catalogs,names} from '../app/catalog.ts'
+import {catalogs} from '../app/catalog.ts'
 import {bank} from '../app/bank.ts'
 import {fresh,summarize,schedule,pareto,add} from '../app/engine.ts'
-import {seedProgram,readTopics,interpret,textProgram} from '../app/import.ts'
+import {seedProgram,readTopics,interpret} from '../app/import.ts'
 const day='2026-12-26'
 const parts=interpret('Prefeitura de Santos, cargo de técnico, banca Vunesp, prova 20 de junho de 2027, matérias Português, Lógica e Informática')
 assert.equal(parts.org,'Prefeitura de Santos')

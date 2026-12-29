@@ -99,7 +99,7 @@ test('Copiar site valida hashes, recusa corrupção e exclui os dados de progres
  let corrupt=false
  try{
   global.fetch=async(url,opts)=>{
-   assert.equal(opts.credentials,'omit')
+   assert.equal(opts.credentials,'same-origin')
    assert.equal(url.origin,'https://trilha.test')
    return new Response(corrupt&&url.pathname.endsWith('.css')?'corrompido':readFileSync('dist/client'+url.pathname))
   }
@@ -110,4 +110,34 @@ test('Copiar site valida hashes, recusa corrupção e exclui os dados de progres
   assert.match(Buffer.from(bundle['index.html']).toString(),/trilha-portable/)
   corrupt=true;await assert.rejects(cleanCopy(new URL('https://trilha.test/copia/')),/Verificação falhou/)
  }finally{global.fetch=old}
+})
+
+test('Todos os cadernos têm indicação após erro, com alternativa para TI 45 e Auditor 43',()=>{
+ for(const [job,rows] of Object.entries(papers)){
+  for(const q of rows){
+   const a={question:q.id,topic:q.topic,n:1,ok:0,pick:(q.answer+1)%5}
+   const options=recommendations({attempts:[a]},q.topic,a)
+   assert.ok(options.length,q.id)
+   if(['PMSO2102-007-45','PMSO2102-010-43'].includes(q.id)){
+    assert.equal(options[0].id,job==='ti'?'YkP9YGrv4GM':'TLMy-miWcEE')
+    assert.notEqual(recommendations({attempts:[a,a]},q.topic,a)[0].id,options[0].id)
+   }
+  }
+ }
+})
+
+test('O roteiro corresponde às indicações e aos blocos do acervo atual',()=>{
+ const roadmap=readFileSync('ROTEIRO.md','utf8')
+ assert.ok(roadmap.includes(clips.length+' vídeos em '+byTopic.size+' tópicos'),'Atualize os totais do catálogo no roteiro')
+ for(const [job,topics] of Object.entries(catalogs)){
+  const row=roadmap.split('\n').find(s=>s.startsWith('| '+names[job]+' |'))
+  assert.ok(row,names[job])
+  const columns=row.split('|').map(s=>s.trim())
+  const pool=papers[job],general=paperInfo[job].general
+  const covered=topics.filter(t=>byTopic.get(t.id)?.length).length
+  const count=pool.filter(q=>recommendations(plan(job),q.topic,{n:1,ok:0,question:q.id,pick:(q.answer+1)%5}).length).length
+  assert.equal(columns[2],covered+' de '+topics.length,names[job])
+  assert.equal(columns[4],general+' gerais e '+(pool.length-general)+' específicas',names[job])
+  assert.equal(columns[5],count+' de '+pool.length,names[job])
+ }
 })

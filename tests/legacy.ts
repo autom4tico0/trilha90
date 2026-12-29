@@ -1,7 +1,7 @@
 // Isolated legacy fixture for historical compatibility.
-import { forTopics,index } from '../app/bank'
+import { forTopics } from '../app/bank'
 import { catalogs } from '../app/catalog'
-import { summarize,today,uid,type Attempt,type Plan } from '../app/engine'
+import { summarize,uid,type Attempt,type Plan } from '../app/engine'
 
 // Only completed simulations spend a question's place in the current cycle.
 // Single exercises and external results still inform the next selection.

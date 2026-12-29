@@ -1,5 +1,5 @@
 import {catalogs,names} from '../app/catalog.ts'
-import {fresh,summarize,schedule,pareto,add} from '../app/engine.ts'
+import {fresh,summarize,schedule,add} from '../app/engine.ts'
 import assert from 'node:assert/strict'
 for(const [job,topics] of Object.entries(catalogs)){
  const start='2026-12-26'
