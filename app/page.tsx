@@ -6,7 +6,7 @@ import { createProgress, portable, progressKey, type Status } from './progress'
 import { useInstall, AppOptions, Reconnect, SyncNotice } from './pwa'
 import { Download,Smartphone,Bell,ClipboardCheck,BookOpen,BrainCircuit,CalendarDays,ChartNoAxesCombined,Check,ChevronDown,ChevronRight,Clock3,CloudCheck,Flag,GraduationCap,HelpCircle,LayoutDashboard,ListChecks,Menu,NotebookPen,PanelLeft,Play,Plus,Settings,SlidersHorizontal,Sparkles,Target,TriangleAlert,UsersRound,X,type LucideIcon } from 'lucide-react';
 import React,{ useCallback,useEffect,useMemo,useRef,useState } from "react";
-import {papers} from './papers'
+import {useOrigin} from './origin-filter'
 import {pendingVideos,incorrect} from './lessons'
 import {WeekMeter} from './weekly-ui'
 import {VideoLesson} from './video'
@@ -57,7 +57,7 @@ export default function Home(){
  // The live player submits its own exam and displays the correction. Also
  // expire timers when another view is open or the user returns after leaving.
  useEffect(()=>{
-  if(status==='loading')return
+  if(['loading','locked','otherAccount','damaged'].includes(status))return
   const running=state.plans.filter(q=>q.draft&&q.draft.ids[0]?.startsWith("PMSO2102-")&&q.draft.since!==null&&!(view===8&&q.id===state.active))
   if(!running.length)return
   const expire=()=>{
@@ -72,6 +72,7 @@ export default function Home(){
   return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',expire)}
  },[state.plans,state.active,view,status,write])
  const p=state.plans.find(v=>v.id===state.active)??state.plans[0]
+ const origin=useOrigin(p.id)
  const topics=p.topics||catalogs[p.id];
  const rows=useMemo(()=>summarize(p,topics),[p,topics])
  const metrics=useMemo(()=>pareto(rows),[rows])
@@ -93,12 +94,15 @@ export default function Home(){
  const study=(t:Task)=>{setTask(t);setCompleted(false);show('study')}
  const studyTopic=(r:Summary)=>study({topic:r.topic,kind:!r.learn?'Estudo':r.learn===now?'Prática':'Revisão',min:r.learn?15:30})
  const record=(a:Attempt)=>{lastSet(a);update(q=>({...q,attempts:[...q.attempts,a]}))}
- const quiz=(b:Exercise)=>{setQuiz(b);lastSet(blank);show('quiz')}
- const exer=p.topics?[]:papers[p.id]||[]
+ const exer=p.topics?[]:origin.pool
+ const quiz=(b:Exercise)=>{
+  if(p.draft||!exer.includes(b))return
+  setQuiz(b);lastSet(blank);show('quiz')
+ }
  const questions=(id:string)=>{go(3);setFilter(id)}
  const addPlan=()=>{editSet('');setPick(false);setOpen(false);show('new')}
  const savePlan=(plan:Plan)=>{write(v=>({...v,active:plan.id,plans:editId?v.plans.map(a=>a.id===editId?plan:a):[...v.plans,plan]}));go(0);notify('Plano de estudos atualizado.')}
- const tools={p,topics,rows,agenda,metrics,now,register,studyTopic,study,questions,quiz,exer,change,go,notify,openSettings:()=>show('settings'),right,answered,learned,reviewed,minutes}
+ const tools={p,origin,topics,rows,agenda,metrics,now,register,studyTopic,study,questions,quiz,exer,change,go,notify,openSettings:()=>show('settings'),right,answered,learned,reviewed,minutes}
  const header=<div className="navhead"><AppIcon size={39}/><strong>Trilha<span>90</span></strong><button className="icon mobileOnly" onClick={()=>setOpen(false)} aria-label="Fechar menu"><X/></button></div>
  const first=state.user.trim().split(' ')[0]
  const remaining=p.estimate?Math.max(days,0)+' dias no plano provisório':days<=0?'Prova '+(days===0?'hoje':'encerrada'):days===1?'Prova amanhã':days+' dias para a prova'
@@ -148,13 +152,13 @@ export default function Home(){
  {!tasks.length&&<p className="empty">Sem atividades agendadas. Consulte o plano para organizar os próximos dias.</p>}</div></section>
  <Week {...tools}/>
  </div>
- {!p.topics&&!p.draft&&<section className="panel insight"><div className="tint blue"><ClipboardCheck/></div><div><h3>Prova anterior de Sorocaba</h3><p>Vunesp 2022 · 50 questões · 3 horas</p></div><button className="link" onClick={()=>go(8)}>Ver simulados</button></section>}
+ {!p.topics&&!p.draft&&origin.available&&<section className="panel insight"><div className="tint blue"><ClipboardCheck/></div><div><h3>Prova anterior de Sorocaba</h3><p>Vunesp 2022 · 50 questões · 3 horas</p></div><button className="link" onClick={()=>go(8)}>Ver simulados</button></section>}
  <section className="panel insight"><div className="tint purple"><Sparkles/></div><div><h3>{metrics.length?'Prioridade de revisão':'Estratégia de Pareto'}</h3><p>{metrics.length?metrics[0].topic.title+' concentra '+pct(metrics[0].errors,answered-right)+'% dos seus erros. Faça uma nova rodada de questões sobre esse tema.':'Registre seus resultados para identificar os tópicos que concentram mais erros e ajustar o tempo de revisão.'}</p></div><button className="link" onClick={()=>go(4)}>Ver desempenho</button></section>
  </>:<>
  {view===1&&<CalendarView {...tools}/>}
  {view===2&&<Contents {...tools}/>}
  {view===3&&<QuestionHub {...tools} key={p.id+':'+savedFilter} preset={savedFilter}/>}
- {view===8&&!p.topics&&<Simulations key={p.id} p={p} update={update} go={go}/>}
+ {view===8&&!p.topics&&<Simulations origin={origin} key={p.id} p={p} update={update} go={go}/>}
  {view===4&&<Performance {...tools}/>}
  {view===5&&<Errors {...tools}/>}
  {view===6&&<Groups state={state} write={write} {...tools}/>}

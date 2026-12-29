@@ -1,5 +1,5 @@
 "use client"
-import {useOrigin} from './origin-filter'
+import type {useOrigin} from './origin-filter'
 import { useEffect,useState } from 'react'
 import { ArrowLeft,Check,ChevronLeft,ChevronRight,Clock3,Flag,History,Pause,Play,Sparkles,Target,TriangleAlert } from 'lucide-react'
 import { index } from './bank'
@@ -13,13 +13,12 @@ import { Progress } from './shared'
 import { Dialog } from './views'
 import { finishExam,optionOrder,pause,remaining,startExam,type Draft,type Report } from './simulations'
 
-type Props={p:Plan,update:(change:(p:Plan)=>Plan)=>void,go:(view:number)=>void}
+type Props={origin:ReturnType<typeof useOrigin>,p:Plan,update:(change:(p:Plan)=>Plan)=>void,go:(view:number)=>void}
 const two=(n:number)=>String(n).padStart(2,'0')
 const clock=(secs:number)=>[Math.floor(secs/3600),Math.floor(secs/60)%60,secs%60].map(two).join(':')
 const top=()=>window.scrollTo({top:0,behavior:'instant'})
 
-export function Simulations({p,update,go}:Props){
- const origin=useOrigin(p.id)
+export function Simulations({p,update,go,origin}:Props){
  const [selected,select]=useState('')
  const history=p.exams||[],d=p.draft,report=history.find(r=>r.id===selected)
  const display=(id:string)=>{select(id);top()}
@@ -41,6 +40,7 @@ export function Simulations({p,update,go}:Props){
  const latest=history.at(-1),previous=history.at(-2)
  const delta=latest&&previous&&latest.generalCount===previous.generalCount?2*(latest.correct-previous.correct):null
  const launch=()=>{
+  if(!d&&!origin.available)return
   update(q=>q.draft?{...q,draft:pause(q.draft)}:startExam(q))
   top()
  }
@@ -174,7 +174,8 @@ function Review({p,report:r,back,go,update}:{update:Props["update"],p:Plan,repor
   </select></div>
   {!visible.length&&<p className="panel pad">Nenhuma questão neste filtro.</p>}
   {visible.map(({a,i})=>{
-   const q=index.get(a.question!)!,t=topicFor(a.topic,catalogs[p.id])
+   const q=index.get(a.question!),t=topicFor(a.topic,catalogs[p.id])
+   if(!q)return <p key={a.id}>Referência indisponível. Registro preservado no histórico.</p>
    return <details key={a.id} className="panel answerKey">
     <summary><span className={'simBadge '+(a.ok?'right':'wrong')}>{two(i+1)}</span><span className="grow"><small>{a.ok?'Acertou':a.pick===-1?'Em branco':'Errou'} · {t.title}</small><b>{q.prompt}</b></span><ChevronRight/></summary>
     <SourceLink item={q} corrected/><div className="options">{optionOrder(q.id,serial).map((k,letter)=><div key={k} className={'option '+(k===q.answer?'correct':a.pick===k?'incorrect':'')}><strong>{'ABCDE'[letter]}</strong><span>{!q.source&&q.options[k]}{k===q.answer&&<b> · Gabarito</b>}{k===a.pick&&<b> · Sua resposta</b>}</span></div>)}</div>

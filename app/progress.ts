@@ -9,6 +9,12 @@ type Snapshot = { data: ReturnType<typeof encodeProgress>, version: number, dirt
 type Remote = { data: Snapshot['data'] | null, version: number, account: string }
 export type Status = 'damaged' | 'loading' | 'local' | 'saved' | 'saving' | 'error' | 'conflict' | 'volatile' | 'offline' | 'locked' | 'otherAccount'
 
+function validRemote(remote:Remote){
+  return !!remote && typeof remote.account==='string' && !!remote.account &&
+    Number.isSafeInteger(remote.version) && (remote.data===null ? remote.version===0 :
+      remote.version>0 && validState(remote.data))
+}
+
 function readCopy(): Snapshot | null {
   try { return JSON.parse(localStorage.getItem(progressKey) || 'null') } catch { return null }
 }
@@ -74,7 +80,10 @@ export function createProgress(initial: State, render: (value: State, status: St
     busy = true
     try { previous = localStorage.getItem(progressKey) } catch { previous = null }
     const local = readCopy()
-    if(previous!==null&&(!local||!validState(local.data))){
+    if(previous!==null&&(!local||!validState(local.data)||
+       (local.version!==undefined&&(!Number.isSafeInteger(local.version)||local.version<0))||
+       (local.dirty!==undefined&&typeof local.dirty!=='boolean')||
+       (local.account!==undefined&&(typeof local.account!=='string'||!local.account)))){
       // Preserve the original snapshot, even when JSON parsing fails.
       busy=false
       publish('damaged')
@@ -105,13 +114,18 @@ export function createProgress(initial: State, render: (value: State, status: St
       if (!response.ok) throw Error()
       const remote = await response.json() as Remote
       if (disposed) return
-      if ((remote.data!==null&&!validState(remote.data)) || !remote.account || !Number.isSafeInteger(remote.version)) throw Error()
+      if (!validRemote(remote)) throw Error()
       const other = local?.account && local.account !== remote.account
       if (other && local.dirty) {
         publish('otherAccount')
         return
       }
       if (other) allowOffline(false)
+      if (local && local.account===remote.account && local.version>remote.version) {
+        restore(local)
+        conflict()
+        return
+      }
       if (!other && local?.data && (local.dirty || (!remote.data && !local.version))) {
         restore(local)
         account = remote.account
@@ -168,7 +182,7 @@ export function createProgress(initial: State, render: (value: State, status: St
     } finally { busy = false }
   }
   function write(mutate: (value: State) => State) {
-    if (status==='damaged'||disposed)return
+    if (disposed||['loading','locked','otherAccount','damaged'].includes(status))return
     current = mutate(current)
     dirty = !localOnly
     const stored = cache()
@@ -187,7 +201,7 @@ export function createProgress(initial: State, render: (value: State, status: St
       if (!response.ok || response.redirected) throw Error()
       const remote = await response.json() as Remote
       if (disposed) return
-      if ((remote.data!==null&&!validState(remote.data)) || remote.account !== account || !Number.isSafeInteger(remote.version)) throw Error()
+      if (!validRemote(remote) || remote.account !== account) throw Error()
       if (version !== remote.version) {
         if (!remote.data || remote.version < version ||
           (dirty && JSON.stringify(encodeProgress(current)) !== JSON.stringify(remote.data))) {

@@ -4,7 +4,7 @@ import type { Topic } from './catalog';
 export type TaskType='Estudo'|'Revisão'|'Prática'|'Videoaula';
 export type Session={id:string,day:string,topic:string,kind:TaskType,min:number}
 export type Attempt={id:string,day:string,topic:string,n:number,ok:number,question?:string,pick?:number,note?:string,resolved?:boolean,examId?:string};
-export type Plan={id:string,name:string,org:string,board:string,exam:string,minutes:number,days:number[],weekly?:number[],videos?:Record<string,{seen?:string,opened?:string,useful?:boolean,failed?:boolean,attempt?:string}>,archivedDraft?:Draft,topics?:Topic[],sessions:Session[],attempts:Attempt[],notes:Record<string,string>,preliminary?:boolean,estimate?:boolean,draft?:Draft,exams?:Report[]}
+export type Plan={id:string,name:string,org:string,board:string,exam:string,minutes:number,days:number[],weekly?:number[],videos?:Record<string,{seen?:string,opened?:string,useful?:boolean,failed?:boolean,attempt?:string}>,archivedDraft?:Draft,archivedTopics?:Topic[],topics?:Topic[],sessions:Session[],attempts:Attempt[],notes:Record<string,string>,preliminary?:boolean,estimate?:boolean,draft?:Draft,exams?:Report[]}
 export type State={plans:Plan[],active:string,user:string, shared:Card[]}
 export type Card={id:string,front:string,back:string,author:string}
 export const uid=()=>crypto.randomUUID();
@@ -22,7 +22,7 @@ export function fresh(name:string,org:string,id:string,exam="2027-04-04",board="
 }
 export type Summary={topic:Topic,n:number,ok:number,errors:number,learn:string,review:string,last:string,round:number,need:number};
 export function summarize(p:Plan,topics:Topic[]){
- const rows:Record<string,Summary>={};
+ const rows:Record<string,Summary>=Object.create(null);
  for(const t of topics)rows[t.id]={topic:t,n:0,ok:0,errors:0,learn:'',review:'',last:'',round:0,need:0};
  for(const a of p.attempts){
   const r=rows[a.topic];if(!r)continue;
@@ -66,7 +66,7 @@ export function schedule(plan:Plan,all:Summary[],now:string,pendingVideo:Readonl
  const need=sum(rows,r=>!r.learn?45:!r.review?15:0);
  const capacity=sum(active,s=>daily.get(s.day)!)
  let capacityLeft=capacity
- const counter:Record<string,number>={};
+ const counter:Record<string,number>=Object.create(null);
  for(const s of plan.sessions)counter[s.topic]=(counter[s.topic]||0)+1;
  let extra=plan.sessions.filter(s=>s.kind==='Prática').length+sum(all,r=>Math.max(0,r.round-1));
  const groups=new Map<string,number>();

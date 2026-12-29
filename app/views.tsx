@@ -1,5 +1,5 @@
 "use client"
-import {useOrigin} from './origin-filter'
+import type {useOrigin} from './origin-filter'
 import { ClipboardCheck,Check,CheckCircle2,ChevronDown,ChevronLeft,ChevronRight,CircleAlert,Copy,Download,ExternalLink,Flag,Info,Mic,NotebookPen,Pause,Play,Plus,RotateCcw,Search,Share2,SlidersHorizontal,Sparkles,Target,Timer,TriangleAlert,Upload,X } from 'lucide-react'
 import React,{ useEffect,useMemo,useRef,useState } from 'react'
 import { AppearanceSettings } from './theme'
@@ -15,7 +15,7 @@ import { accuracy,add,diff,fmt,fresh,pareto,pct,pretty,schedule,sum,time,today,u
 import { extract,interpret,readTopics,seedProgram,textProgram } from './import'
 import { questionPage } from "./resources"
 import { Progress,TaskLine,topicIcon } from './shared'
-type Tools={p:Plan,topics:Topic[],rows:Summary[],agenda:ReturnType<typeof schedule>,metrics:ReturnType<typeof pareto>,now:string,register:(id?:string)=>void,studyTopic:(r:Summary)=>void,study:(t:Task)=>void,questions:(id:string)=>void,quiz:(e:Exercise)=>void,exer:Exercise[],change:(patch:Partial<Plan>)=>void,go:(v:number)=>void,notify:(s:string)=>void,openSettings:()=>void,right:number,answered:number,learned:number,reviewed:number,minutes:number}
+type Tools={origin:ReturnType<typeof useOrigin>,p:Plan,topics:Topic[],rows:Summary[],agenda:ReturnType<typeof schedule>,metrics:ReturnType<typeof pareto>,now:string,register:(id?:string)=>void,studyTopic:(r:Summary)=>void,study:(t:Task)=>void,questions:(id:string)=>void,quiz:(e:Exercise)=>void,exer:Exercise[],change:(patch:Partial<Plan>)=>void,go:(v:number)=>void,notify:(s:string)=>void,openSettings:()=>void,right:number,answered:number,learned:number,reviewed:number,minutes:number}
 type Write={state:State,write:(fn:(s:State)=>State)=>void};
 const monthsOpt={day:'2-digit',month:'short'} as const
 const dmy=(v:string)=>fmt(v,monthsOpt)
@@ -25,7 +25,16 @@ const qLink=(t?:Topic,p?:Plan)=>'https://www.qconcursos.com/questoes-de-concurso
 function Ext({href,children}:{href:string,children:React.ReactNode}){return <a target="_blank" rel="noopener noreferrer" className="link" href={href}>{children}<ExternalLink size={15}/></a>}
 export function Dialog({title,children,close}:{title:string,children:React.ReactNode,close:()=>void}){
  const panel=useRef<HTMLDialogElement>(null)
- useEffect(()=>{const d=panel.current!;d.showModal();document.body.style.overflow='hidden';return()=>{d.close();document.body.style.overflow=''}},[])
+ useEffect(()=>{
+  const d=panel.current!,trigger=document.activeElement,overflow=document.body.style.overflow
+  d.showModal()
+  document.body.style.overflow='hidden'
+  return ()=>{
+   d.close()
+   document.body.style.overflow=overflow
+   if(trigger instanceof HTMLElement&&trigger.isConnected)trigger.focus({preventScroll:true})
+  }
+ },[])
  useEffect(()=>{panel.current?.scrollTo(0,0)},[title])
  return <dialog aria-label={title} ref={panel} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===panel.current)close()}}><div className="modalBody"><div className="cardHead"><h2>{title}</h2><button className="icon" onClick={close} aria-label="Fechar"><X size={22}/></button></div>{children}</div></dialog>
 }
@@ -94,14 +103,13 @@ export function Lesson({task:t,p,exer,change,completed,finish,quiz,questions,reg
 function TopicSelect({topics,value,onChange,optional=false}:{topics:Topic[],value:string,onChange:(s:string)=>void,optional?:boolean}){
  return <label>Tópico<select value={value} onChange={e=>onChange(e.target.value)} required={!optional}><option value="">{optional?'Todos os tópicos':'Escolha o assunto'}</option>{subjects(topics).map(ar=><optgroup key={ar} label={ar}>{topics.filter(t=>t.area===ar).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</select></label>
 }
-export function QuestionHub({p,topics,register,quiz,exer,preset,go,change}:Tools&{preset:string}){
+export function QuestionHub({p,origin,topics,register,quiz,exer,preset,go,change}:Tools&{preset:string}){
  const [item,set]=useState(preset),[filter,choose]=useState(''),[mode,toggle]=useState('Todas')
  const t=topics.find(x=>x.id===item)
  const isFCC=p.board.toUpperCase()==='FCC'
  const bucket=topics.filter(t=>!filter||t.area===filter)
  const bySubject=questionPage(t||bucket.find(t=>t.area===filter))
- const origin=useOrigin(p.id)
- const list=(p.topics?exer:origin.pool).filter(b=>(!item||b.topic===item)&&(!filter||bucket.some(x=>x.id===b.topic)))
+ const list=exer.filter(b=>(!item||b.topic===item)&&(!filter||bucket.some(x=>x.id===b.topic)))
  const results=useMemo(()=>new Map(p.attempts.filter(a=>a.question).map(a=>[a.question,a])),[p.attempts])
  const recent=(id:string)=>results.get(id)
  const [limit,more]=useState(15)
@@ -135,7 +143,7 @@ export function Quiz({item,record,last,close,now,exer,topics,quiz,p,change}:Tool
  const topic=topicFor(item.topic,topics)
  const fresh=exer.filter(e=>e.id!==item.id&&!p.attempts.some(a=>a.question===e.id))
  const next=fresh.find(e=>e.topic===item.topic)??fresh[0]
- if(p.draft||!item.source)return <p>O treino está indisponível. Consulte o histórico ou finalize o simulado.</p>
+ if(p.draft||!item.source||!exer.includes(item))return <p>O treino está indisponível. Consulte o histórico ou finalize o simulado.</p>
  return <div className="stack"><small>{topic.title}</small><h3>{item.prompt}</h3><SourceLink item={item} corrected={answered}/><div className="letters options">{item.options.map((v,i)=><button key={i} aria-pressed={selected===i} disabled={answered} onClick={()=>select(i)} className={'option '+(answered?i===item.answer?'correct':i===selected?'incorrect':'':i===selected?'selected':'')}><strong>{v}</strong></button>)}</div>
  {answered?<><div className={last.ok?'notice':'warn'}>{last.ok?<CheckCircle2/>:<CircleAlert/>}<div><b>{last.ok?'Você acertou!':'Resposta correta · '+'ABCDE'[item.answer]}</b><p>{item.explain}</p></div></div>{!last.ok&&<VideoLesson p={p} topic={topic} attempt={last} change={change}/>}<div className="actions">{next&&<button className="btn primary" onClick={()=>quiz(next)}>{next.topic===item.topic?'Outra do mesmo assunto':'Próxima inédita de outro assunto'}</button>}<button className="btn white" onClick={close}>Encerrar</button></div></>:<button className="btn primary" disabled={selected===undefined} onClick={()=>record({id:uid(),question:item.id,pick:selected,topic:item.topic,n:1,ok:Number(selected===item.answer),day:now})}>Confirmar resposta</button>}</div>
 }
@@ -161,7 +169,7 @@ export function Performance({go,p,metrics,rows,right,answered,reviewed,topics,re
  </section>
  <section className="panel pad"><h2>Por matéria</h2>{ids.map(id=>{const rs=rows.filter(r=>r.topic.area===id),n=sum(rs,r=>r.n),ok=sum(rs,r=>r.ok);return <div key={id} className="matrix"><div className="grow"><b>{id}</b><small>{ok} {ok===1?'acerto':'acertos'} · {n-ok} {n-ok===1?'erro':'erros'}</small></div><Progress value={pct(ok,n)}/><b>{ac(ok,n)}</b></div>})}</section>
  {!!p.exams?.length&&<section className="panel pad"><div className="cardHead"><h2>Simulados · {p.exams.length}</h2><button className="link" onClick={()=>go(8)}>Ver histórico</button></div><p>Último resultado · {p.exams.at(-1)!.correct}/50 acertos ({p.exams.at(-1)!.correct*2}%)</p></section>}
- <section className="panel pad"><h2>Treinos avulsos e registros externos</h2>{!standalone.length&&<p>Nenhum registro ainda.</p>}{standalone.reverse().map(a=><div className="matrix" key={a.id}><div className="grow"><small>{fmt(a.day)} · {a.question?index.get(a.question)?.source?'Vunesp 2022':'Arquivo autoral':'Registro externo'}</small><b>{topicFor(a.topic,topics).title}</b>{a.note&&<p>{a.note}</p>}</div><strong>{a.ok}/{a.n}</strong>{ask===a.id?<div className="actions"><button className="link redTxt" onClick={()=>{change({attempts:p.attempts.filter(x=>x.id!==a.id)});confirm('');notify('Registro removido.')}}>Excluir</button><button className="link" onClick={()=>confirm('')}>Cancelar</button></div>:<button className="icon" aria-label="Remover registro" onClick={()=>confirm(a.id)}><X size={17}/></button>}</div>)}</section></>
+ <section className="panel pad"><h2>Treinos avulsos e registros externos</h2>{!standalone.length&&<p>Nenhum registro ainda.</p>}{standalone.reverse().map(a=><div className="matrix" key={a.id}><div className="grow"><small>{fmt(a.day)} · {a.question?index.get(a.question)?.source?'Vunesp 2022':'Arquivo autoral':'Registro externo'}</small><b>{topicFor(a.topic,p.archivedTopics?.length?[...topics,...p.archivedTopics]:topics).title}</b>{a.note&&<p>{a.note}</p>}</div><strong>{a.ok}/{a.n}</strong>{ask===a.id?<div className="actions"><button className="link redTxt" onClick={()=>{change({attempts:p.attempts.filter(x=>x.id!==a.id)});confirm('');notify('Registro removido.')}}>Excluir</button><button className="link" onClick={()=>confirm('')}>Cancelar</button></div>:<button className="icon" aria-label="Remover registro" onClick={()=>confirm(a.id)}><X size={17}/></button>}</div>)}</section></>
 }
 export function Errors({p,rows,topics,exer,quiz,change,studyTopic,go}:Tools){
  const [show,toggle]=useState(false),[limit,more]=useState(15)
@@ -169,10 +177,10 @@ export function Errors({p,rows,topics,exer,quiz,change,studyTopic,go}:Tools){
  const list=p.attempts.filter(a=>a.n>a.ok&&!!a.resolved===show).slice().reverse()
  return <><div className="pageTitle"><div><h1>Caderno de erros</h1><p>Revise a causa de cada erro e tente outra vez.</p></div><button className="btn white" onClick={()=>{toggle(!show);more(15)}}>{show?'Ver pendentes':'Ver resolvidos'}</button></div>
  {!list.length&&<div className="panel empty"><NotebookPen/><h3>{show?'Nenhum erro marcado como resolvido':'Nenhum erro pendente'}</h3><button onClick={()=>go(3)} className="link">Praticar questões</button></div>}
- {list.slice(0,limit).map(a=>{const r=rows.find(r=>r.topic.id===a.topic),topic=topicFor(a.topic,topics),b=index.get(a.question||'')
+ {list.slice(0,limit).map(a=>{const r=rows.find(r=>r.topic.id===a.topic),topic=topicFor(a.topic,p.archivedTopics?.length?[...topics,...p.archivedTopics]:topics),b=index.get(a.question||'')
  const next=exer.find(e=>e.topic===a.topic&&e.id!==a.question&&!p.attempts.some(x=>x.question===e.id))
- return <section className="panel pad" key={a.id}><small>{fmt(a.day)} · {a.examId&&'Simulado · '}{a.n-a.ok} de {a.n} {a.n===1?'incorreta':'incorretas'}</small><h3>{topic.title}</h3>{b&&<><p>{b.prompt}</p><SourceLink item={b} corrected/><details><summary>Ver correção</summary><p>{a.pick===-1?'Você deixou em branco.':'Sua resposta · '+b.options[a.pick!]}<br/>Gabarito · {b.options[b.answer]}</p><p>{b.explain}</p></details></>}<VideoLesson p={p} topic={topic} change={change} attempt={a}/><textarea rows={2} key={a.id} placeholder="Por que errei? Como evitar repetir?" defaultValue={a.note||''} maxLength={1200} onBlur={e=>change({attempts:p.attempts.map(k=>k.id===a.id?{...k,note:e.target.value}:k)})}/>
- <div className="actions">{next&&<button className="btn soft" onClick={()=>quiz(next)}>Outra do mesmo assunto</button>}{b?.source?<button className="btn soft" onClick={()=>quiz(b)}>Tentar novamente</button>:r?<button className="btn soft" onClick={()=>studyTopic(r)}>Retomar assunto</button>:null}<button className="link" onClick={()=>change({attempts:p.attempts.map(k=>k.id===a.id?{...k,resolved:!k.resolved}:k)})}>{show?'Reabrir':'Marcar como resolvido'}</button></div></section>})}
+ return <section className="panel pad" key={a.id}><small>{fmt(a.day)} · {a.examId&&'Simulado · '}{a.n-a.ok} de {a.n} {a.n===1?'incorreta':'incorretas'}</small><h3>{topic.title}</h3>{b&&<><p>{b.prompt}</p><SourceLink item={b} corrected/><details><summary>Ver correção</summary><p>{a.pick===-1?'Você deixou em branco.':'Sua resposta · '+b.options[a.pick!]}<br/>Gabarito · {b.options[b.answer]}</p><p>{b.explain}</p></details></>}<VideoLesson p={p} topic={topic} change={change} attempt={a}/><textarea rows={2} key={a.id} aria-label={"Anotação sobre "+topic.title} placeholder="Por que errei? Como evitar repetir?" defaultValue={a.note||''} maxLength={1200} onBlur={e=>change({attempts:p.attempts.map(k=>k.id===a.id?{...k,note:e.target.value}:k)})}/>
+ <div className="actions">{next&&<button className="btn soft" onClick={()=>quiz(next)}>Outra do mesmo assunto</button>}{b?.source&&exer.includes(b)?<button className="btn soft" onClick={()=>quiz(b)}>Tentar novamente</button>:r?<button className="btn soft" onClick={()=>studyTopic(r)}>Retomar assunto</button>:null}<button className="link" onClick={()=>change({attempts:p.attempts.map(k=>k.id===a.id?{...k,resolved:!k.resolved}:k)})}>{show?'Reabrir':'Marcar como resolvido'}</button></div></section>})}
  {list.length>limit&&<button className="btn soft" onClick={()=>more(limit+15)}>Ver mais registros</button>}</>
 }
 
@@ -271,7 +279,7 @@ export function ImportForm({now,original,save,selectPlan}:{now:string,original?:
   return match?{...match,weight:1}:{...t,id:'t'+i+'-'+simplified(t.title).slice(0,25)}
  })
  if(original){
-  const old=original.topics||[]
+  const old=[...original.topics||[],...original.archivedTopics||[]]
   const keys=new Set<string>()
   for(const t of imported){
    const match=old.find(k=>k.title===t.title&&k.area===t.area)
@@ -285,8 +293,8 @@ export function ImportForm({now,original,save,selectPlan}:{now:string,original?:
  function submit(){
    if(!valid)return
    const base=original||fresh(name.trim(),org.trim(),uid(),exam,board.trim())
-   const remaining=new Set(imported.map(t=>t.id))
-   save({...base,org:org.trim()||'Meu concurso',board:board.trim()||'Banca a confirmar',name:name.trim(),topics:imported,exam,estimate,preliminary:!checked||!topicList.length,attempts:base.attempts.filter(a=>remaining.has(a.topic)),sessions:base.sessions.filter(s=>remaining.has(s.topic)),notes:Object.fromEntries(Object.entries(base.notes).filter(([id])=>remaining.has(id)))})
+   const archivedTopics=[...base.archivedTopics||[],...orphan].filter(t=>!imported.some(i=>i.id===t.id))
+   save({...base,org:org.trim()||'Meu concurso',board:board.trim()||'Banca a confirmar',name:name.trim(),topics:imported,exam,estimate,preliminary:!checked||!topicList.length,archivedTopics})
  }
  return <div className="stack">
  <label>Fale ou escreva seu concurso<textarea rows={3} value={words} onChange={e=>speak(e.target.value)} placeholder="Prefeitura de Santos, cargo de técnico, banca Vunesp, prova 20 de junho de 2027, matérias Português, Lógica e Informática"/></label>
@@ -306,7 +314,7 @@ export function ImportForm({now,original,save,selectPlan}:{now:string,original?:
  {items.length>0&&<details><summary>Conferir {items.length} tópicos</summary><ol>{items.map((t,i)=><li key={i}>{t.area} · {t.title}</li>)}</ol></details>}
  {items.length>400&&<small>Restrinja o trecho ao seu cargo, com até 400 tópicos por plano.</small>}
  {topicList.length>0&&<label className="check"><input type="checkbox" checked={checked} onChange={e=>check(e.target.checked)}/>Conferi estes tópicos com o edital oficial.</label>}
- {orphan.length>0&&<label className="check"><input type="checkbox" checked={confirm} onChange={e=>ok(e.target.checked)}/>Excluir o histórico de {orphan.length} tópicos renomeados ou removidos.</label>}
+ {orphan.length>0&&<label className="check"><input type="checkbox" checked={confirm} onChange={e=>ok(e.target.checked)}/>Arquivar {orphan.length} tópicos fora do plano. Os registros e as anotações serão preservados.</label>}
  <button className="btn primary" disabled={!valid} onClick={submit}>{original?'Atualizar plano':'Gerar plano de estudos'}</button></div>
 }
 
