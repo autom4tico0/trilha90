@@ -151,7 +151,7 @@ test('As fontes não se misturam e a seleção de bancas respeita os três cargo
   assert.deepEqual(eligible(job,both),papers[job])
   assert.equal(eligible(job,{...both,year:'2021'}).length,0)
   assert.equal(eligible(job,{...both,city:'Outra'}).length,0)
-  assert.equal(eligible(job,readFilters('corrompido')).length,50)
+  assert.equal(eligible(job,readFilters('corrompido')).length,0)
  }
 })
 test('A contagem incremental preserva a rotação no histórico com respostas em branco',()=>{
