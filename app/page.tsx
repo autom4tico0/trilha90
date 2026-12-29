@@ -76,6 +76,7 @@ export default function Home(){
  const rows=useMemo(()=>summarize(p,topics),[p,topics])
  const metrics=useMemo(()=>pareto(rows),[rows])
  const agenda=useMemo(()=>now?schedule(p,rows,now,pendingVideos(p)):null,[p,rows,now])
+ if(status==='damaged')return <main className="pwaWelcome"><section className="panel stack" role="alert"><h1>Não foi possível ler o progresso</h1><p>A cópia original foi preservada neste navegador. Mantenha os dados do site e tente novamente depois de verificar o armazenamento.</p><button className="btn primary" onClick={retry}>Tentar novamente</button></section></main>
  if(status==='locked'||status==='otherAccount')return <Reconnect retry={retry} other={status==='otherAccount'}/>
  if(!now||!agenda||status==='loading')return <div className="loading"><AppIcon size={42}/>Preparando sua trilha…</div>
  const days=diff(now,p.exam)

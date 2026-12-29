@@ -1,3 +1,4 @@
+import {validState} from './validate-state'
 import type { State } from './engine'
 import { encodeProgress, decodeProgress } from './storage'
 
@@ -6,7 +7,7 @@ export const progressKey = portable ? 'trilha90.copia.v1' : 'trilha90.v1'
 const offlineKey = 'trilha90.offline'
 type Snapshot = { data: ReturnType<typeof encodeProgress>, version: number, dirty: boolean, account?: string }
 type Remote = { data: Snapshot['data'] | null, version: number, account: string }
-export type Status = 'loading' | 'local' | 'saved' | 'saving' | 'error' | 'conflict' | 'volatile' | 'offline' | 'locked' | 'otherAccount'
+export type Status = 'damaged' | 'loading' | 'local' | 'saved' | 'saving' | 'error' | 'conflict' | 'volatile' | 'offline' | 'locked' | 'otherAccount'
 
 function readCopy(): Snapshot | null {
   try { return JSON.parse(localStorage.getItem(progressKey) || 'null') } catch { return null }
@@ -73,6 +74,12 @@ export function createProgress(initial: State, render: (value: State, status: St
     busy = true
     try { previous = localStorage.getItem(progressKey) } catch { previous = null }
     const local = readCopy()
+    if(previous!==null&&(!local||!validState(local.data))){
+      // Preserve the original snapshot, even when JSON parsing fails.
+      busy=false
+      publish('damaged')
+      return
+    }
     if (portable) {
       localOnly = true
       busy = false
@@ -98,7 +105,7 @@ export function createProgress(initial: State, render: (value: State, status: St
       if (!response.ok) throw Error()
       const remote = await response.json() as Remote
       if (disposed) return
-      if (!remote.account || !Number.isSafeInteger(remote.version)) throw Error()
+      if ((remote.data!==null&&!validState(remote.data)) || !remote.account || !Number.isSafeInteger(remote.version)) throw Error()
       const other = local?.account && local.account !== remote.account
       if (other && local.dirty) {
         publish('otherAccount')
@@ -161,6 +168,7 @@ export function createProgress(initial: State, render: (value: State, status: St
     } finally { busy = false }
   }
   function write(mutate: (value: State) => State) {
+    if (status==='damaged'||disposed)return
     current = mutate(current)
     dirty = !localOnly
     const stored = cache()
@@ -169,7 +177,7 @@ export function createProgress(initial: State, render: (value: State, status: St
   }
   async function retry() {
     if (busy || disposed || held || localOnly) return
-    if (status === 'locked' || status === 'otherAccount') return load()
+    if (status === 'damaged' || status === 'locked' || status === 'otherAccount') return load()
     if (!navigator.onLine || (status !== 'offline' && status !== 'error' && !dirty)) return
     // Re-read the server on reconnect. A lost response might have been a
     // successful write, or another device might have advanced this account.
@@ -179,7 +187,7 @@ export function createProgress(initial: State, render: (value: State, status: St
       if (!response.ok || response.redirected) throw Error()
       const remote = await response.json() as Remote
       if (disposed) return
-      if (remote.account !== account || !Number.isSafeInteger(remote.version)) throw Error()
+      if ((remote.data!==null&&!validState(remote.data)) || remote.account !== account || !Number.isSafeInteger(remote.version)) throw Error()
       if (version !== remote.version) {
         if (!remote.data || remote.version < version ||
           (dirty && JSON.stringify(encodeProgress(current)) !== JSON.stringify(remote.data))) {

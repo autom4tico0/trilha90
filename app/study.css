@@ -26,3 +26,18 @@
 .letters.options{display:flex;flex-wrap:wrap;gap:8px}
 .letters .option{justify-content:center;flex:1;padding:10px 4px;min-width:36px}
 .letters .option strong{margin:0}
+
+.originBoards { min-width:0; padding:0; border:0; margin:1rem 0 .6rem }
+.originBoards legend { padding:0; margin-bottom:.45rem; font-size:.95rem; font-weight:600 }
+.originBoards .actions { flex-wrap:wrap }
+.originBoards .btn[aria-pressed="true"] { background:#5336ca; border-color:#5336ca; color:white; opacity:1 }
+.originBoards .btn[aria-pressed="true"]::before { content:"✓"; font-weight:bold }
+.originBoards .btn:disabled { cursor:default }
+@media (prefers-reduced-motion:reduce) {
+ *, *::before, *::after { scroll-behavior:auto!important; transition-duration:0s!important; animation-duration:.01ms!important; animation-iteration-count:1!important }
+}
+/* Keep the light palette legible on cards and the tinted page background. */
+:root:not([data-theme="dark"]) { --sub:#5c6279 }
+:root:not([data-theme="dark"]) :is(nav h4,.mid){color:#62677e}
+:root:not([data-theme="dark"]) :is(.greenTxt,.task.checked){color:#106e54}
+:root:not([data-theme="dark"]) .redTxt{color:#b53b48}

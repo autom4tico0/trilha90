@@ -101,7 +101,7 @@ export function QuestionHub({p,topics,register,quiz,exer,preset,go,change}:Tools
  const bucket=topics.filter(t=>!filter||t.area===filter)
  const bySubject=questionPage(t||bucket.find(t=>t.area===filter))
  const origin=useOrigin(p.id)
- const list=!origin.available?[]:exer.filter(b=>(!item||b.topic===item)&&(!filter||bucket.some(x=>x.id===b.topic)))
+ const list=(p.topics?exer:origin.pool).filter(b=>(!item||b.topic===item)&&(!filter||bucket.some(x=>x.id===b.topic)))
  const results=useMemo(()=>new Map(p.attempts.filter(a=>a.question).map(a=>[a.question,a])),[p.attempts])
  const recent=(id:string)=>results.get(id)
  const [limit,more]=useState(15)

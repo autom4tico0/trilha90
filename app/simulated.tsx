@@ -49,7 +49,7 @@ export function Simulations({p,update,go}:Props){
    <button className="btn white" onClick={()=>go(3)}>Treinar por assunto<ChevronRight/></button>
   </div>
   {!d&&origin.controls}
-  <section className="panel pad"><h2>Modelo FCC · indisponível</h2><p>Faltam 25 questões gerais de peso 1 e 25 específicas de peso 2 com fonte verificada da FCC. Você pode treinar separadamente com a prova anterior abaixo.</p></section>
+  <section className="panel pad"><h2>Modelo FCC · indisponível</h2><p>Faltam 25 questões gerais de peso 1 e 25 específicas de peso 2 com fonte verificada da FCC. O treino da Vunesp só aparece quando a banca está incluída nos filtros.</p></section>
   {(d||origin.available)&&<><div className="simHome">
    <section className="panel simCover">
     <div className="simCoverTop"><span className="simNumber">{d?'Em pausa':'Simulado '+two(history.length+1)}</span><span><Clock3 size={17}/> {d?clock(Math.ceil(remaining(d)/1000))+' restantes':'3 horas'}</span></div>
