@@ -141,3 +141,27 @@ test('O roteiro corresponde às indicações e aos blocos do acervo atual',()=>{
   assert.equal(columns[5],count+' de '+pool.length,names[job])
  }
 })
+
+test('As fontes não se misturam e a seleção de bancas respeita os três cargos',async()=>{
+ const {eligible,readFilters}=await import('../app/origin-filter.tsx')
+ for(const job of Object.keys(catalogs)){
+  assert.equal(eligible(job,readFilters('[2,"Sorocaba"]')).length,0)
+  assert.equal(eligible(job,readFilters('[["FCC"],"Todas","2022"]')).length,0)
+  const both=readFilters('[["FCC","Vunesp"],"Sorocaba","2022"]')
+  assert.deepEqual(eligible(job,both),papers[job])
+  assert.equal(eligible(job,{...both,year:'2021'}).length,0)
+  assert.equal(eligible(job,{...both,city:'Outra'}).length,0)
+  assert.equal(eligible(job,readFilters('corrompido')).length,50)
+ }
+})
+test('A contagem incremental preserva a rotação no histórico com respostas em branco',()=>{
+ const p=plan('ti')
+ for(const i of [0,1,2,3,4,5,6,7,8,9]){
+  for(const q of papers.ti){
+   const a={topic:q.topic,question:q.id,n:1,ok:0,pick:i%3===2?-1:1}
+   p.attempts.push(a)
+   const n=p.attempts.filter(x=>x.topic===q.topic&&x.pick!==-1).length
+   assert.deepEqual(recommendations(p,q.topic,a,n),recommendations(p,q.topic,a))
+  }
+ }
+})

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { Miniflare } from 'miniflare'
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
 import { fresh } from '../app/engine.ts'
 import { names, PREF } from '../app/catalog.ts'
 import { createProgress, allowOffline, progressKey } from '../app/progress.ts'
@@ -71,11 +71,11 @@ test('installable manifest, offline navigation and static-only cache', async () 
 
 test('production Worker, D1 and restart of offline exam with existing v1 data', async t => {
   const modules = ['index.js',...readdirSync('dist/server',{recursive:true}).filter(f=>f.endsWith('.js')&&f!=='index.js')]
-  const mf = new Miniflare({
+  const mf = new Miniflare(convertV4MiniflareOptions({
     modules:modules.map(f=>({type:'ESModule',path:resolve('dist/server',f)})),
     modulesRoot:resolve('dist/server'), compatibilityDate:'2026-05-15', compatibilityFlags:['nodejs_compat'],
     d1Databases:['DB'], cf:false
-  })
+  }))
   t.after(()=>mf.dispose())
   const db = await mf.getD1Database('DB')
   await db.prepare(readFileSync('drizzle/0000_short_clint_barton.sql','utf8')).run()
@@ -174,6 +174,24 @@ test('production Worker, D1 and restart of offline exam with existing v1 data', 
   assert.equal((await post({...synced,version:0})).status,409)
   assert.equal((await read()).data,null)
   assert.equal(allowOffline(false),true)
+  // A race on a separate temporary account must never commit both copies.
+  owner='race'
+  const responses=await Promise.all([post({version:0,data:v1}),post({version:0,data:v1})])
+  assert.deepEqual(responses.map(r=>r.status).sort(),[200,409])
+  const raw=(body,headers={})=>request(api,{method:'POST',headers:{'content-type':'application/json','x-trilha':'app',...headers},body})
+  assert.equal((await raw('null')).status,400)
+  assert.equal((await raw('{')).status,400)
+  assert.equal((await raw('{}',{'sec-fetch-site':'cross-site'})).status,403)
+  assert.equal((await raw('{}',{'content-type':'application/json-extra'})).status,403)
+  assert.equal((await raw(' '.repeat(1800001))).status,413)
+  assert.equal((await post({version:1,data:{plans:[{}]}})).status,400)
+  for(const change of [{notes:{a:{}}},{days:[10]},{videos:{video:null}}]){
+   const invalid=initial()
+   Object.assign(invalid.plans[0],change)
+   assert.equal((await post({version:1,data:invalid})).status,400)
+  }
+  assert.equal((await post({version:1,data:{...initial(),shared:[null]}})).status,400)
+  assert.equal((await read()).version,1)
 })
 
 test('reconnect handles a lost acknowledgement and updates from another device without duplicate posts', async t => {
@@ -209,4 +227,17 @@ test('reconnect handles a lost acknowledgement and updates from another device w
   assert.equal(value.active,'tel')
   assert.equal(posts,1)
   assert.equal(JSON.parse(store.get(progressKey)).version,7)
+})
+
+test('Uma cópia local ilegível permanece intacta até a recuperação',async()=>{
+ for(const raw of ['{',JSON.stringify({data:{plans:[{}]}})]){
+  let writes=0,status
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:()=>raw,setItem:()=>{writes++}}})
+  const client=createProgress(initial(),(_,s)=>{status=s})
+  await client.load()
+  client.write(v=>v)
+  assert.equal(status,'damaged')
+  assert.equal(writes,0)
+  client.dispose()
+ }
 })
