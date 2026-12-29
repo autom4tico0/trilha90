@@ -7,6 +7,7 @@ import { pendingVideos } from '../app/lessons.ts'
 import { papers } from '../app/papers.ts'
 import { startExam, finishExam } from '../app/simulations.ts'
 import assert from 'node:assert/strict'
+const cpuStart=process.cpuUsage()
 const plan=fresh(names.ti,PREF,'ti'),day='2026-12-28'
 plan.attempts=Array.from({length:25000},(_,i)=>({id:String(i),topic:catalogs.ti[i%catalogs.ti.length].id,day,n:1,ok:0,pick:0}))
 const measure=(fn,n)=>{
@@ -25,9 +26,11 @@ const exams=measure(()=>{
 const path='dist/client/copia/assets/'
 const assets=readdirSync(path).filter(f=>/\.(js|css)$/.test(f)).map(f=>readFileSync(path+f))
 const sum=fn=>assets.reduce((n,b)=>n+fn(b).length,0)
-const result={review,calendar,exams,peakRSSKiB:process.resourceUsage().maxRSS,bytes:sum(b=>b),gzip:sum(b=>gzipSync(b))}
+const cpu=process.cpuUsage(cpuStart)
+const result={review,calendar,exams,cpuMs:{user:cpu.user/1000,system:cpu.system/1000},peakRSSKiB:process.resourceUsage().maxRSS,bytes:sum(b=>b),gzip:sum(b=>gzipSync(b))}
 console.log(JSON.stringify(result))
 mkdirSync('outputs',{recursive:true})
 writeFileSync('outputs/performance.audit.json',JSON.stringify(result,null,2))
 assert.ok(assets.length>=2&&result.gzip<280*1024,'Excedeu o limite de 280 KiB de JS e CSS compactados')
 assert.ok(review.p95Ms<200&&calendar.p95Ms<500&&exams.p95Ms<100,'Tempo de resposta acima do orçamento de regressão')
+assert.ok(result.peakRSSKiB<384*1024,'RSS acima de 384 MiB no processo isolado')
