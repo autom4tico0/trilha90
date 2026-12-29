@@ -50,3 +50,26 @@
 - Preservar o PWA instalável, o estudo offline opcional e a sincronização com detecção de conflitos. Quando esses arquivos existirem na base, executar também `tests/pwa.mjs` após o build em mudanças de aplicação. Distribuição nativa pelas lojas permanece futura.
 - Trabalhar em branches/PRs quando possível, com mudanças pequenas, commits claros e revisão antes de integrar.
 - Responder em português do Brasil, explicar escolhas técnicas, registrar limitações, testes realizados e pendências.
+
+## Rotina permanente de revisão e melhoria
+
+Aplicar em toda tarefa do Trilha90, sem aguardar novo pedido. A autonomia vale para inspeções, testes e correções técnicas seguras, reversíveis e compatíveis com a tarefa. Antes de mudanças que impliquem custo adicional, alteração pedagógica, perda de dados, integração na main, publicação em produção ou redefinição da identidade visual, obter autorização explícita. Preservar o trabalho ainda não integrado de outras pessoas.
+
+### Antes de alterar
+
+1. Conferir o estado local, a branch, o histórico e a referência remota. Ler o roteiro e as instruções aplicáveis. Mapear o fluxo de dados e as dependências afetadas.
+2. Inventariar o repositório com `git ls-files`, inclusive arquivos ocultos, aplicação, APIs, banco, configurações, dependências, scripts, testes, documentação e automações. Verificar também o estado dos arquivos novos. Não expor segredos ou dados de estudantes. Diferenciar inventário automático, revisão de código e validação funcional.
+3. Reproduzir o problema e registrar uma medida ou teste antes de corrigi-lo quando possível. Priorizar preservação de dados, segurança, funcionamento e acessibilidade. Classificar achados como críticos, altos, médios, baixos ou melhorias. Fazer a revisão completa por áreas, registrando cobertura e lacunas no roteiro. Não confundir arquivos acessíveis com arquivos revisados.
+
+### Durante a implementação
+
+- Resolver falhas encontradas dentro do escopo sem pedir confirmação para cada ajuste rotineiro. Trabalhar em pequenas alterações rastreáveis na branch de desenvolvimento. Evitar alterações cosméticas sem relação com o problema ou reescritas amplas. Registrar pendências maiores com gravidade, evidência, impacto, ação recomendada e critério de fechamento.
+- Revisar cada etapa e seus efeitos indiretos. Considerar acessibilidade, celular e computador, memória, renderizações, carga de rede, lentidão, interrupções, compatibilidade, dependências, credenciais, isolamento por conta, migrações, dados antigos e recuperação. Medir antes e depois ao alegar um ganho de desempenho.
+- Verificar regras do produto, fontes, origem e elegibilidade das questões, filtros, provas, correção, cronômetro, metas, agenda, revisões, histórico, links, vídeos, PWA e sincronização conforme os módulos afetados. Testar limites, pausas, erros, retomadas, ausência de rede e regressões. Confirmar no navegador os fluxos de interface quando disponível. Catálogo e metadados não comprovam reprodução ou adequação pedagógica.
+
+### Antes de concluir
+
+1. Revisar o diff, inclusive arquivos adicionados, e executar `git diff --check`. Acrescentar testes de regressão e corrigir a causa dos erros. Repetir as verificações após cada correção. Não enfraquecer um teste ou omitir uma falha para aprovar a entrega.
+2. Em checkout limpo, instalar pelo lockfile com `npm run install:ci`. Incluir no índice apenas arquivos intencionais antes de gerar os pacotes. Executar `npm run release` para análise estática, tipos, compilação, testes, backup e restauração temporária verificada. Os dois bundles externos minificados do leitor PDF ficam fora da análise de estilo e dentro da verificação de integridade.
+3. Atualizar o roteiro, a dívida técnica e as orientações afetadas. Em mudanças autorizadas no repositório, sincronizar na branch de trabalho, confirmar a árvore do GitHub com nova leitura e conferir o resultado das verificações remotas. Não forçar push, alterar permissões nem substituir a main. Se um serviço falhar, tentar a alternativa permitida e registrar o bloqueio com precisão.
+4. Informar o que mudou, problemas encontrados e corrigidos, testes e resultados, abrangência da revisão, limitações, situação de GitHub, cópias, homologação e produção, próximos passos e link quando aplicável. Distinguir claramente execução local, envio, validação remota e publicação. Nunca inventar êxito, acesso ou cobertura.

@@ -14,7 +14,7 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "backup": "node scripts/backup.mjs",
-    "release": "tsc --noEmit && npm run build && npm test && npm run backup",
+    "release": "npm run lint -- --max-warnings=0 && tsc --noEmit && npm run build && npm test && npm run backup && node scripts/verify-release.mjs",
     "test": "node --import tsx --test tests/*.mjs"
   },
   "dependencies": {
