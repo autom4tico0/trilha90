@@ -17,6 +17,25 @@ A referência oficial permanece no [roteiro](ROTEIRO.md). A seção 21.1 da miss
 - Instalação pelo lockfile, Node 24.24.0. A consulta remota funcionou com a cadeia de certificados fornecida pelo ambiente. O teste de envio por Git exigiu autenticação ausente. Não atribuir a esta revisão o resultado do CI anterior. Conferir a nova árvore e o Actions do próprio SHA após publicação.
 - O supervisor atua apenas sobre subtarefas. O seletor da conversa principal permanece sob controle do usuário. Sem evidência nativa, transferir um pacote mínimo ao especialista e solicitar revisão manual independente. Manter a identidade como não verificável e preservar P07.03.
 
+### Publicação da OR01 e resultado do CI técnico · 2026-12-30 11:58 -0300
+
+A submissão direta pelo terminal não tinha credencial de escrita. A sessão autenticada no GitHub permitiu concluir a publicação dos 14 arquivos na branch de desenvolvimento. A limitação temporária da revisão automática adiou a última etapa. O arquivo restante foi aprovado pelo fluxo normal e conferido por Git.
+
+| Etapa | Commit | Evidência |
+|---|---|---|
+| Documentos oficiais e proteção dos registros | [3bfd1b7](https://github.com/autom4tico0/trilha90/commit/3bfd1b7238defa310320bee0769b6ccf440d389d) | Execução intermediária cancelada pela sequência de atualizações |
+| Roteamento, eventos e supervisor | [34c2bd4](https://github.com/autom4tico0/trilha90/commit/34c2bd4edda2c7040695523c80cf12acbe3b9780) | Execução intermediária cancelada pela sequência de atualizações |
+| Procedimento local | [79f498a](https://github.com/autom4tico0/trilha90/commit/79f498a908459989c4c188b9224245dcb4fb5d4b) | Execução intermediária cancelada pela sequência de atualizações |
+| Validação do roteiro e da orquestração | [973c377](https://github.com/autom4tico0/trilha90/commit/973c37790e65a470b4928f935a929701198aa628) | Execução intermediária cancelada pela sequência de atualizações |
+| Testes da OR01 | [0be38f8](https://github.com/autom4tico0/trilha90/commit/0be38f81664cbf052299e5b8ffa3bc6e0248342b) | [CI aprovado](https://github.com/autom4tico0/trilha90/actions/runs/52697971008) |
+| Integração ao inventário e ao release | [7aa2924](https://github.com/autom4tico0/trilha90/commit/7aa29245cba4797fe637a29286879d561d38e9a0) | [CI aprovado](https://github.com/autom4tico0/trilha90/actions/runs/52774672177) |
+
+A árvore remota 7b2f4d62b3a7b40a37a080ca3594e39d2eadbd94 do commit técnico é idêntica à cópia local validada c1094e3. A comparação integral por Git não encontrou diferenças. O CI desse SHA remoto aprovou instalação, entrega, conferência de alterações, dependências, navegadores, acessibilidade e artefato. A etapa de links foi omitida por ser push. O CI da revisão documental é conferido no relatório após o envio.
+
+Em checkout limpo, 61 de 61 testes passaram, sem falhas ou testes omitidos, incluindo os 33 específicos. Após restaurar o JSON, a cópia recompilou e os 33 testes passaram novamente. O Codex CLI 0.172.0-alpha.2 identificou trilha90-orquestrar como habilitada no escopo do repositório. Não há evidência de carregamento automático em todas as interfaces.
+
+O monitor registrou a solicitação final, o processamento, a criação do agente e o resultado. O ID nativo da execução, o modelo utilizado e o nível aplicado permaneceram desconhecidos. Uma transferência entre dois agentes com níveis pedidos diferentes não comprova mudança interna. Os controles de CI trabalham com dados sintéticos para casos positivos e negativos. A validação nativa das quatro direções e a prova dos oito passos continuam abertas. Não foi alterado o modelo principal.
+
 ## UN01 — registro de unificação (2026-12-29 15:20 -0300)
 
 O [ROTEIRO.md](ROTEIRO.md) é o único registro atual de estados. As matrizes antigas abaixo são fotografias de ciclos anteriores, inclusive o bloqueio intermediário de publicação; não representam estado atual. As regras estão em [AGENTS.md](AGENTS.md).

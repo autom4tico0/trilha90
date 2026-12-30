@@ -7,15 +7,15 @@
 | Missão ativa | OR01 · M01 M02 M16 M17 M18 M19 M21 M22 · orquestração e comprovação de execuções |
 | Ponto preservado da missão original | **M06 · S04/S13 · P07 · P07.03 — reprodução efetiva do player** |
 | Estado atual de P07 | 🟠 Em desenvolvimento, pausada durante OR01 |
-| Última atividade técnica concluída | OR01 · revisão independente, testes locais, restauração e jornadas de interface. Ver evidências em AUDITORIA.md |
+| Última atividade técnica concluída | OR01 · implementação publicada e árvore idêntica à validação local. 61 testes aprovados, nove jornadas e cópias conferidas. Ver [auditoria](AUDITORIA.md) |
 | Última atividade de gestão | OR01 integrada à rotina semanal. Agenda mantida e atualização relida em 30/12 |
-| Próxima atividade | OR01 · sincronizar a revisão na branch autorizada, validar CI e comprovar as trocas em ambiente com telemetria. Depois P07.03 e P07.04 |
-| Bloqueios | Base remota 57f5505 confirmada pela API. Escrita Git e identificação do modelo efetivo pendentes. Reprodução sem comprovação; erros de rede/certificado nos ensaios; HML exige login; nove tópicos de Auditor sem indicação; main/produção condicionadas à autorização específica |
-| Último commit técnico validado | [57f5505](https://github.com/autom4tico0/trilha90/commit/57f55053630bd788e3d5a24062a713715a4ebf39) com registro histórico de CI aprovado |
-| Estado do Actions | [UN01 aprovada](https://github.com/autom4tico0/trilha90/actions/runs/52585316537). Verificar o SHA de OR01 após sincronização |
+| Próxima atividade | OR01 · verificar modelo e nível por execução em ambiente com metadados nativos, incluindo o retorno ao agente de origem. Preservar P07.03 e P07.04 |
+| Bloqueios | OR01 sem telemetria vinculada ao modelo e nível de cada execução. Não recomendar redução do principal. Reprodução sem comprovação; erros de rede/certificado nos ensaios; HML exige login; nove tópicos de Auditor sem indicação; main/produção condicionadas à autorização específica |
+| Último commit técnico validado | [7aa2924](https://github.com/autom4tico0/trilha90/commit/7aa29245cba4797fe637a29286879d561d38e9a0) · CI aprovado na branch de desenvolvimento |
+| Estado do Actions | [OR01 técnica aprovada](https://github.com/autom4tico0/trilha90/actions/runs/52774672177). Links omitidos no push. Conferir o SHA da atualização documental nas [execuções da branch](https://github.com/autom4tico0/trilha90/actions/workflows/qualidade.yml?query=branch%3Afeat%2Fvideoaulas-e-metas) |
 | Homologação | [v3 privada ativa](https://trilha90-homologacao.solarjewel128.chatgpt.site), revisão 9f0dc44, publicação confirmada anteriormente; pendente aceite após login |
 | Produção e main | v4 preservada, revisão 93740df; main 7319e880fe23711dc26299f217f964e6b16cd341 |
-| Última atualização | 2026-12-30 03:43 -0300 (São Paulo) |
+| Última atualização | 2026-12-30 11:58 -0300 (São Paulo) |
 
 Este é o único registro ativo de planejamento e estados. A Parte A contém o status por módulo; a Parte B contém o status por pendência e subatividade de execução. Módulos e diretrizes representam escopos abrangentes e podem permanecer parciais mesmo com uma pendência validada. As seções S e as listas C/E são índices de requisitos e condições, sem um segundo status independente. O histórico dos ciclos, o texto integral original e os resultados estão em [AUDITORIA.md](AUDITORIA.md); regras permanentes em [AGENTS.md](AGENTS.md).
 
@@ -60,7 +60,7 @@ Prioridade A: integridade/liberação; B: ampliação; C: decisão de produto. P
 
 | ID | Estado | Prioridade e relação | Evidência e condição de fechamento |
 |---|---|---|---|
-| OR01 | 🟡 | A · M01 M02 M16 M17 M18 M19 M21 M22 · P01 P03 P12 | Base 57f5505. Controles locais, revisão e testes registrados em AUDITORIA.md. Faltam envio, CI do mesmo SHA e prova nativa de modelos e níveis. Manter a configuração principal. |
+| OR01 | 🟡 | A · M01 M02 M16 M17 M18 M19 M21 M22 · P01 P03 P12 | Publicado em 7aa2924 e aprovado no CI. Seis delegações observadas, zero trocas comprovadas. Pendente ensaio com dados nativos de origem, destino e nível nas quatro direções. Manter o modelo principal até comprovar os oito passos da seção 21.1. |
 
 ### Matriz canônica das 12 pendências
 
