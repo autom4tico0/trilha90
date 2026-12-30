@@ -7,7 +7,11 @@ import {createHash} from 'node:crypto'
 import {dirname,join} from 'node:path'
 import assert from 'node:assert/strict'
 import {checkRoadmap} from './check-roadmap.mjs'
+import {checkHarness} from './check-harness.mjs'
 checkRoadmap({selfTest:true})
+const harness=await checkHarness()
+writeFileSync('outputs/harness.audit.json',JSON.stringify(harness,null,2)+'\n')
+console.log('Orquestração:',harness)
 const files=existsSync('.git')?execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean):JSON.parse(readFileSync('source-files.json'))
 const area=p=>/^(vendor|public\/(reader|fonts))\//.test(p)||p.includes('sites-vite-plugin.')?'terceiros':
  /^(package-lock.json|drizzle\/meta)/.test(p)?'gerado':/^app\/(questions|videos)/.test(p)?'acervo':
