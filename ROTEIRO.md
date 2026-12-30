@@ -4,18 +4,18 @@
 
 | Campo | Registro |
 |---|---|
-| Missão ativa | UN01 — Unificação e manutenção permanente do roadmap (documentação e controle de qualidade) |
+| Missão ativa | OR01 · M01 M02 M16 M17 M18 M19 M21 M22 · orquestração e comprovação de execuções |
 | Ponto preservado da missão original | **M06 · S04/S13 · P07 · P07.03 — reprodução efetiva do player** |
-| Estado atual de P07 | 🟠 Em desenvolvimento, trabalho temporariamente pausado para UN01 |
-| Última atividade técnica concluída | Correções, testes e scripts sincronizados no SHA b5d44d851e9ea8b365cd8a80a052adcdcaaeab0a; [CI aprovado](https://github.com/autom4tico0/trilha90/actions/runs/52457095254) |
-| Última atividade de gestão | Automação semanal atualizada para conferência deste roteiro, sem alterar o horário nem duplicar a tarefa |
-| Próxima atividade | UN01.05 — conferir árvore remota e CI do SHA final, entregar relatório UN01.06; depois retomar P07.03 |
-| Bloqueios | Reprodução sem comprovação; erros de rede/certificado nos ensaios; HML exige login; nove tópicos de Auditor sem indicação; main/produção condicionadas à autorização específica |
-| Último commit técnico validado | [b5d44d8](https://github.com/autom4tico0/trilha90/commit/b5d44d851e9ea8b365cd8a80a052adcdcaaeab0a) com Actions verde. A etapa de links foi pulada no push |
-| Estado do Actions | [Execuções da branch](https://github.com/autom4tico0/trilha90/actions/workflows/qualidade.yml). Exigir confirmação da execução correspondente ao SHA da unificação |
+| Estado atual de P07 | 🟠 Em desenvolvimento, pausada durante OR01 |
+| Última atividade técnica concluída | OR01 · revisão independente, testes locais, restauração e jornadas de interface. Ver evidências em AUDITORIA.md |
+| Última atividade de gestão | OR01 integrada à rotina semanal. Agenda mantida e atualização relida em 30/12 |
+| Próxima atividade | OR01 · sincronizar a revisão na branch autorizada, validar CI e comprovar as trocas em ambiente com telemetria. Depois P07.03 e P07.04 |
+| Bloqueios | Base remota 57f5505 confirmada pela API. Escrita Git e identificação do modelo efetivo pendentes. Reprodução sem comprovação; erros de rede/certificado nos ensaios; HML exige login; nove tópicos de Auditor sem indicação; main/produção condicionadas à autorização específica |
+| Último commit técnico validado | [57f5505](https://github.com/autom4tico0/trilha90/commit/57f55053630bd788e3d5a24062a713715a4ebf39) com registro histórico de CI aprovado |
+| Estado do Actions | [UN01 aprovada](https://github.com/autom4tico0/trilha90/actions/runs/52585316537). Verificar o SHA de OR01 após sincronização |
 | Homologação | [v3 privada ativa](https://trilha90-homologacao.solarjewel128.chatgpt.site), revisão 9f0dc44, publicação confirmada anteriormente; pendente aceite após login |
 | Produção e main | v4 preservada, revisão 93740df; main 7319e880fe23711dc26299f217f964e6b16cd341 |
-| Última atualização | 2026-12-29 15:20 -0300 (São Paulo) |
+| Última atualização | 2026-12-30 03:43 -0300 (São Paulo) |
 
 Este é o único registro ativo de planejamento e estados. A Parte A contém o status por módulo; a Parte B contém o status por pendência e subatividade de execução. Módulos e diretrizes representam escopos abrangentes e podem permanecer parciais mesmo com uma pendência validada. As seções S e as listas C/E são índices de requisitos e condições, sem um segundo status independente. O histórico dos ciclos, o texto integral original e os resultados estão em [AUDITORIA.md](AUDITORIA.md); regras permanentes em [AGENTS.md](AGENTS.md).
 
@@ -56,6 +56,12 @@ Prioridade A: integridade/liberação; B: ampliação; C: decisão de produto. P
 
 ## Parte B — Auditoria, correções e aperfeiçoamento contínuo
 
+### OR01 — Orquestração e verificação de modelos · seção 21.1
+
+| ID | Estado | Prioridade e relação | Evidência e condição de fechamento |
+|---|---|---|---|
+| OR01 | 🟡 | A · M01 M02 M16 M17 M18 M19 M21 M22 · P01 P03 P12 | Base 57f5505. Controles locais, revisão e testes registrados em AUDITORIA.md. Faltam envio, CI do mesmo SHA e prova nativa de modelos e níveis. Manter a configuração principal. |
+
 ### Matriz canônica das 12 pendências
 
 A coluna de vínculos M em Parte A estabelece a relação inversa. As causas, testes, decisões, gravidades e evidências completas de D01–D15 estão em AUDITORIA.md. Todas as P pertencem à S04; as demais seções e diretrizes relacionadas constam na tabela.
@@ -77,7 +83,7 @@ A coluna de vínculos M em Parte A estabelece a relação inversa. As causas, te
 
 ### Subatividades da P07 — ponto de retomada
 
-A reprodução deve respeitar as regras de uso do YouTube e manter a aula oculta durante simulado ativo ou pausado. Não alterar estado de estudante real, não contar minutos em duplicidade, não transformar metadados em alegação de reprodução. Todos os testes de aceitação devem comprovar escopo e contexto. P07.03 é o próximo item da auditoria original. UN01 é a atividade corrente deste checkpoint; a transição para P07.03 ocorre quando árvore remota, CI e relatório final estiverem confirmados. Prioridade Alta para as subatividades P07.
+A reprodução deve respeitar as regras de uso do YouTube e manter a aula oculta durante simulado ativo ou pausado. Não alterar estado de estudante real, não contar minutos em duplicidade, não transformar metadados em alegação de reprodução. Todos os testes de aceitação devem comprovar escopo e contexto. P07.03 é o próximo item da auditoria original. UN01 encerrada em 57f5505. OR01 preserva a retomada em P07.03 e a sequência P07.04–P07.08. Prioridade Alta para as subatividades P07.
 
 | ID | Atividade | Estado | Dependências | Evidências e bloqueios | Critério e próxima ação |
 |---|---|---|---|---|---|
@@ -188,13 +194,13 @@ Cada critério é conferido com o texto integral e o estado dos IDs vinculados n
 
 | ID | Estado | Objetivo, evidência e aceite |
 |---|---|---|
-| UN01 | 🔵 | Partes A/B integradas, IDs persistentes, ponto P07.03 preservado. Validar consistência, evidências, branch e CI do novo SHA antes da retomada |
+| UN01 | 🟢 | Partes A/B integradas, IDs persistentes, ponto P07.03 preservado. Aceite pelo relatório de 29/12, árvore 108cdf29 e [CI 57f5505](https://github.com/autom4tico0/trilha90/actions/runs/52585316537) |
 | UN01.01 | 🟢 | Recuperar prompt, documentos, logs anteriores, SHA e homologação; CI técnico b5d44d8 aprovado |
 | UN01.02 | 🟢 | Consolidar os 24 módulos, 27 seções, 13 diretrizes, 12 pendências, C01–C16 e E01–E14; texto integral preservado na auditoria |
 | UN01.03 | 🟢 | Formalizar procedimento no AGENTS.md e atualizar automação semanal existente. Próxima previsão 04/01/2027 às 21h31 de Brasília. A próxima execução ainda não ocorreu |
 | UN01.04 | 🟢 | Autorrevisão local: 121 registros, 7 testes negativos, release aprovado (28/28 testes, 203 arquivos restaurados); CI remoto conferido em UN01.05 |
-| UN01.05 | 🔵 | Sincronizar somente na branch feat/videoaulas-e-metas, comparar os arquivos e acompanhar Actions; registrar confirmação de fechamento pelo SHA e execução do workflow |
-| UN01.06 | 🔵 | Entregar painel, matrizes, critérios, relatório, evidências e links; após confirmar UN01, retomar P07.03 e seguir P07.04–P07.08, sem reiniciar a auditoria |
+| UN01.05 | 🟢 | Sincronização confirmada em 542bc37 e 57f5505, árvore idêntica e execução 52585316537 aprovada |
+| UN01.06 | 🟢 | Relatório, painel e matrizes entregues em 29/12/2026 às 15h28; autorizada a retomada em P07.03 |
 
 ### Fluxo permanente
 

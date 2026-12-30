@@ -202,3 +202,13 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Eventos privados nunca entram em commits, cópias ou artefatos de CI.
+/.trilha90-events/
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/trilha90-orquestrar/
+/.agents/skills/trilha90-orquestrar/*
+!/.agents/skills/trilha90-orquestrar/SKILL.md
